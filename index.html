@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>台電三大電廠燃氣計畫環評摘要｜台中・協和・大林</title>
+<title>台電四大電廠燃氣計畫環評摘要｜台中・協和・大林・興達</title>
 <style>
   :root{
     --ink:#1b2733; --ink-soft:#48586a; --paper:#fbfaf6; --panel:#ffffff;
@@ -321,6 +321,10 @@
   body[data-theme="taichung"]{ --gas:#0f7a6e; --gas-soft:#e3f1ee; --gas-dark:#0c655b; --ring:#0f7a6e }
   body[data-theme="hsiehho"]{ --gas:#0a6e8a; --gas-soft:#e0eff3; --gas-dark:#085a72; --ring:#0a6e8a }
   body[data-theme="dalin"]{ --gas:#0f6e54; --gas-soft:#e6f1ec; --gas-dark:#0b5642; --ring:#0f6e54 }
+  body[data-theme="hsingta"]{ --gas:#80691c; --gas-soft:#f6f0d8; --gas-dark:#5f4d13; --ring:#80691c }
+  .wrap{grid-template-columns:268px minmax(0,1fr)}
+  main,.plant-panel,.phase-panel{min-width:0}
+  #plant-hsingta code{overflow-wrap:anywhere;word-break:break-all}
 
   /* ===== 頂層電廠分頁 ===== */
   .plant-tabs{display:flex; gap:8px; max-width:1240px; margin:0 auto; padding:16px 22px 2px}
@@ -374,6 +378,7 @@
 
   /* ===== 手機 ===== */
   @media(max-width:880px){
+    .wrap{grid-template-columns:minmax(0,1fr)}
     .plant-tabs{padding:52px 16px 2px; gap:6px}
     .plant-tabs button{font-size:13.5px; padding:9px 6px}
     .plant-tabs button small{font-size:10px}
@@ -394,6 +399,7 @@
   <button id="ptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectPlant('taichung')">台中<small>燃氣一二期</small></button>
   <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和<small>更新改建</small></button>
   <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
+  <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達<small>更新改建</small></button>
 </div>
 <div class="wrap">
 <aside aria-label="章節導覽">
@@ -475,6 +481,14 @@
     <a href="#dl-s715" class="sub">7.1.5 海域水質（溫排水）</a>
     <a href="#dl-s716" class="sub">7.1.6 地形地質土壤</a>
     <a href="#dl-s717" class="sub">7.1.7 廢棄物</a>
+  </nav></div>
+    <div class="nav-block" data-nav="hsingta"><nav aria-label="興達章節">
+    <a href="#xd-s-basic">計畫規模</a>
+    <a href="#xd-s-limits">新機組限制</a>
+    <a href="#xd-s-annual">105–117 年逐年數列</a>
+    <a href="#xd-s-breakdown">排放組成</a>
+    <a href="#xd-s-control">總量與操作條件</a>
+    <a href="#xd-s-source">來源與判讀</a>
   </nav></div>
   </div>
 </aside>
@@ -818,7 +832,7 @@
 
 <section id="tc-s712">
   <h3>7.1.2 空氣品質</h3>
-  <p class="src">第七章 7.1.2 空氣品質<span class="pg">｜頁 7-8</span>；表 7.1.2-9 單一機組排放量推估<span class="pg"> 頁 7-16</span></p>
+  <p class="src">第七章 7.1.2 空氣品質<span class="pg">｜頁 7-8</span>；表 7.1.2-9 單一機組排放量推估<span class="pg"> 頁 7-16</span>；表 7.1.2-11 全廠逐階段排放量<span class="pg"> 頁 7-20</span></p>
   <h4>施工期間</h4>
   <ul>
     <li>氣狀污染物（SO₂、NO₂、CO）疊加背景後<b>均符合</b>空氣品質標準。</li>
@@ -842,6 +856,17 @@
     <div class="kpi"><div class="v">235.6</div><div class="l">四部機粒狀物（噸/年，估算）</div></div>
     <div class="kpi"><div class="v">673.1</div><div class="l">四部機硫氧化物（噸/年，估算）</div></div>
   </div>
+  <div class="tbl-cap">表 7.1.2-11 ｜ 燃氣機組逐部商轉後全廠空污排放量（公噸／年）</div>
+  <table>
+    <thead><tr><th>污染物</th><th class="n">首部商轉前</th><th class="n">首部商轉次年</th><th class="n">第二部商轉次年</th><th class="n">第三部商轉次年</th><th class="n">全數商轉次年起</th></tr></thead>
+    <tbody>
+      <tr><td>粒狀污染物 PM</td><td class="n">547</td><td class="n">521</td><td class="n">472</td><td class="n">456</td><td class="n">384</td></tr>
+      <tr><td>硫氧化物 SOx</td><td class="n">2,893</td><td class="n">2,732</td><td class="n">2,452</td><td class="n">1,683</td><td class="n">1,148</td></tr>
+      <tr><td>氮氧化物 NOx</td><td class="n">4,914</td><td class="n">4,683</td><td class="n">4,263</td><td class="n">4,047</td><td class="n">3,404</td></tr>
+      <tr><td><b>三項合計</b></td><td class="n"><b>8,354</b></td><td class="n"><b>7,936</b></td><td class="n"><b>7,187</b></td><td class="n"><b>6,186</b></td><td class="n"><b>4,936</b></td></tr>
+    </tbody>
+  </table>
+  <p class="tnote">各階段以機組實際商轉時點為基準，並非預先指定的固定曆年；「次年」均指商轉次年 1 月 1 日至 12 月 31 日。表列數值為全廠逐階段排放量推估；另受環評全廠上限 PM 551、SOx 2,920、NOx 4,952 公噸／年拘束，兩者不可混稱。</p>
   <p class="tnote">溢氨濃度合約規定 2 ppm（廠商保證值）；甲醛排放濃度上限 0.091 ppm（小時值，依美國 EPA）。</p>
 </section>
 
@@ -907,7 +932,7 @@
     <li><b>機組退場與配比</b>：燃氣逐部商轉，燃煤 #1、#2 拆除、#3、#4 於首部燃氣穩定運轉後 1 年內拆除、#5～#10 分階段轉緊急備用；終期常態運轉達<b>發電無煤化</b>。</li>
     <li><b>全廠排放總量上限</b>（對標一期計畫承諾）：粒狀物 ≤<b>551</b>、硫氧化物 ≤<b>2,920</b>、氮氧化物 ≤<b>4,952</b> 噸/年；機組全數商轉後較一期計畫減量約 <b>30.3%～60.7%</b>。</li>
     <li><b>緊急備用電力設施限制</b>：單一機組年累積運轉時數 ≤<b>720 小時</b>（除經核可）；專供跳電、限電或國安、天災等緊急狀況啟動；輸配電線路容量上限 <b>810 萬瓩</b>，6 部燃氣同時運轉下已無餘裕同時啟動緊備燃煤；緊備測試最多 2 部，全廠測試用煤每年 ≤<b>10 萬噸</b>。</li>
-    <li><b>排放濃度承諾</b>：NOx 一般操作 4ppm（年均）／5ppm（小時）、啟停 40ppm（小時）；4 部燃氣 NOx 年排放量 ≤<b>1,935.2 噸/年</b>；溢氨 ≤2ppm、甲醛 ≤0.091ppm；以 CEMS 連續監測確保。</li>
+    <li><b>排放濃度承諾</b>：NOx 一般操作 4ppm（年均）／5ppm（小時）、啟停 40ppm（小時）；4 部燃氣 NOx 年排放量推估約 <b>1,935.2 噸/年</b>；溢氨 2ppm 為合約廠商保證值，甲醛 0.091ppm 為文件採用之排放上限；以 CEMS 連續監測確保。</li>
     <li><b>容量因數</b> 營運推估 80%。<b>溫排水管制</b>：放流口水溫 ≤42℃、距排放口 500 公尺處表面水溫差 ≤4℃（終期循環水量約 223 CMS）。</li>
   </ul>
 </section>
@@ -1245,14 +1270,18 @@
     <div class="cut-leg"><span><i class="lo"></i>既有燃油機組</span><span><i class="ln"></i>更新後燃氣機組</span></div>
   </div>
 
-  <div class="tbl-cap">營運階段污染物排放承諾值</div>
+  <div class="tbl-cap">營運階段空污數值及限制性質</div>
   <table>
-    <thead><tr><th>項目</th><th>排放濃度限值</th><th class="n">排放總量</th><th>法規標準</th></tr></thead>
+    <thead><tr><th>項目</th><th>數值</th><th>性質／適用範圍</th></tr></thead>
     <tbody>
-      <tr><td>氮氧化物 NOx</td><td>5 ppm（15% O₂，負載&gt;70%）</td><td class="n">約 872 公噸/年</td><td>10 ppm（15% O₂）</td></tr>
-      <tr><td>溫室氣體（CO₂e）</td><td>—</td><td class="n">約 623.49 萬公噸/年</td><td>—</td></tr>
+      <tr><td>NOx 小時排放濃度</td><td><b>5 ppm</b>（15% O₂，負載 &gt;70%）</td><td>環評承諾值；法規標準為 10 ppm</td></tr>
+      <tr><td>NOx 年平均濃度</td><td>4 ppm</td><td>減量努力目標，不與小時承諾值混稱</td></tr>
+      <tr><td>PM／SOx 模式參數</td><td>PM 2.0 mg/Nm³；SOx 2.0 ppm</td><td>空品模式輸入參數；其中 SOx 年量另依天然氣含硫量 0.8 ppm 換算，並非操作許可值</td></tr>
+      <tr><td>更新後年排放量</td><td>PM 106.2、SOx 242.7、NOx 872.2 公噸／年</td><td>文件推估量，不等同法定或許可上限</td></tr>
+      <tr><td>溫室氣體（CO₂e）</td><td>約 623.49 萬公噸／年</td><td>文件推估量</td></tr>
     </tbody>
   </table>
+  <p class="tnote">環說書引用既有燃油機組 106 年操作許可排放量作為更新前比較基準；新建燃氣機組實際核發之操作許可數值仍應以後續許可證為準。</p>
   <div class="kpis">
     <div class="kpi"><div class="v">1,294.78</div><div class="l">既有機組 CO₂e（萬公噸/年）</div></div>
     <div class="kpi"><div class="v">623.49</div><div class="l">更新後 CO₂e（萬公噸/年）</div></div>
@@ -1322,11 +1351,11 @@
     <tbody>
       <tr><td>小時排放濃度（承諾值）</td><td>5 ppm（15% O₂，負載 &gt;70%）；年平均 <b>4 ppm 為減量努力目標</b></td></tr>
       <tr><td>NOx 排放率</td><td>約 10.803 g/s（依 5 ppm、煙氣量 63,130 Nm³/min 估算）</td></tr>
-      <tr><td>年排放總量</td><td>約 872.2 公噸/年</td></tr>
+      <tr><td>年排放總量</td><td>約 872.2 公噸/年（文件推估量）</td></tr>
       <tr><td>煙氣量／煙囪</td><td>每部機組約 126,259 Nm³/min（15% O₂）；煙囪高 180 m</td></tr>
     </tbody>
   </table>
-  <p class="tnote">空污防制採 LNB＋SCR；另評估氨溢出（NH₃ slip，2 ppm，排放率約 1.597 g/s）與甲醛對衍生性臭氧／PM 之影響。天然氣年用量 224.3 萬公噸（2,242,560 公噸，密度 0.75 kg/m³）即下方碳排計算之燃料基準。</p>
+  <p class="tnote">空污防制採 LNB＋SCR；模式另以氨溢出（NH₃ slip）2 ppm、排放率約 1.597 g/s 評估甲醛及衍生性臭氧／PM 影響，此處為評估參數。天然氣年用量 224.3 萬公噸（2,242,560 公噸，密度 0.75 kg/m³）即下方碳排計算之燃料基準。</p>
 
   <h3 id="hh-s713">溫室氣體與減碳</h3>
   <div class="kpis">
@@ -1519,6 +1548,20 @@
     <li>大六機於新機組商轉次年起容量因數降至 35%，並規劃於 123 年除役。</li>
     <li>粒狀物及硫氧化物排放屬微量，分別約 56 公噸/年及 160 公噸/年。</li>
   </ul>
+  <div class="tbl-cap">空污限制性質對照</div>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th>項目</th><th>數值</th><th>性質／適用範圍</th></tr></thead>
+    <tbody>
+      <tr><td>法規排放標準</td><td>NOx 10 ppm</td><td>中央 BACT 及高雄市排放標準</td></tr>
+      <tr><td>本計畫規劃濃度</td><td>NOx ≦5 ppm（乾基、15% O₂、負載 &gt;70%）</td><td>新建燃氣機組環評規劃值</td></tr>
+      <tr><td>新機組年排放量</td><td>PM 56、SOx 160、NOx 568 公噸／年</td><td>2 部新機組合計之文件推估量</td></tr>
+      <tr><td>全廠 NOx 上限</td><td>2,501 公噸／年</td><td>116 年起全廠總量上限</td></tr>
+      <tr><td>NOx 抵換額度</td><td>約 775 公噸／年</td><td>大六機改善削減量差額；證明文號 E5600896-A0001</td></tr>
+      <tr><td>Ammonia slip</td><td>2 ppm</td><td>SCR 設備合約廠商保證值</td></tr>
+    </tbody>
+  </table>
+  </div>
   <h3>5.3.2 廢水處理系統</h3>
   <ul>
     <li><b>生活污水</b>：總生活用水量約 17 公噸/日，污水量約 15 公噸/日，設置預鑄式污水處理設施，處理後全數回收作為綠化澆灌用水。</li>
@@ -1546,7 +1589,7 @@
     <li>由大六機改善取得之實際削減量差額（可抵換 NOx 約 <b>775 公噸/年</b>）進行抵換。</li>
     <li>大六機於 108 年汰換 LNB 後 NOx 排放量約 944 公噸/年，新機組商轉後預估降為 367 公噸/年。</li>
   </ul>
-  <div class="tbl-cap">大林發電廠全廠 NOx 年排放量分析（公噸/年）</div>
+  <div class="tbl-cap">大林發電廠全廠 NOx 年排放量推估（公噸/年）</div>
   <div class="tbl-scroll">
   <table>
     <thead><tr><th>年度</th><th class="n">大五機</th><th class="n">大六機</th><th class="n">大一機</th><th class="n">大二機</th><th class="n">本計畫 CC#1</th><th class="n">本計畫 CC#2</th><th class="n">全廠合計</th></tr></thead>
@@ -1557,7 +1600,7 @@
     </tbody>
   </table>
   </div>
-  <p class="tnote">大一、大二機為燃煤機組，NOx 年平均排放濃度 23 ppm。116 年起全廠 NOx 排放總量上限維持 2,501 公噸/年。粒狀物年排放約 56 公噸/年、硫氧化物約 160 公噸/年，均由既有燃煤／燃氣機組調降排放量抵換，興建後全廠排放總量均低於興建前。</p>
+  <p class="tnote">表列 111 年、商轉第 1 年及第 2 年數值為文件情境推估；其中 116 年起全廠 NOx 排放總量上限 2,501 公噸／年才是管制上限，兩者不可混稱。大一、大二機為燃煤機組，NOx 年平均排放濃度 23 ppm。粒狀物年排放約 56 公噸／年、硫氧化物約 160 公噸／年，均由既有燃煤／燃氣機組調降排放量抵換，興建後全廠排放總量均低於興建前。</p>
 
   <h3 id="dl-s712">7.1.2 溫室氣體（營運期間）</h3>
   <p class="src">第七章 7.1.2 溫室氣體（營運期間排放與大六機抵減）</p>
@@ -1622,15 +1665,123 @@
 </section>
 
 </section>
+<section class="plant-panel" id="plant-hsingta" role="tabpanel" aria-labelledby="ptab-hsingta" hidden>
+    <section id="xd-s-basic">
+      <h2>計畫規模與計算前提</h2>
+      <p class="src">第五章 PDF 第 1 頁；第七章 PDF 第 13 頁、表 7.1.4-16</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v">3 部</div><div class="l">燃氣複循環機組</div></div>
+        <div class="kpi"><div class="v">≤390 萬瓩</div><div class="l">總裝置容量</div></div>
+        <div class="kpi"><div class="v">85%</div><div class="l">排放量計算容量因數</div></div>
+        <div class="kpi"><div class="v">480 公噸／時</div><div class="l">天然氣需求量</div></div>
+      </div>
+      <p>天然氣年需求量採 4,765,440,000 m³／年；商轉、燃煤除役及轉備用時程均為環說書當時規劃，實際期程仍依政府政策與長期電源開發規劃。</p>
+    </section>
+
+    <section id="xd-s-limits">
+      <h2>新建燃氣機組限制與推估排放量</h2>
+      <p class="src">第五章 PDF 第 2、18 頁；第七章 PDF 第 13～15 頁（報告頁 7-13～7-15）</p>
+      <div class="tbl-cap">數值性質對照</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>數值與條件</th><th>適用範圍</th><th>性質</th></tr></thead>
+          <tbody>
+            <tr><td>NOx 小時值</td><td><b>5 ppm</b>；乾基、15% O₂、負載 &gt;70%</td><td>新建機組</td><td>環評排放濃度限值</td></tr>
+            <tr><td>NOx 年平均值</td><td><b>5 ppm</b></td><td>新建機組</td><td>環評排放濃度限值</td></tr>
+            <tr><td>NOx 年排放量</td><td><b>1,735 公噸／年</b></td><td>3 部新機組合計</td><td>環評承諾排放量</td></tr>
+            <tr><td>粒狀污染物</td><td>約 169.2 公噸／年（第五章為 169.22）</td><td>3 部新機組合計</td><td>文件推估量</td></tr>
+            <tr><td>SOx</td><td>約 387.3 公噸／年</td><td>3 部新機組合計</td><td>依天然氣最大含硫量推估</td></tr>
+            <tr><td>SOx 濃度假設</td><td>0.8 ppm</td><td>新建機組</td><td>燃料含硫換算假設，非操作許可值</td></tr>
+            <tr><td>Ammonia slip</td><td>約 257.4 公噸／年</td><td>SCR 系統</td><td>文件推估年排放量</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn"><b>判讀重點：</b>興達原文僅列 Ammonia slip 年排放推估量，未列 2 ppm 濃度承諾；不能把其他電廠的 2 ppm 套用到興達。</div>
+    </section>
+
+    <section id="xd-s-annual">
+      <h2>105–117 年逐年全廠排放量與總量管制線</h2>
+      <p class="src">第七章 PDF 第 15 頁，圖 7.1.4-1；單位：公噸／年</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th class="n">年度</th><th class="n">PM 排放量</th><th class="n">PM 管制線</th><th class="n">SOx 排放量</th><th class="n">SOx 管制線</th><th class="n">NOx 排放量</th><th class="n">NOx 管制線</th></tr></thead>
+          <tbody>
+            <tr><td class="n">105</td><td class="n">759</td><td class="n">758</td><td class="n">8,284</td><td class="n">10,066</td><td class="n">10,578</td><td class="n">12,482</td></tr>
+            <tr><td class="n">106</td><td class="n">627</td><td class="n">758</td><td class="n">7,638</td><td class="n">10,066</td><td class="n">10,495</td><td class="n">12,482</td></tr>
+            <tr><td class="n">107</td><td class="n">375</td><td class="n">720</td><td class="n">6,040</td><td class="n">9,563</td><td class="n">8,169</td><td class="n">11,858</td></tr>
+            <tr><td class="n">108</td><td class="n">373</td><td class="n">720</td><td class="n">4,938</td><td class="n">9,563</td><td class="n">7,369</td><td class="n">11,858</td></tr>
+            <tr><td class="n">109</td><td class="n">335</td><td class="n">720</td><td class="n">4,224</td><td class="n">9,563</td><td class="n">6,792</td><td class="n">11,858</td></tr>
+            <tr><td class="n">110</td><td class="n">335</td><td class="n">720</td><td class="n">4,224</td><td class="n">9,563</td><td class="n">6,792</td><td class="n">11,858</td></tr>
+            <tr><td class="n">111</td><td class="n">335</td><td class="n">720</td><td class="n">3,073</td><td class="n">9,563</td><td class="n">5,770</td><td class="n">11,858</td></tr>
+            <tr><td class="n">112</td><td class="n">335</td><td class="n">720</td><td class="n">1,922</td><td class="n">9,563</td><td class="n">5,053</td><td class="n">11,858</td></tr>
+            <tr><td class="n">113</td><td class="n">284</td><td class="n">720</td><td class="n">715</td><td class="n">9,563</td><td class="n">4,450</td><td class="n">11,858</td></tr>
+            <tr><td class="n">114</td><td class="n">284</td><td class="n">720</td><td class="n">715</td><td class="n">9,563</td><td class="n">4,450</td><td class="n">11,858</td></tr>
+            <tr><td class="n">115</td><td class="n">284</td><td class="n">720</td><td class="n">356</td><td class="n">9,563</td><td class="n">4,450</td><td class="n">11,858</td></tr>
+            <tr><td class="n">116</td><td class="n">235</td><td class="n">720</td><td class="n">—</td><td class="n">9,563</td><td class="n">3,086</td><td class="n">11,858</td></tr>
+            <tr><td class="n">117</td><td class="n">169</td><td class="n">720</td><td class="n">—</td><td class="n">9,563</td><td class="n">1,735</td><td class="n">11,858</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tnote">圖中 116、117 年 SOx 無排放量柱，表 7.1.4-6 亦以「—」表示，並註記較 105 年約 100% 減量；本摘要不自行改寫成數值 0。105 年 PM 排放量 759 與管制線 758 也依原圖照錄，不逕行校正。</p>
+    </section>
+
+    <section id="xd-s-breakdown">
+      <h2>全廠排放組成與減量效益</h2>
+      <p class="src">第七章 PDF 第 16 頁，表 7.1.4-6；單位：公噸／年</p>
+      <p>原表只列 105、107、112～117 年的機組別拆分；106、108～111 年只有前節圖表的全廠總量，未自行補推。</p>
+      <div class="tbl-cap">粒狀污染物 PM</div>
+      <div class="tbl-scroll"><table><thead><tr><th class="n">年度</th><th class="n">既有燃煤</th><th class="n">既有燃氣</th><th class="n">新增燃氣</th><th class="n">全廠推估</th></tr></thead><tbody>
+        <tr><td class="n">105</td><td class="n">620</td><td class="n">139</td><td class="n">—</td><td class="n">759</td></tr><tr><td class="n">107</td><td class="n">232</td><td class="n">143</td><td class="n">—</td><td class="n">375</td></tr><tr><td class="n">112</td><td class="n">159</td><td class="n">143</td><td class="n">33</td><td class="n">335</td></tr><tr><td class="n">113</td><td class="n">52</td><td class="n">143</td><td class="n">89</td><td class="n">284</td></tr><tr><td class="n">114</td><td class="n">28</td><td class="n">143</td><td class="n">113</td><td class="n">284</td></tr><tr><td class="n">115</td><td class="n">26</td><td class="n">89</td><td class="n">169</td><td class="n">284</td></tr><tr><td class="n">116</td><td class="n">—</td><td class="n">66</td><td class="n">169</td><td class="n">235</td></tr><tr><td class="n">117</td><td class="n">—</td><td class="n">—</td><td class="n">169</td><td class="n">169</td></tr>
+      </tbody></table></div>
+      <div class="tbl-cap">硫氧化物 SOx</div>
+      <div class="tbl-scroll"><table><thead><tr><th class="n">年度</th><th class="n">既有燃煤</th><th class="n">既有燃氣</th><th class="n">新增燃氣</th><th class="n">全廠推估</th></tr></thead><tbody>
+        <tr><td class="n">105</td><td class="n">8,284</td><td class="n">—</td><td class="n">—</td><td class="n">8,284</td></tr><tr><td class="n">107</td><td class="n">6,040</td><td class="n">—</td><td class="n">—</td><td class="n">6,040</td></tr><tr><td class="n">112</td><td class="n">1,922</td><td class="n">—</td><td class="n">—</td><td class="n">1,922</td></tr><tr><td class="n">113</td><td class="n">715</td><td class="n">—</td><td class="n">—</td><td class="n">715</td></tr><tr><td class="n">114</td><td class="n">715</td><td class="n">—</td><td class="n">—</td><td class="n">715</td></tr><tr><td class="n">115</td><td class="n">356</td><td class="n">—</td><td class="n">—</td><td class="n">356</td></tr><tr><td class="n">116</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr><tr><td class="n">117</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      </tbody></table></div>
+      <div class="tbl-cap">氮氧化物 NOx</div>
+      <div class="tbl-scroll"><table><thead><tr><th class="n">年度</th><th class="n">既有燃煤</th><th class="n">既有燃氣</th><th class="n">新增燃氣</th><th class="n">全廠推估</th></tr></thead><tbody>
+        <tr><td class="n">105</td><td class="n">7,454</td><td class="n">3,124</td><td class="n">—</td><td class="n">10,578</td></tr><tr><td class="n">107</td><td class="n">4,786</td><td class="n">3,383</td><td class="n">—</td><td class="n">8,169</td></tr><tr><td class="n">112</td><td class="n">1,909</td><td class="n">2,807</td><td class="n">337</td><td class="n">5,053</td></tr><tr><td class="n">113</td><td class="n">728</td><td class="n">2,807</td><td class="n">915</td><td class="n">4,450</td></tr><tr><td class="n">114</td><td class="n">487</td><td class="n">2,807</td><td class="n">1,156</td><td class="n">4,450</td></tr><tr><td class="n">115</td><td class="n">362</td><td class="n">2,353</td><td class="n">1,735</td><td class="n">4,450</td></tr><tr><td class="n">116</td><td class="n">—</td><td class="n">1,351</td><td class="n">1,735</td><td class="n">3,086</td></tr><tr><td class="n">117</td><td class="n">—</td><td class="n">—</td><td class="n">1,735</td><td class="n">1,735</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="xd-s-control">
+      <h2>總量控管與操作條件</h2>
+      <p class="src">第七章報告頁 7-13～7-19；第八章報告頁 8-18～8-19</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>管制項目</th><th>條件</th><th>性質</th></tr></thead>
+          <tbody>
+            <tr><td>全廠總量</td><td>新增 3 部燃氣納入全廠總量；新舊機組重疊期間以操作調配抵減，空污不增量</td><td>環評承諾／總量管制</td></tr>
+            <tr><td>第一階段警戒</td><td>累計排放總量超過各年度上限 <b>80%</b> 時，啟動總量管控</td><td>環評承諾</td></tr>
+            <tr><td>第二階段警戒</td><td>NOx 累計排放量達各年度上限 <b>90%</b> 時，通知電力調度處優先降載</td><td>環評承諾</td></tr>
+            <tr><td>CEMS／異常處理</td><td>依法設置連續自動監測；異常時降載或停止操作並修復</td><td>監測與操作條件</td></tr>
+            <tr><td>秋冬燃煤限制</td><td>10 月至翌年 3 月停止 2 部，另 2 部削減至 70% 用煤量；預估整體減煤 6 成</td><td>操作條件</td></tr>
+            <tr><td>燃煤轉備用</td><td>#1～#2 於 112 年底除役；#3～#4 於 113 年底轉備用，備轉容量率低於 8% 才啟用</td><td>環評承諾／操作條件</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="xd-s-source">
+      <h2>來源與判讀注意事項</h2>
+      <ul>
+        <li>第五章：原始 PDF <code>C05.pdf</code>，SHA-256 <code>1a22cde301a472ec67b8816c98672151c0cdbbcf7f5e7d07b8c82b039bea7650</code>。</li>
+        <li>第七章：原始 PDF <code>C07.pdf</code>，SHA-256 <code>1b06ce21766e019a9b78ed36761b3e83ed348765f7b6c799bb672df3114f891f</code>。</li>
+        <li>第八章：原始 PDF <code>C08.pdf</code>，SHA-256 <code>31c6db7384b5bbd78b2803902c4136a2fdec319a79fa42fbcd792c2d1b6eeaa1</code>。</li>
+      </ul>
+      <div class="note"><b>限制分類：</b>「總量管制線」才是全廠上限；圖表逐年排放量與表 7.1.4-6 全廠排放量是文件推估。NOx 1,735 公噸／年在正文明載為承諾排放量；PM、SOx、Ammonia slip 為推估量。</div>
+      <p>環說書未列新建機組實際核發之操作許可證數值，本摘要不臆測；後續若要核對實際許可限制，應另以核發之固定污染源操作許可證為準。</p>
+    </section>
+  </section>
 </main>
 </div>
 <script>
   const root=document.documentElement, body=document.body;
-  const PLANTS=['taichung','hsiehho','dalin'];
+  const PLANTS=['taichung','hsiehho','dalin','hsingta'];
   const BRAND={
     taichung:['台中電廠燃氣計畫 · 環說書摘要','一期（2 部）╱二期（4 部）'],
     hsiehho:['協和電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
-    dalin:['大林電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫']
+    dalin:['大林電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
+    hsingta:['興達電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫']
   };
   let curPlant='taichung', curSub='p1';
 
@@ -1777,9 +1928,9 @@
   document.querySelector('.plant-tabs').addEventListener('keydown',e=>{
     const cur=planttabs.indexOf(document.activeElement); if(cur<0) return;
     let n=cur;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%3;
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+2)%3;
-    else if(e.key==='Home') n=0; else if(e.key==='End') n=2; else return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%PLANTS.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+PLANTS.length-1)%PLANTS.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=PLANTS.length-1; else return;
     e.preventDefault(); selectPlant(PLANTS[n],{scrollTop:false}); planttabs[n].focus();
   });
 
