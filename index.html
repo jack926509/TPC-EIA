@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>台電四大電廠燃氣計畫環評摘要｜台中・協和・大林・興達</title>
+<title>台電五廠燃氣計畫環評摘要｜台中・協和・大林・興達・通霄</title>
 <style>
   :root{
     --ink:#1b2733; --ink-soft:#48586a; --paper:#fbfaf6; --panel:#ffffff;
@@ -322,9 +322,12 @@
   body[data-theme="hsiehho"]{ --gas:#0a6e8a; --gas-soft:#e0eff3; --gas-dark:#085a72; --ring:#0a6e8a }
   body[data-theme="dalin"]{ --gas:#0f6e54; --gas-soft:#e6f1ec; --gas-dark:#0b5642; --ring:#0f6e54 }
   body[data-theme="hsingta"]{ --gas:#80691c; --gas-soft:#f6f0d8; --gas-dark:#5f4d13; --ring:#80691c }
+  body[data-theme="tunghsiao"]{ --gas:#6f4f86; --gas-soft:#f2eaf7; --gas-dark:#503762; --ring:#6f4f86 }
   .wrap{grid-template-columns:268px minmax(0,1fr)}
   main,.plant-panel,.phase-panel{min-width:0}
   #plant-hsingta code{overflow-wrap:anywhere;word-break:break-all}
+  #plant-tunghsiao code{overflow-wrap:anywhere;word-break:break-all}
+  #plant-tunghsiao table{min-width:760px}
 
   /* ===== 頂層電廠分頁 ===== */
   .plant-tabs{display:flex; gap:8px; max-width:1240px; margin:0 auto; padding:16px 22px 2px}
@@ -379,7 +382,7 @@
   /* ===== 手機 ===== */
   @media(max-width:880px){
     .wrap{grid-template-columns:minmax(0,1fr)}
-    .plant-tabs{padding:52px 16px 2px; gap:6px}
+    .plant-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:52px 16px 2px;gap:6px}
     .plant-tabs button{font-size:13.5px; padding:9px 6px}
     .plant-tabs button small{font-size:10px}
     main{padding-top:26px}
@@ -400,6 +403,7 @@
   <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和<small>更新改建</small></button>
   <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
   <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達<small>更新改建</small></button>
+  <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>第二期更新</small></button>
 </div>
 <div class="wrap">
 <aside aria-label="章節導覽">
@@ -489,6 +493,12 @@
     <a href="#xd-s-breakdown">排放組成</a>
     <a href="#xd-s-control">總量與操作條件</a>
     <a href="#xd-s-source">來源與判讀</a>
+  </nav></div>
+    <div class="nav-block" data-nav="tunghsiao"><nav aria-label="通霄章節">
+    <a href="#tn-overview">計畫規模</a>
+    <a href="#tn-air">空污限制</a>
+    <a href="#tn-water">用水、廢水與溫排水</a>
+    <a href="#tn-sources">來源與判讀</a>
   </nav></div>
   </div>
 </aside>
@@ -1772,16 +1782,101 @@
       <p>環說書未列新建機組實際核發之操作許可證數值，本摘要不臆測；後續若要核對實際許可限制，應另以核發之固定污染源操作許可證為準。</p>
     </section>
   </section>
+<section class="plant-panel" id="plant-tunghsiao" role="tabpanel" aria-labelledby="ptab-tunghsiao" hidden>
+    <section id="tn-overview">
+      <h2>計畫規模與時程</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="v">5 部</div><div class="l">新建燃氣複循環機組</div></div>
+        <div class="kpi"><div class="v">≤330 萬瓩</div><div class="l">總裝置容量</div></div>
+        <div class="kpi"><div class="v">約 13 公頃</div><div class="l">計畫用地</div></div>
+        <div class="kpi"><div class="v">民國 118 年起</div><div class="l">規劃陸續商轉</div></div>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>文件內容</th><th>性質</th><th>明確來源</th></tr></thead>
+          <tbody>
+            <tr><td>機組與容量</td><td>5 部燃氣複循環機組，合計裝置容量不超過 330 萬瓩</td><td>計畫規模</td><td>第五章 PDF 第 2 頁／報告頁 5-1</td></tr>
+            <tr><td>商轉時程</td><td>規劃自民國 118 年起陸續商轉</td><td>環說書當時規劃</td><td>第五章 PDF 第 2 頁／報告頁 5-1</td></tr>
+            <tr><td>天然氣需求</td><td>406.2 公噸／時；約 267 萬公噸／年</td><td>文件需求量</td><td>第五章 PDF 第 12 頁／報告頁 5-11</td></tr>
+            <tr><td>輸氣設施</td><td>36 吋天然氣管線</td><td>計畫設施</td><td>第五章 PDF 第 2 頁／報告頁 5-1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tn-air">
+      <h2>空氣污染限制與推估量</h2>
+      <div class="tbl-cap">環評承諾與控制目標</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>數值與條件</th><th>適用範圍</th><th>性質</th><th>明確來源</th></tr></thead>
+          <tbody>
+            <tr><td>NOx 小時排放濃度</td><td><b>5 ppm</b>；乾基、15% O₂、機組負載率 ≥70%</td><td>新建第 4～8 號燃氣機組</td><td>環評承諾</td><td>第五章 PDF 第 13 頁／報告頁 5-12／表 5.4.1-1</td></tr>
+            <tr><td>NOx 年平均排放濃度</td><td><b>≤4 ppm</b></td><td>新建第 4～8 號燃氣機組</td><td>控制目標</td><td>第五章 PDF 第 13 頁／報告頁 5-12／表 5.4.1-1</td></tr>
+            <tr><td>NOx 年排放量</td><td><b>1,061 公噸／年</b></td><td>新建第 4～8 號燃氣機組合計</td><td>環評承諾排放量</td><td>第五章 PDF 第 14 頁／報告頁 5-13／表 5.4.1-2</td></tr>
+            <tr><td>全廠 NOx 組成</td><td>既有第 6 號 523＋一期新建第 1～3 號 2,117＋二期新建第 4～8 號 1,061＝3,701 公噸／年</td><td>更新後全廠</td><td>文件彙整值，非單一機組限值</td><td>第五章 PDF 第 14 頁／報告頁 5-13／表 5.4.1-2</td></tr>
+            <tr><td>控制設備</td><td>低氮氧化物燃燒器及選擇性觸媒還原設備（SCR）</td><td>新建機組</td><td>污染防制措施</td><td>第五章 PDF 第 3、13 頁／報告頁 5-2、5-12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-cap">第七章空品模式採用的文件推估</div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>污染物</th><th>推估年排放量</th><th>模式濃度前提</th><th>性質</th><th>明確來源</th></tr></thead>
+          <tbody>
+            <tr><td>粒狀污染物</td><td>129 公噸／年</td><td>1 mg/Nm³</td><td>文件推估／空品模式輸入</td><td>第七章 PDF 第 31 頁／報告頁 7-30／表 7.1.2-12</td></tr>
+            <tr><td>SOx</td><td>295 公噸／年</td><td>0.8 ppm</td><td>文件推估／空品模式輸入</td><td>第七章 PDF 第 31 頁／報告頁 7-30／表 7.1.2-12</td></tr>
+            <tr><td>NOx</td><td>1,326 公噸／年</td><td>5 ppm</td><td>文件推估／空品模式輸入</td><td>第七章 PDF 第 31 頁／報告頁 7-30／表 7.1.2-12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn"><b>不可合併的差異：</b>第五章的 NOx 1,061 公噸／年是第 4～8 號機組之環評承諾排放量；第七章的 1,326 公噸／年是空品模式採用的文件推估。兩者性質與計算用途不同，應分別保留，不可互相覆蓋。</div>
+    </section>
+
+    <section id="tn-water">
+      <h2>用水、廢水、冷卻水與溫排水限制</h2>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>數值與條件</th><th>性質</th><th>明確來源</th></tr></thead>
+          <tbody>
+            <tr><td>初始總用水量</td><td>2,199 公噸／日，其中自來水 999 公噸／日，淡化水 1,200 公噸／日</td><td>文件需求量</td><td>第五章 PDF 第 10 頁／報告頁 5-9</td></tr>
+            <tr><td>回收後補充水</td><td>706 公噸／日，其中自來水 498、淡化水 208 公噸／日</td><td>回收設計後需求量</td><td>第五章 PDF 第 10 頁／報告頁 5-9</td></tr>
+            <tr><td>海水淡化能力</td><td>1,200 公噸／日</td><td>設計能力</td><td>第五章 PDF 第 10 頁／報告頁 5-9</td></tr>
+            <tr><td>製程用水回收率</td><td>≥80%</td><td>環評承諾</td><td>第五章 PDF 第 3 頁／報告頁 5-2／表 5-1</td></tr>
+            <tr><td>二期製程廢水</td><td>產生量 369 公噸／日；放流水量 0～120 公噸／日</td><td>環評承諾／水量範圍</td><td>第五章 PDF 第 14、17 頁／報告頁 5-13、5-16／表 5.4.2-1</td></tr>
+            <tr><td>一期加二期製程廢水</td><td>產生量 581 公噸／日；放流水量 212～332 公噸／日</td><td>文件彙整值</td><td>第五章 PDF 第 17 頁／報告頁 5-16／表 5.4.2-1</td></tr>
+            <tr><td>生活污水</td><td>62 公噸／日</td><td>文件推估量</td><td>第五章 PDF 第 17 頁／報告頁 5-16／表 5.4.2-1</td></tr>
+            <tr><td>冷卻水量</td><td>90 CMS；5 管，每管 18 CMS</td><td>設計水量</td><td>第五章 PDF 第 12 頁／報告頁 5-11；第七章 PDF 第 72 頁／報告頁 7-71</td></tr>
+            <tr><td>溫排水條件</td><td>排放口水溫 ≤42°C；距排放口 500 公尺處之水溫差 ≤4°C</td><td>文件引用之排放條件</td><td>第五章 PDF 第 3 頁／報告頁 5-2；第七章 PDF 第 72 頁／報告頁 7-71</td></tr>
+            <tr><td>模式最大升溫</td><td>3.40°C；低潮、流速 50 cm/s 情境</td><td>文件推估／模擬結果</td><td>第七章 PDF 第 74 頁／報告頁 7-73／表 7.1.5-9</td></tr>
+            <tr><td>海淡濃排水</td><td>1,800 公噸／日</td><td>文件推估量</td><td>第五章 PDF 第 3 頁／報告頁 5-2；第七章 PDF 第 71～72 頁／報告頁 7-70～7-71</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>法規判讀：</b>本頁只記錄環說書引用的數值及承諾，不將文件內的歷史法規表列值宣稱為現行法規。現行排放標準及實際操作許可值仍須另行查核。</div>
+    </section>
+
+    <section id="tn-sources">
+      <h2>來源、雜湊與可追溯性</h2>
+      <ul>
+        <li>第五章：<code>通霄電廠第二期更新改建計畫_第5章.pdf</code>，21 頁；SHA-256 <code>5a3897dc4bf918b8109a24cd064f5cc226e589a4aa65dce4bfe8751b30234d97</code>；<a href="https://drive.google.com/file/d/1BRoM8ZEY5ph0E7tobF7ShkWMWivz_L9X/view">Google Drive 原始公開連結</a>。</li>
+        <li>第七章：<code>通霄電廠第二期更新改建計畫_第7章.pdf</code>，189 頁；SHA-256 <code>1cbaaa4656d06c9685d99c592f90a8096c4fea294fc0a89364854fc7ff9dc0ff</code>；<a href="https://drive.google.com/file/d/1v-GrHsJ0Vi_QjrFo7powEhRuw-hvuf_U/view">Google Drive 原始公開連結</a>。</li>
+      </ul>
+      <p>兩份 PDF 均已轉為逐頁 Markdown，保留連續 PDF 頁碼標記、原始公開連結及 SHA-256。逐頁檢查顯示第 5 章 21／21 頁、第 7 章 189／189 頁均有對應頁面。</p>
+      <div class="note"><b>限制分類：</b>本摘要明確區分環評承諾、控制目標、設計或需求量、文件推估與模式結果。環說書未提供實際核發之固定污染源操作許可證數值，本頁不自行推定。</div>
+    </section>
+  </section>
 </main>
 </div>
 <script>
   const root=document.documentElement, body=document.body;
-  const PLANTS=['taichung','hsiehho','dalin','hsingta'];
+  const PLANTS=['taichung','hsiehho','dalin','hsingta','tunghsiao'];
   const BRAND={
     taichung:['台中電廠燃氣計畫 · 環說書摘要','一期（2 部）╱二期（4 部）'],
     hsiehho:['協和電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
     dalin:['大林電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
-    hsingta:['興達電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫']
+    hsingta:['興達電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
+    tunghsiao:['通霄電廠燃氣計畫 · 環說書摘要','第二期更新改建計畫']
   };
   let curPlant='taichung', curSub='p1';
 
