@@ -65,12 +65,12 @@ class FivePlantSiteTests(unittest.TestCase):
             cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
             self.assertIn("PDF 第", cells[-1])
 
-    def test_mobile_tabs_use_two_column_wrapping_grid(self):
+    def test_mobile_tabs_use_single_row_horizontal_scroll(self):
         self.assertRegex(
             INDEX,
             re.compile(
-                r"@media\(max-width:880px\).*?\.plant-tabs\{[^}]*display:grid;"
-                r"[^}]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)",
+                r"@media\(max-width:880px\).*?\.plant-tabs\{[^}]*display:flex;"
+                r"[^}]*flex-wrap:nowrap;[^}]*overflow-x:auto",
                 re.S,
             ),
         )

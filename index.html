@@ -78,7 +78,7 @@
   .bar-row{display:grid; grid-template-columns:200px 1fr 56px; align-items:center; gap:12px; margin:7px 0}
   .bar-row .bl{font-size:12.5px; color:var(--ink-soft); text-align:right; line-height:1.3}
   .bar-row .bar{background:#eef1f0; border-radius:6px; height:22px; overflow:hidden}
-  .bar-row .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--steel),#5a7d97); border-radius:6px}
+  .bar-row .bar i{display:block; height:100%; background:var(--steel); border-radius:6px}
   .bar-row .bar i.zero{background:var(--flame)}
   .bar-row .bv{font-size:14px; font-weight:700; color:var(--steel); font-variant-numeric:tabular-nums}
   .bar-row .bv.flame{color:var(--flame)}
@@ -198,7 +198,7 @@
 <style id="enhance">
   /* 閱讀進度條 */
   #progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:1000;
-    background:linear-gradient(90deg,var(--gas),var(--flame)); transition:width .1s linear}
+    background:var(--gas); transition:width .1s linear}
   /* 控制鈕（手機目錄用） */
   .ctrl-btn{font:inherit; font-size:13px; font-weight:600; cursor:pointer; line-height:1;
     padding:8px 12px; border-radius:20px; border:1px solid var(--line);
@@ -366,7 +366,7 @@
   .cut-row{display:grid; grid-template-columns:120px 1fr 120px; align-items:center; gap:12px; margin:9px 0}
   .cut-row .cl{font-size:12.5px; font-weight:600; color:var(--ink)}
   .cut-row .cbar{position:relative; height:24px; background:#eef3f5; border-radius:6px; overflow:hidden}
-  .cut-row .cbar .old{position:absolute; left:0; top:0; height:100%; background:linear-gradient(90deg,var(--flame),#d98a5e); border-radius:6px}
+  .cut-row .cbar .old{position:absolute; left:0; top:0; height:100%; background:var(--flame); border-radius:6px}
   .cut-row .cbar .new{position:absolute; left:0; top:0; height:100%; background:var(--gas); border-radius:6px}
   .cut-row .cv{font-size:12.5px; font-variant-numeric:tabular-nums; text-align:right; line-height:1.35}
   .cut-row .cv .o{color:var(--flame); text-decoration:line-through; opacity:.8}
@@ -390,12 +390,83 @@
     .cut-row .cv{text-align:left}
     #plant-dalin .cut-row{grid-template-columns:1fr}
   }
+  /* ===== 統一技術資料儀表板 ===== */
+  :root{
+    --paper:#f4f6f5; --panel:#fff; --ink:#17232d; --ink-soft:#536270;
+    --line:#dce2e0; --rule:#cbd4d2; --radius:14px;
+    --shadow:0 1px 2px rgba(20,40,50,.05),0 8px 24px rgba(20,40,50,.06);
+    --shadow-hover:0 2px 5px rgba(20,40,50,.08),0 12px 28px rgba(20,40,50,.08);
+  }
+  body{background:var(--paper);color:var(--ink)}
+  .site-toolbar{position:sticky;top:0;z-index:920;display:flex;align-items:center;min-height:72px;
+    padding:10px 22px;background:rgba(244,246,245,.97);border-bottom:1px solid var(--line)}
+  .site-toolbar #navToggle{flex:0 0 auto}
+  .wrap{grid-template-columns:280px minmax(0,1fr);max-width:1440px}
+  aside{top:72px;height:calc(100vh - 72px);padding:30px 24px 60px;border-right:1px solid var(--line)}
+  main{width:100%;max-width:1120px;padding:38px 52px 120px}
+  main,.plant-panel,.phase-panel{min-width:0}
+  .plant-panel p,.plant-panel li{text-wrap:pretty}
+
+  .plant-tabs{display:flex;gap:8px;width:min(100%,1160px);margin:0 auto;padding:0}
+  .plant-tabs button{flex:1;min-height:50px;padding:8px 10px;border-radius:11px;line-height:1.25;
+    transition:background var(--t) ease-out,color var(--t) ease-out,border-color var(--t) ease-out}
+  .plant-panel:not([hidden]){animation-duration:.18s;animation-timing-function:ease-out}
+
+  .plant-hero{margin:0 0 22px;padding:28px 30px;background:var(--panel);border:1px solid var(--line);
+    border-top:5px solid var(--gas);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hero-kicker{font-size:12px;line-height:1.4;letter-spacing:.12em;color:var(--gas);font-weight:800}
+  .plant-hero h1{margin:8px 0 6px;font-size:clamp(26px,3vw,38px);line-height:1.22;text-wrap:balance}
+  .hero-subtitle{margin:0;color:var(--ink-soft);font-size:16px}
+  .hero-disclaimer{margin:16px 0 0;padding:10px 12px;color:var(--ink-soft);font-size:12.5px;
+    background:#faf7ef;border:1px solid #eadfc8;border-radius:8px}
+  .hero-disclaimer b{color:var(--flame)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+  .hero-stat{min-width:0;padding:13px 14px;background:var(--gas-soft);border:1px solid var(--line);border-radius:10px}
+  .hero-stat .value{font-size:clamp(19px,2vw,25px);line-height:1.15;color:var(--gas);font-weight:800;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .hero-stat .label{margin-top:5px;color:var(--ink-soft);font-size:11.5px;line-height:1.45}
+
+  .phase-tabs{margin:0 0 18px;padding:5px;background:#e9eeec;border-radius:12px}
+  .phase-tabs button{min-height:46px;border-color:transparent;box-shadow:none}
+  .phase-panel>section,.plant-panel>section{margin:0 0 18px;padding:26px 28px;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,40,50,.04);scroll-margin-top:94px}
+  .phase-panel>section h2,.plant-panel>section h2{font-size:22px;line-height:1.35;text-wrap:balance}
+  .kpis{gap:10px}
+  .kpi{border-radius:10px;box-shadow:none}
+  .kpi .v{font-size:23px}
+  table,.tbl-scroll{border-radius:9px}
+  .note{border-radius:0 9px 9px 0}
+  .src{background:#f6f8f7}
+  #plant-hsingta code,#plant-tunghsiao code{overflow-wrap:anywhere;word-break:break-all}
+
+  @media(max-width:880px){
+    .site-toolbar{min-height:0;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+    .site-toolbar #navToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:static;
+      min-height:44px;padding:8px 12px;border-radius:10px;z-index:auto;box-shadow:none}
+    .plant-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;width:auto;margin:0;padding:0 2px 2px;
+      scrollbar-width:thin;overscroll-behavior-inline:contain}
+    .plant-tabs button{flex:0 0 auto;min-width:105px;min-height:44px;font-size:13.5px;padding:7px 9px}
+    .plant-tabs button small{font-size:10px}
+    .wrap{grid-template-columns:minmax(0,1fr)}
+    aside{top:0;height:100dvh;padding-top:calc(26px + env(safe-area-inset-top));transition:transform .18s ease-out}
+    main{padding:20px 14px 72px}
+    .plant-hero{padding:21px 18px;margin-bottom:16px}
+    .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .phase-panel>section,.plant-panel>section{padding:21px 18px;margin-bottom:14px;scroll-margin-top:82px}
+    .phase-tabs{overflow-x:auto;flex-wrap:nowrap}
+    .phase-tabs button{flex:0 0 min(180px,62vw);min-height:44px}
+  }
+  @media(max-width:460px){
+    .hero-stats{grid-template-columns:1fr}
+    .plant-hero h1{font-size:26px}
+  }
   @media (prefers-reduced-motion: reduce){ .plant-panel:not([hidden]){animation:none} }
 </style>
 </head>
 <body data-plant="taichung" data-theme="taichung">
 <a class="skip" href="#mainContent">跳至內容</a>
 <div id="progress"></div>
+<div class="site-toolbar">
 <button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="sidebarNav">☰ 目錄</button>
 <button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
 <div class="plant-tabs" role="tablist" aria-label="電廠選擇">
@@ -404,6 +475,7 @@
   <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
   <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達<small>更新改建</small></button>
   <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>第二期更新</small></button>
+</div>
 </div>
 <div class="wrap">
 <aside aria-label="章節導覽">
@@ -504,15 +576,19 @@
 </aside>
 <main id="mainContent" tabindex="-1">
 <section class="plant-panel" id="plant-taichung" role="tabpanel" aria-labelledby="ptab-taichung">
+  <header class="plant-hero">
+      <div class="hero-kicker">環境影響評估重點摘要</div>
+      <h1>台中電廠燃氣計畫</h1>
+      <p class="hero-subtitle">一期、二期與機組更替整合摘要</p>
+      <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">6 部</div><div class="label">一、二期新建燃氣機組</div></div><div class="hero-stat"><div class="value">2 期</div><div class="label">一期與二期計畫</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">4 ppm</div><div class="label">二期 NOx 年平均目標</div></div></div>
+    </header>
   <div class="phase-tabs" role="tablist" aria-label="台中計畫分頁">
     <button id="tab-p1" class="on" role="tab" aria-selected="true" tabindex="0" onclick="showSubPhase('p1')">一期<small>2 部燃氣 · 109 年</small></button>
     <button id="tab-p2" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p2')">二期<small>4 部燃氣 · 114 年</small></button>
     <button id="tab-p3" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p3')">機組更替<small>全程整合 · 一期→二期</small></button>
   </div>
-  <div id="panel-p1" class="phase-panel on" role="tabpanel" aria-labelledby="tab-p1"><header class="hero">
-  <h1>台中發電廠新建燃氣機組計畫（一期）</h1>
-  <div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自環說書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁為準。</div>
-</header>
+  <div id="panel-p1" class="phase-panel on" role="tabpanel" aria-labelledby="tab-p1"><div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自環說書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁為準。</div>
 
 <!-- 5.1 -->
 <section id="tc-a51">
@@ -736,10 +812,7 @@
 </section>
 </div>
   <div id="panel-p2" class="phase-panel" role="tabpanel" aria-labelledby="tab-p2">
-<header class="hero">
-  <h1>台中電廠第二期新建燃氣機組計畫</h1>
-  <div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自環說書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁為準。</div>
-</header>
+<div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自環說書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁為準。</div>
 
 <!-- 5.1 -->
 <section id="tc-s51">
@@ -987,17 +1060,7 @@
 
 </div>
   <div id="panel-p3" class="phase-panel" role="tabpanel" aria-labelledby="tab-p3">
-<header class="hero">
-  <div class="eyebrow">跨期整合 · 新舊機組更替全程</div>
-  <h1>台中電廠 燃氣化機組更替時序（一期＋二期整合）</h1>
-  <div class="meta">
-    <span><b>起點</b> 全燃煤運轉（10 部 55 萬瓩燃煤）</span>
-    <span><b>一期</b> 新增 2 部燃氣（113／114 年）</span>
-    <span><b>二期</b> 再增 4 部燃氣（120～124 年）</span>
-    <span><b>終點</b> 6 部燃氣 · 發電無煤化</span>
-  </div>
-  <div class="disc"><b>提醒：</b>本頁整合<b>一期</b>（109 年定稿）與<b>二期</b>（114 年定稿）兩本環說書之機組調度內容。兩本書編寫時點不同：一期規劃燃煤「轉備用」，二期更新為 #1～#4「拆除」、#5～#10「轉緊急備用」；二期較新者為準。年份標示「明載」為環說書記載，「推估」為依錨點推算，僅供參考。</div>
-</header>
+<div class="disc"><b>提醒：</b>本頁整合<b>一期</b>（109 年定稿）與<b>二期</b>（114 年定稿）兩本環說書之機組調度內容。兩本書編寫時點不同：一期規劃燃煤「轉備用」，二期更新為 #1～#4「拆除」、#5～#10「轉緊急備用」；二期較新者為準。年份標示「明載」為環說書記載，「推估」為依錨點推算，僅供參考。</div>
 
 <!-- 一二期對照卡 -->
 <section id="tc-m0">
@@ -1191,11 +1254,14 @@
 </section>
 </div>
 </section>
-<section class="plant-panel" id="plant-hsiehho" role="tabpanel" aria-labelledby="ptab-hsiehho" hidden>
-<header class="hero">
-  <h1>協和發電廠更新改建計畫</h1>
-  <div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自報告書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁／表為準。標示 <span class="fix">［已校正］</span> 者為對照原文後修訂之處。</div>
-</header>
+<section class="plant-panel" id="plant-hsiehho" role="tabpanel" aria-labelledby="ptab-hsiehho" hidden><header class="plant-hero">
+      <div class="hero-kicker">環境影響評估重點摘要</div>
+      <h1>協和發電廠更新改建計畫</h1>
+      <p class="hero-subtitle">燃氣機組更新改建環評摘要</p>
+      <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">2 部</div><div class="label">新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤260 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">14.5 公頃</div><div class="label">最終填海面積</div></div></div>
+    </header>
+<div class="disc"><b>提醒：</b>本頁為原文重點摘要，數值引自報告書內文與表格。表格係由 PDF 還原，若需正式引用，請以原始 PDF 對應頁／表為準。標示 <span class="fix">［已校正］</span> 者為對照原文後修訂之處。</div>
 
 <!-- 5.1 -->
 <section id="hh-s51">
@@ -1478,11 +1544,14 @@
 </section>
 
 </section>
-<section class="plant-panel" id="plant-dalin" role="tabpanel" aria-labelledby="ptab-dalin" hidden>
-<header class="hero">
-  <h1>大林發電廠燃氣機組更新改建計畫</h1>
-  <div class="disc"><b>提醒：</b>本頁聚焦<b>營運期間</b>之環境保護設施與管制限制（空汙、溫室氣體、溫排水、噪音、地質、廢棄物等），施工期間與其他環境項目已略去。數值引自環說書內文與表格，正式引用請以原始 PDF 對應頁／表為準。</div>
-</header>
+<section class="plant-panel" id="plant-dalin" role="tabpanel" aria-labelledby="ptab-dalin" hidden><header class="plant-hero">
+      <div class="hero-kicker">環境影響評估重點摘要</div>
+      <h1>大林發電廠燃氣機組更新改建計畫</h1>
+      <p class="hero-subtitle">營運期間環境限制摘要</p>
+      <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">2 部</div><div class="label">新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤140 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">140.5 CMS</div><div class="label">全廠溫排水量</div></div></div>
+    </header>
+<div class="disc"><b>提醒：</b>本頁聚焦<b>營運期間</b>之環境保護設施與管制限制（空汙、溫室氣體、溫排水、噪音、地質、廢棄物等），施工期間與其他環境項目已略去。數值引自環說書內文與表格，正式引用請以原始 PDF 對應頁／表為準。</div>
 
 <!-- 5.1 -->
 <section id="dl-s51">
@@ -1675,7 +1744,13 @@
 </section>
 
 </section>
-<section class="plant-panel" id="plant-hsingta" role="tabpanel" aria-labelledby="ptab-hsingta" hidden>
+<section class="plant-panel" id="plant-hsingta" role="tabpanel" aria-labelledby="ptab-hsingta" hidden><header class="plant-hero">
+      <div class="hero-kicker">環境影響評估重點摘要</div>
+      <h1>興達電廠燃氣機組更新改建計畫</h1>
+      <p class="hero-subtitle">環評限制與逐年排放摘要</p>
+      <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">3 部</div><div class="label">新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤390 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">1,735 公噸／年</div><div class="label">NOx 承諾排放量</div></div></div>
+    </header>
     <section id="xd-s-basic">
       <h2>計畫規模與計算前提</h2>
       <p class="src">第五章 PDF 第 1 頁；第七章 PDF 第 13 頁、表 7.1.4-16</p>
@@ -1782,7 +1857,13 @@
       <p>環說書未列新建機組實際核發之操作許可證數值，本摘要不臆測；後續若要核對實際許可限制，應另以核發之固定污染源操作許可證為準。</p>
     </section>
   </section>
-<section class="plant-panel" id="plant-tunghsiao" role="tabpanel" aria-labelledby="ptab-tunghsiao" hidden>
+<section class="plant-panel" id="plant-tunghsiao" role="tabpanel" aria-labelledby="ptab-tunghsiao" hidden><header class="plant-hero">
+      <div class="hero-kicker">環境影響評估重點摘要</div>
+      <h1>通霄電廠第二期更新改建計畫</h1>
+      <p class="hero-subtitle">環評限制與文件推估摘要</p>
+      <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">5 部</div><div class="label">新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤330 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">4 ppm</div><div class="label">NOx 年平均目標</div></div></div>
+    </header>
     <section id="tn-overview">
       <h2>計畫規模與時程</h2>
       <div class="kpis">
@@ -1890,6 +1971,11 @@
     body.classList.remove('nav-open');
     document.getElementById('navToggle').setAttribute('aria-expanded','false');
   }
+  function keepPlantTabVisible(){
+    if(!window.matchMedia('(max-width:880px)').matches) return;
+    const active=document.getElementById('ptab-'+curPlant);
+    if(active) requestAnimationFrame(()=>active.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'}));
+  }
 
   /* ---- 閱讀進度條 + 回到頂端 ---- */
   const prog=document.getElementById('progress'), toTop=document.getElementById('toTop');
@@ -1934,6 +2020,7 @@
       t.tabIndex=p===plant?0:-1;
       document.getElementById('plant-'+p).hidden=(p!==plant);
     });
+    keepPlantTabVisible();
     updateBrand(plant);
     if(plant==='taichung'){ showSubPhase(curSub,{fromPlant:true}); }
     else { syncNav(); refreshSpy(); }
@@ -2049,6 +2136,7 @@
 
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
+  window.addEventListener('resize',keepPlantTabVisible,{passive:true});
   toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 
   /* ---- 初始化 ---- */
