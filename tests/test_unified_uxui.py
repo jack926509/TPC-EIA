@@ -63,6 +63,12 @@ class UnifiedUxUiTests(unittest.TestCase):
         )
         self.assertIn("window.addEventListener('resize',keepPlantTabVisible", INDEX)
 
+    def test_mobile_drawer_has_an_accessible_close_path(self):
+        self.assertIn('id="navClose"', INDEX)
+        self.assertIn('aria-label="關閉章節導覽"', INDEX)
+        self.assertIn("navClose.onclick=()=>setNavOpen(false)", INDEX)
+        self.assertIn("if(e.key==='Escape'", INDEX)
+
     def test_verified_eia_values_remain_present(self):
         for value in ("1,935.2", "872.2", "2,501", "1,735", "1,061", "1,326"):
             with self.subTest(value=value):

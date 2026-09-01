@@ -84,6 +84,18 @@ class FivePlantSiteTests(unittest.TestCase):
             ),
         )
 
+    def test_hsingta_sources_link_to_the_verified_drive_pdfs(self):
+        for file_id in (
+            "1jj1Z5FZROa5dy8cpa4xWhvnxpnb8zwqP",
+            "1Q_u32T8BSv8x5igjRVSPnbWcf182Z6PO",
+            "1fKrq59JMTYWBx3AgrEKT2ijWfL25WXcV",
+        ):
+            with self.subTest(file_id=file_id):
+                self.assertIn(
+                    f'href="https://drive.google.com/file/d/{file_id}/view"',
+                    INDEX,
+                )
+
     def test_existing_routes_remain_bound_to_their_tabs(self):
         for slug in ("taichung", "hsiehho", "dalin", "hsingta"):
             with self.subTest(slug=slug):

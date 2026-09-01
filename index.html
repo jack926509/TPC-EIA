@@ -401,6 +401,7 @@
   .site-toolbar{position:sticky;top:0;z-index:920;display:flex;align-items:center;min-height:72px;
     padding:10px 22px;background:rgba(244,246,245,.97);border-bottom:1px solid var(--line)}
   .site-toolbar #navToggle{flex:0 0 auto}
+  #navClose{display:none}
   .wrap{grid-template-columns:280px minmax(0,1fr);max-width:1440px}
   aside{top:72px;height:calc(100vh - 72px);padding:30px 24px 60px;border-right:1px solid var(--line)}
   main{width:100%;max-width:1120px;padding:38px 52px 120px}
@@ -443,6 +444,8 @@
     .site-toolbar{min-height:0;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
     .site-toolbar #navToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:static;
       min-height:44px;padding:8px 12px;border-radius:10px;z-index:auto;box-shadow:none}
+    #navClose{display:flex;align-items:center;justify-content:center;min-height:44px;
+      margin:0 0 18px auto;border-radius:10px}
     .plant-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;width:auto;margin:0;padding:0 2px 2px;
       scrollbar-width:thin;overscroll-behavior-inline:contain}
     .plant-tabs button{flex:0 0 auto;min-width:105px;min-height:44px;font-size:13.5px;padding:7px 9px}
@@ -467,7 +470,7 @@
 <a class="skip" href="#mainContent">跳至內容</a>
 <div id="progress"></div>
 <div class="site-toolbar">
-<button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="sidebarNav">☰ 目錄</button>
+<button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="chapterDrawer">☰ 目錄</button>
 <button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
 <div class="plant-tabs" role="tablist" aria-label="電廠選擇">
   <button id="ptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectPlant('taichung')">台中<small>燃氣一二期</small></button>
@@ -478,7 +481,8 @@
 </div>
 </div>
 <div class="wrap">
-<aside aria-label="章節導覽">
+<aside id="chapterDrawer" aria-label="章節導覽">
+  <button id="navClose" class="ctrl-btn" aria-label="關閉章節導覽">× 關閉</button>
   <div class="brand" id="brand">台中電廠燃氣計畫 · 環說書摘要</div>
   <div class="brand-sub" id="brandSub">一期（2 部）╱二期（4 部）</div>
   <div id="sidebarNav">
@@ -1849,9 +1853,9 @@
     <section id="xd-s-source">
       <h2>來源與判讀注意事項</h2>
       <ul>
-        <li>第五章：原始 PDF <code>C05.pdf</code>，SHA-256 <code>1a22cde301a472ec67b8816c98672151c0cdbbcf7f5e7d07b8c82b039bea7650</code>。</li>
-        <li>第七章：原始 PDF <code>C07.pdf</code>，SHA-256 <code>1b06ce21766e019a9b78ed36761b3e83ed348765f7b6c799bb672df3114f891f</code>。</li>
-        <li>第八章：原始 PDF <code>C08.pdf</code>，SHA-256 <code>31c6db7384b5bbd78b2803902c4136a2fdec319a79fa42fbcd792c2d1b6eeaa1</code>。</li>
+        <li>第五章：原始 PDF <code>C05.pdf</code>，24 頁；SHA-256 <code>1a22cde301a472ec67b8816c98672151c0cdbbcf7f5e7d07b8c82b039bea7650</code>；<a href="https://drive.google.com/file/d/1jj1Z5FZROa5dy8cpa4xWhvnxpnb8zwqP/view">Google Drive 原始公開連結</a>。</li>
+        <li>第七章：原始 PDF <code>C07.pdf</code>，168 頁；SHA-256 <code>1b06ce21766e019a9b78ed36761b3e83ed348765f7b6c799bb672df3114f891f</code>；<a href="https://drive.google.com/file/d/1Q_u32T8BSv8x5igjRVSPnbWcf182Z6PO/view">Google Drive 原始公開連結</a>。</li>
+        <li>第八章：原始 PDF <code>C08.pdf</code>，58 頁；SHA-256 <code>31c6db7384b5bbd78b2803902c4136a2fdec319a79fa42fbcd792c2d1b6eeaa1</code>；<a href="https://drive.google.com/file/d/1fKrq59JMTYWBx3AgrEKT2ijWfL25WXcV/view">Google Drive 原始公開連結</a>。</li>
       </ul>
       <div class="note"><b>限制分類：</b>「總量管制線」才是全廠上限；圖表逐年排放量與表 7.1.4-6 全廠排放量是文件推估。NOx 1,735 公噸／年在正文明載為承諾排放量；PM、SOx、Ammonia slip 為推估量。</div>
       <p>環說書未列新建機組實際核發之操作許可證數值，本摘要不臆測；後續若要核對實際許可限制，應另以核發之固定污染源操作許可證為準。</p>
@@ -2126,12 +2130,22 @@
 
   /* ---- 手機目錄抽屜 ---- */
   const navToggle=document.getElementById('navToggle');
-  navToggle.onclick=()=>{ body.classList.toggle('nav-open');
-    navToggle.setAttribute('aria-expanded', body.classList.contains('nav-open')?'true':'false'); };
+  const navClose=document.getElementById('navClose');
+  function setNavOpen(open,restoreFocus=true){
+    body.classList.toggle('nav-open',open);
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+    if(open) navClose.focus();
+    else if(restoreFocus) navToggle.focus();
+  }
+  navToggle.onclick=()=>setNavOpen(!body.classList.contains('nav-open'));
+  navClose.onclick=()=>setNavOpen(false);
   document.addEventListener('click',e=>{
     if(body.classList.contains('nav-open') && !e.target.closest('aside') && !e.target.closest('#navToggle')){
-      body.classList.remove('nav-open'); navToggle.setAttribute('aria-expanded','false');
+      setNavOpen(false,false);
     }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && body.classList.contains('nav-open')) setNavOpen(false);
   });
 
   window.addEventListener('scroll',onScroll,{passive:true});
