@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台電五廠燃氣計畫環評摘要｜台中・協和・大林・興達・通霄</title>
+<style>
+  :root{
+    --ink:#1b2733; --ink-soft:#48586a; --paper:#fbfaf6; --panel:#ffffff;
+    --line:#e3e0d6; --rule:#cfd8dc;
+    --gas:#0f7a6e;        /* 天然氣青綠 — 主色 */
+    --gas-soft:#e3f1ee;
+    --flame:#c8551b;      /* 警示／數據強調 */
+    --steel:#37536b;      /* 設施鋼藍 */
+    --shadow:0 1px 3px rgba(20,40,50,.06),0 8px 24px rgba(20,40,50,.05);
+    --shadow-hover:0 2px 6px rgba(20,40,50,.10),0 14px 34px rgba(20,40,50,.10);
+    --ring:#0f7a6e; --t:.18s;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC","Heiti TC","微軟正黑體",system-ui,sans-serif;
+    line-height:1.72; font-size:16px;
+  }
+  /* layout */
+  .wrap{display:grid; grid-template-columns:268px 1fr; max-width:1240px; margin:0 auto; min-height:100vh}
+  /* sidebar */
+  aside{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    border-right:1px solid var(--line); padding:30px 22px 60px; background:var(--panel);
+  }
+  .brand{font-size:13px; letter-spacing:.06em; color:var(--gas); font-weight:700; margin-bottom:4px}
+  .brand-sub{font-size:12px; color:var(--ink-soft); margin-bottom:26px; line-height:1.5}
+  nav a{display:block; text-decoration:none; color:var(--ink-soft); padding:5px 10px; border-radius:7px;
+    font-size:14px; transition:.15s; border-left:2px solid transparent}
+  nav a:hover{background:var(--gas-soft); color:var(--gas)}
+  nav a.active{background:var(--gas-soft); color:var(--gas); border-left-color:var(--gas); font-weight:600}
+  nav .grp{font-size:12px; letter-spacing:.08em; color:#9aa6b2; margin:20px 0 6px 10px; font-weight:700}
+  nav a.sub{padding-left:24px; font-size:13.5px}
+  /* main */
+  main{padding:54px 60px 120px; max-width:860px}
+  header.hero{margin-bottom:48px; padding-bottom:28px; border-bottom:2px solid var(--ink)}
+  .eyebrow{font-size:12.5px; letter-spacing:.14em; color:var(--flame); font-weight:700; text-transform:uppercase}
+  h1{font-size:30px; line-height:1.3; margin:12px 0 14px; font-weight:800; letter-spacing:-.01em}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--ink-soft)}
+  .meta b{color:var(--ink); font-weight:600}
+  .disc{margin-top:18px; font-size:12.5px; color:var(--ink-soft); background:#fff7ef;
+    border:1px solid #f0d9c2; border-radius:8px; padding:10px 14px}
+  .disc b{color:var(--flame)}
+  section{margin:0 0 52px; scroll-margin-top:24px}
+  h2{font-size:23px; font-weight:800; margin:0 0 6px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px}
+  h2 .num{font-size:14px; color:var(--gas); font-weight:700; font-variant-numeric:tabular-nums}
+  h2::after{content:""; flex:1; height:1px; background:var(--rule)}
+  h3{font-size:17px; font-weight:700; margin:26px 0 8px; color:var(--steel)}
+  h4{font-size:15px; font-weight:700; margin:18px 0 6px; color:var(--ink)}
+  p{margin:8px 0}
+  ul{margin:8px 0; padding-left:20px} li{margin:4px 0}
+  .lead{color:var(--ink-soft)}
+  /* key figures */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:18px 0}
+  .kpi{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; box-shadow:var(--shadow)}
+  .kpi .v{font-size:24px; font-weight:800; color:var(--gas); line-height:1.1; font-variant-numeric:tabular-nums}
+  .kpi .v.flame{color:var(--flame)}
+  .kpi .l{font-size:12.5px; color:var(--ink-soft); margin-top:6px}
+  /* table */
+  .tbl-cap{font-size:13px; font-weight:700; color:var(--steel); margin:22px 0 6px}
+  table{width:100%; border-collapse:collapse; font-size:13.5px; margin-bottom:8px; background:var(--panel);
+    border:1px solid var(--line); border-radius:10px; overflow:hidden}
+  th,td{padding:8px 11px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{background:var(--steel); color:#fff; font-weight:600; font-size:13px; border-bottom:none}
+  tbody tr:nth-child(even){background:#f7f9f9}
+  td.n,th.n{text-align:right; font-variant-numeric:tabular-nums}
+  .tnote{font-size:11.5px; color:var(--ink-soft); margin:2px 0 0}
+  /* coal chart */
+  .coal-chart{background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px 14px; margin:14px 0; box-shadow:var(--shadow)}
+  .bar-row{display:grid; grid-template-columns:200px 1fr 56px; align-items:center; gap:12px; margin:7px 0}
+  .bar-row .bl{font-size:12.5px; color:var(--ink-soft); text-align:right; line-height:1.3}
+  .bar-row .bar{background:#eef1f0; border-radius:6px; height:22px; overflow:hidden}
+  .bar-row .bar i{display:block; height:100%; background:var(--steel); border-radius:6px}
+  .bar-row .bar i.zero{background:var(--flame)}
+  .bar-row .bv{font-size:14px; font-weight:700; color:var(--steel); font-variant-numeric:tabular-nums}
+  .bar-row .bv.flame{color:var(--flame)}
+  .coal-chart .cu{font-size:11.5px; color:var(--ink-soft); text-align:right; margin-top:6px}
+  /* ladder */
+  .ladder{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:14px 0}
+  .ladder .step{background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:12px 10px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px}
+  .ladder .step.term{border-color:var(--gas); background:var(--gas-soft)}
+  .ladder .stage{font-size:12px; color:var(--ink-soft); line-height:1.3; font-weight:600; min-height:34px}
+  .ladder .stage small{font-weight:400; color:#9aa6b2}
+  .ladder .run{font-size:14px; color:var(--gas); background:#fff; border:1px solid var(--gas-soft);
+    border-radius:6px; padding:5px 6px; text-align:center}
+  .ladder .step.term .run{background:#fff}
+  .ladder .bk{font-size:11.5px; color:var(--steel)}
+  .ladder .coal{font-size:11.5px; color:var(--ink-soft); border-top:1px dashed var(--line); padding-top:6px}
+  .ladder .coal.flame{color:var(--flame); font-weight:700}
+  .ladder .cut{color:var(--flame); font-weight:700; margin-left:2px}
+  /* horizontal timeline */
+  .timeline{margin:14px 0}
+  .tl-track{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; position:relative}
+  .tl-col{position:relative; display:flex; flex-direction:column; text-align:center;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:13px 9px; box-shadow:var(--shadow)}
+  .tl-col.term{border-color:var(--gas); background:var(--gas-soft)}
+  .tl-yr{font-size:12.5px; font-weight:800; color:var(--ink); margin-bottom:8px; font-variant-numeric:tabular-nums}
+  .tl-yr .yt{display:inline-block; font-size:9.5px; font-weight:600; vertical-align:middle; margin-left:4px;
+    padding:1px 5px; border-radius:10px; background:var(--steel); color:#fff; letter-spacing:.03em}
+  .tl-yr .yt.e{background:#fff; color:var(--flame); border:1px solid var(--flame)}
+  /* 燃氣圓點 + 連續時間軸軌道（已上線區段染綠）*/
+  .tl-gas{position:relative; font-size:12px; color:var(--gas); min-height:34px; display:flex; align-items:center;
+    justify-content:center; gap:5px; line-height:1.3; font-weight:600; margin-bottom:6px}
+  .tl-gas::before{content:""; position:absolute; left:-13px; right:-13px; top:50%; height:3px;
+    transform:translateY(-50%); background:var(--rule); border-radius:2px; z-index:0}
+  .tl-gas:has(.dot.on)::before{background:rgba(15,122,110,.38)}
+  .tl-col:first-child .tl-gas::before{left:8px}
+  .tl-col:last-child .tl-gas::before{right:8px}
+  .tl-gas .gn{position:relative; z-index:1; font-size:12px; font-weight:800; color:var(--gas);
+    background:var(--panel); border:1px solid var(--gas-soft); border-radius:20px; padding:1px 7px;
+    font-variant-numeric:tabular-nums; margin-right:3px}
+  .tl-gas .gn i{font-style:normal; font-weight:600; font-size:9.5px; opacity:.65}
+  .tl-col:not(:has(.dot.on)) .tl-gas .gn{color:#9aa6b2; border-color:var(--line)}
+  .tl-col.term .tl-gas .gn{background:#fff}
+  .tl-gas .dot{position:relative; z-index:1; width:9px; height:9px; border-radius:50%; background:#cdded9; flex:none}
+  .tl-gas .dot.on{background:var(--gas); box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--gas-soft)}
+  .tl-col.term .tl-gas .dot.on{box-shadow:0 0 0 2px var(--gas-soft),0 0 0 4px #fff}
+  .tl-stage{background:var(--steel); color:#fff; border-radius:8px; padding:8px 6px; font-size:12.5px;
+    font-weight:600; line-height:1.3; position:relative}
+  .tl-col.term .tl-stage{background:var(--gas)}
+  .tl-stage .phase{display:block; font-size:10.5px; letter-spacing:.05em; opacity:.8; font-weight:400; margin-bottom:2px}
+  .tl-stage small{font-weight:400; opacity:.75}
+  .tl-coal{margin-top:10px; display:flex; flex-direction:column; gap:6px; align-items:center}
+  .tl-coal .run{font-size:12.5px; font-weight:700; color:var(--ink); background:#fff;
+    border:1px solid var(--line); border-radius:20px; padding:2px 10px}
+  .tl-coal .run.g6{color:var(--gas); border-color:var(--gas); background:var(--gas-soft)}
+  /* 退場事件色票：拆除=橘、轉備用=鋼藍 */
+  .tl-coal .ev{font-size:11px; color:var(--ink-soft); line-height:1.35}
+  .tl-coal .ev small{font-size:10px; opacity:.85}
+  .tl-coal .ev.bk,.tl-coal .ev.cut{display:inline-block; padding:4px 9px 4px 8px; border-radius:7px;
+    border-left:3px solid; font-weight:600}
+  .tl-coal .ev.bk{color:var(--steel); background:#eef3f6; border-left-color:var(--steel)}
+  .tl-coal .ev.cut{color:var(--flame); background:#fdf0e8; border-left-color:var(--flame)}
+  .tl-axis{display:flex; justify-content:space-between; align-items:center; margin-top:14px;
+    padding-top:10px; border-top:2px solid var(--ink); font-size:11.5px; color:var(--ink-soft)}
+  .tl-axis .arrow{font-weight:700; color:var(--ink); letter-spacing:.1em}
+  /* 推估欄：虛線邊框傳達不確定性（終期仍維持綠色強調）*/
+  .tl-col:has(.yt.e){border-style:dashed; border-color:#d8b9a6}
+  .tl-col.term:has(.yt.e){border-color:var(--gas)}
+  /* 圖例 */
+  .tl-legend{display:flex; flex-wrap:wrap; gap:8px 16px; margin:4px 0 14px; font-size:11.5px;
+    color:var(--ink-soft); align-items:center}
+  .tl-legend span{display:inline-flex; align-items:center; gap:5px}
+  .tl-legend .k{width:11px; height:11px; border-radius:50%; flex:none}
+  .tl-legend .k.on{background:var(--gas); box-shadow:0 0 0 2px var(--gas-soft)}
+  .tl-legend .k.off{background:#cdded9}
+  .tl-legend .kc{width:14px; height:11px; border-radius:3px; border-left:3px solid; flex:none}
+  .tl-legend .kc.cut{background:#fdf0e8; border-left-color:var(--flame)}
+  .tl-legend .kc.bk{background:#eef3f6; border-left-color:var(--steel)}
+  .tl-legend .kb{font-style:normal; font-size:9.5px; font-weight:600; padding:1px 5px; border-radius:10px}
+  .tl-legend .kb.s{background:var(--steel); color:#fff}
+  .tl-legend .kb.e{background:#fff; color:var(--flame); border:1px solid var(--flame)}
+  /* 終期「無煤化」徽章 */
+  .tl-badge{display:inline-block; margin-top:8px; font-size:10.5px; font-weight:800; letter-spacing:.04em;
+    color:#fff; background:var(--gas); border-radius:20px; padding:2px 9px}
+  /* callout */
+  .note{background:var(--gas-soft); border-left:3px solid var(--gas); border-radius:0 8px 8px 0;
+    padding:12px 16px; margin:16px 0; font-size:14px}
+  .note b{color:var(--gas)}
+  /* 原文出處標註 */
+  .src{font-size:12px; color:var(--steel); background:#f3f6f7; border:1px dashed var(--rule);
+    border-radius:6px; padding:5px 11px; margin:2px 0 14px; line-height:1.55}
+  .src::before{content:"📄 原文出處　"; font-weight:700; color:var(--gas)}
+  .src b{color:var(--flame); font-weight:600; font-variant-numeric:tabular-nums}
+  .src .pg{color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  @media(max-width:880px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static; height:auto; border-right:none; border-bottom:1px solid var(--line)}
+    main{padding:32px 22px 80px}
+    nav{columns:2; column-gap:18px}
+  }
+</style>
+
+<style>
+  .phase-tabs{display:flex; gap:8px; margin-bottom:22px}
+  .phase-tabs button{flex:1; font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+    padding:10px 8px; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink-soft);
+    line-height:1.3}
+  .phase-tabs button small{display:block; font-weight:400; font-size:11px; color:#9aa6b2; margin-top:2px}
+  .phase-tabs button.on{background:var(--gas); color:#fff; border-color:var(--gas)}
+  .phase-tabs button.on small{color:rgba(255,255,255,.85)}
+  .phase-panel{display:none}
+  .phase-panel.on{display:block}
+  .nav-block{display:none}
+  .nav-block.on{display:block}
+</style>
+
+<style id="enhance">
+  /* 閱讀進度條 */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:1000;
+    background:var(--gas); transition:width .1s linear}
+  /* 控制鈕（手機目錄用） */
+  .ctrl-btn{font:inherit; font-size:13px; font-weight:600; cursor:pointer; line-height:1;
+    padding:8px 12px; border-radius:20px; border:1px solid var(--line);
+    background:var(--panel); color:var(--ink-soft); box-shadow:var(--shadow); transition:.15s}
+  .ctrl-btn:hover{color:var(--gas); border-color:var(--gas)}
+  .ctrl-btn.on{background:var(--gas); color:#fff; border-color:var(--gas)}
+  /* 回到頂端 */
+  #toTop{position:fixed; right:18px; bottom:22px; z-index:900; width:44px; height:44px;
+    border-radius:50%; border:none; background:var(--gas); color:#fff; font-size:21px; cursor:pointer;
+    box-shadow:0 4px 14px rgba(15,122,110,.42); opacity:0; pointer-events:none; transition:.2s}
+  #toTop.show{opacity:1; pointer-events:auto}
+  #toTop:hover{background:var(--gas-dark)}
+  /* 手機目錄鈕（桌機隱藏） */
+  #navToggle{display:none}
+  /* 表格橫向捲動 */
+  .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-bottom:8px}
+  .tbl-scroll table{margin-bottom:0}
+  /* 一二期對照卡強調 */
+  table.cmp td:nth-child(2){color:var(--gas); font-weight:600}
+  table.cmp td:nth-child(3){color:var(--steel); font-weight:600}
+  table.cmp td:first-child{font-weight:600; color:var(--ink)}
+
+  /* === 手機易讀模式 === */
+  @media(max-width:880px){
+    body{font-size:16.5px; line-height:1.78}
+    .ctrl-btn{padding:7px 10px; font-size:12px}
+    /* 側欄改為左側抽屜 */
+    aside{position:fixed; top:0; left:0; width:84%; max-width:320px; height:100vh; z-index:950;
+      transform:translateX(-100%); transition:transform .25s ease; border-bottom:none;
+      border-right:1px solid var(--line); box-shadow:6px 0 30px rgba(0,0,0,.28)}
+    body.nav-open aside{transform:translateX(0)}
+    body.nav-open::after{content:""; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:940}
+    nav{columns:1}
+    #navToggle{display:inline-flex; align-items:center; gap:6px;
+      position:fixed; top:8px; left:10px; z-index:960}
+    main{padding-top:62px}
+    h1{font-size:25px}
+    h2{font-size:21px}
+    .phase-tabs button{padding:9px 6px}
+
+    /* === 機組更替時序圖：手機改為垂直時間軸，免橫向捲動 === */
+    .timeline{overflow:visible}
+    .tl-track{display:block; min-width:0; margin-left:4px}
+    /* 中和桌機卡片：手機改用左連接線＋節點 */
+    .tl-col{display:block; text-align:left; position:relative; padding:2px 0 22px 18px;
+      background:none; border:0; border-radius:0; box-shadow:none; border-left:2px solid var(--rule)}
+    .tl-col.term{background:none; border:0; border-left:2px solid var(--rule)}
+    .tl-col:has(.yt.e){border-left-style:solid; border-left-color:var(--rule)}
+    .tl-col:last-child{border-left-color:transparent; padding-bottom:2px}
+    .tl-gas::before{display:none}
+    .tl-col::after{
+      content:""; position:absolute; left:-7px; top:5px;
+      width:12px; height:12px; border-radius:50%; background:var(--steel);
+      border:2px solid var(--paper)}
+    .tl-col.term::after{background:var(--gas)}
+    .tl-yr{font-size:14px; margin-bottom:6px}
+    .tl-gas{justify-content:flex-start; min-height:0; flex-wrap:wrap; margin:2px 0 8px}
+    .tl-coal{flex-direction:row; flex-wrap:wrap; align-items:center;
+      justify-content:flex-start; gap:8px 10px; margin-top:10px}
+    .tl-coal .ev{text-align:left}
+    .tl-axis{flex-direction:column; gap:6px; align-items:stretch; text-align:center}
+
+    /* === 退場階梯：兩欄、終期卡跨欄強調 === */
+    .ladder{grid-template-columns:1fr 1fr; gap:9px}
+    .ladder .step.term{grid-column:1 / -1}
+    .ladder .stage{min-height:0}
+
+    /* === 用煤量長條圖：標籤獨立一行，長條與數值同列 === */
+    .bar-row{grid-template-columns:1fr 46px; grid-template-areas:"lbl lbl" "bar val";
+      gap:4px 10px; align-items:center}
+    .bar-row .bl{grid-area:lbl; text-align:left; font-size:12px; font-weight:600; color:var(--ink)}
+    .bar-row .bar{grid-area:bar}
+    .bar-row .bv{grid-area:val}
+
+    /* === 對照表：橫向捲動容器加視覺提示，避免版面溢出 === */
+    .tbl-scroll{border:1px solid var(--line); border-radius:10px}
+    .tbl-scroll table{border:none; border-radius:0}
+  }
+</style>
+
+<style id="ux">
+  /* 鍵盤焦點環 */
+  a:focus-visible,button:focus-visible,.phase-tabs button:focus-visible{
+    outline:2px solid var(--ring); outline-offset:2px; border-radius:5px}
+  /* 跳至內容（鍵盤/報讀器）*/
+  .skip{position:absolute; left:8px; top:-46px; z-index:1100; background:var(--gas); color:#fff;
+    padding:8px 14px; border-radius:0 0 8px 8px; font-size:13px; font-weight:600; text-decoration:none;
+    transition:top var(--t)}
+  .skip:focus{top:0}
+  /* 內文跨分頁連結 */
+  .xtab{color:var(--gas); font-weight:600; text-decoration:underline; text-underline-offset:2px}
+  /* 跳至內容後不在容器上顯示焦點框 */
+  #mainContent:focus{outline:none}
+  /* === 互動回饋（僅滑鼠裝置）=== */
+  @media (hover:hover){
+    .kpi,.ladder .step,.tl-col{transition:transform var(--t),box-shadow var(--t),border-color var(--t)}
+    .kpi:hover,.ladder .step:hover,.tl-col:hover{
+      transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:var(--gas)}
+    .ladder .step.term:hover,.tl-col.term:hover{border-color:var(--gas)}
+    main tbody tr{transition:background var(--t)}
+    main tbody tr:hover{background:var(--gas-soft)}
+  }
+  .phase-tabs button{transition:background var(--t),color var(--t),border-color var(--t)}
+  /* 分頁切換淡入 */
+  @keyframes panelIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  .phase-panel.on{animation:panelIn .22s ease both}
+  /* 尊重「減少動態效果」 */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important}
+    .phase-panel.on{animation:none}
+    #progress{transition:none}
+  }
+</style>

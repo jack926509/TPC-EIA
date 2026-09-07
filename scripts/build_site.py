@@ -4,16 +4,19 @@ import os
 from pathlib import Path
 import re
 
-BASE = os.environ.get("TPC_EIA_SOURCE_DIR", str(Path(__file__).resolve().parents[2]))
-AUX_OUT_DIR = os.environ.get("TPC_EIA_AUX_OUT_DIR", BASE)
-TC = os.path.join(BASE, "台中燃氣計劃/台中電廠燃氣計畫_一二期環說書重點摘要.html")
-HH = os.path.join(BASE, "協和/協和電廠環評_5-7-8-9章重點摘要.html")
-DL = os.path.join(BASE, "大林/大林電廠環說書_5-7-8-10章重點摘要.html")
-XD = os.path.join(BASE, "興達/興達電廠環評_5-7-8章重點摘要.html")
-XD_OUT = os.path.join(AUX_OUT_DIR, "興達/index.html")
-TN = os.path.join(BASE, "通霄/通霄電廠環評_5-7章重點摘要.html")
-TN_OUT = os.path.join(AUX_OUT_DIR, "通霄/index.html")
-OUT_DIR = os.environ.get("TPC_EIA_OUT_DIR", os.path.join(BASE, "TPC-EIA"))
+ROOT = Path(__file__).resolve().parents[1]
+# Explicit legacy source directory; otherwise use the versioned site fragments.
+BASE = os.environ.get("TPC_EIA_SOURCE_DIR")
+BUNDLED_SOURCE_DIR = ROOT / "sources" / "site"
+AUX_OUT_DIR = os.environ.get("TPC_EIA_AUX_OUT_DIR")
+TC = os.path.join(BASE, "台中燃氣計劃/台中電廠燃氣計畫_一二期環說書重點摘要.html") if BASE else None
+HH = os.path.join(BASE, "協和/協和電廠環評_5-7-8-9章重點摘要.html") if BASE else None
+DL = os.path.join(BASE, "大林/大林電廠環說書_5-7-8-10章重點摘要.html") if BASE else None
+XD = os.path.join(BASE, "興達/興達電廠環評_5-7-8章重點摘要.html") if BASE else None
+XD_OUT = os.path.join(AUX_OUT_DIR, "興達/index.html") if AUX_OUT_DIR else None
+TN = os.path.join(BASE, "通霄/通霄電廠環評_5-7章重點摘要.html") if BASE else None
+TN_OUT = os.path.join(AUX_OUT_DIR, "通霄/index.html") if AUX_OUT_DIR else None
+OUT_DIR = os.environ.get("TPC_EIA_OUT_DIR", str(ROOT))
 OUT = os.path.join(OUT_DIR, "index.html")
 XD_DEPLOY_OUT = os.path.join(OUT_DIR, "hsingta/index.html")
 TN_DEPLOY_OUT = os.path.join(OUT_DIR, "tunghsiao/index.html")
@@ -75,7 +78,21 @@ def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
 
-tc, hh, dl, xd, tn = read(TC), read(HH), read(DL), read(XD), read(TN)
+def require_files(paths):
+    missing = [str(path) for path in paths if not Path(path).is_file()]
+    if missing:
+        raise SystemExit("建置來源不完整，缺少以下檔案：\n" + "\n".join(missing))
+
+
+if BASE:
+    require_files((TC, HH, DL, XD, TN))
+    tc, hh, dl, xd, tn = read(TC), read(HH), read(DL), read(XD), read(TN)
+else:
+    names = ("head", "tc_p1", "tc_p2", "tc_p3", "tc_nav1", "tc_nav2", "tc_nav3",
+             "hh_main", "hh_nav", "dl_main", "dl_nav", "hsingta", "tunghsiao")
+    require_files(BUNDLED_SOURCE_DIR / (name + ".html") for name in names)
+    fragments = {name: read(BUNDLED_SOURCE_DIR / (name + ".html")) for name in names}
+    xd, tn = fragments["hsingta"], fragments["tunghsiao"]
 
 def prefix(html, p):
     html = re.sub(r'id="([^"]+)"', lambda m: f'id="{p}-{m.group(1)}"', html)
@@ -116,35 +133,42 @@ def strip_source_hero(html):
     preserved = disc.group(0) if disc else ""
     return html[:match.start()] + preserved + html[match.end():]
 
-# ---------- 台中：三個 panel 內容 ----------
-p1s = tc.index('<div id="panel1"')
-p2s = tc.index('<div id="panel2"')
-p3s = tc.index('<div id="panel3"')
-mend = tc.index('</main>')
-tc_p1 = prefix(inner_div(tc[p1s:p2s]), "tc")
-tc_p2 = prefix(inner_div(tc[p2s:p3s]), "tc")
-tc_p3 = prefix(inner_div(tc[p3s:mend]), "tc")
-tc_p1, tc_p2, tc_p3 = map(strip_source_hero, (tc_p1, tc_p2, tc_p3))
-# 修正台中內文跨分頁連結 #tc-pN -> #taichung/pN
-for n in ("1", "2", "3"):
-    tc_p3 = tc_p3.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
-    tc_p1 = tc_p1.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
-    tc_p2 = tc_p2.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
+if BASE:
+    # ---------- 台中：三個 panel 內容 ----------
+    p1s = tc.index('<div id="panel1"')
+    p2s = tc.index('<div id="panel2"')
+    p3s = tc.index('<div id="panel3"')
+    mend = tc.index('</main>')
+    tc_p1 = prefix(inner_div(tc[p1s:p2s]), "tc")
+    tc_p2 = prefix(inner_div(tc[p2s:p3s]), "tc")
+    tc_p3 = prefix(inner_div(tc[p3s:mend]), "tc")
+    tc_p1, tc_p2, tc_p3 = map(strip_source_hero, (tc_p1, tc_p2, tc_p3))
+    # 修正台中內文跨分頁連結 #tc-pN -> #taichung/pN
+    for n in ("1", "2", "3"):
+        tc_p3 = tc_p3.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
+        tc_p1 = tc_p1.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
+        tc_p2 = tc_p2.replace(f'href="#tc-p{n}"', f'href="#taichung/p{n}"')
 
-# ---------- 台中：三套側欄 nav 內容 ----------
-tc_nav1 = prefix(inner_tag(tc, r'<nav id="toc1"'), "tc")
-tc_nav2 = prefix(inner_tag(tc, r'<nav id="toc"'), "tc")
-tc_nav3 = prefix(inner_tag(tc, r'<nav id="toc3"'), "tc")
+    # ---------- 台中：三套側欄 nav 內容 ----------
+    tc_nav1 = prefix(inner_tag(tc, r'<nav id="toc1"'), "tc")
+    tc_nav2 = prefix(inner_tag(tc, r'<nav id="toc"'), "tc")
+    tc_nav3 = prefix(inner_tag(tc, r'<nav id="toc3"'), "tc")
 
-# ---------- 協和 ----------
-hh_main = prefix(inner_tag(hh, r'<main id="mainContent"', "</main>"), "hh")
-hh_main = strip_source_hero(hh_main)
-hh_nav = prefix(inner_tag(hh, r'<nav id="toc"'), "hh")
+    # ---------- 協和 ----------
+    hh_main = prefix(inner_tag(hh, r'<main id="mainContent"', "</main>"), "hh")
+    hh_main = strip_source_hero(hh_main)
+    hh_nav = prefix(inner_tag(hh, r'<nav id="toc"'), "hh")
 
-# ---------- 大林 ----------
-dl_main = prefix(inner_tag(dl, r'<main id="mainContent"', "</main>"), "dl")
-dl_main = strip_source_hero(dl_main)
-dl_nav = prefix(inner_tag(dl, r'<nav id="toc"'), "dl")
+    # ---------- 大林 ----------
+    dl_main = prefix(inner_tag(dl, r'<main id="mainContent"', "</main>"), "dl")
+    dl_main = strip_source_hero(dl_main)
+    dl_nav = prefix(inner_tag(dl, r'<nav id="toc"'), "dl")
+
+else:
+    tc_p1, tc_p2, tc_p3 = (fragments[f"tc_p{n}"] for n in (1, 2, 3))
+    tc_nav1, tc_nav2, tc_nav3 = (fragments[f"tc_nav{n}"] for n in (1, 2, 3))
+    hh_main, hh_nav = fragments["hh_main"], fragments["hh_nav"]
+    dl_main, dl_nav = fragments["dl_main"], fragments["dl_nav"]
 
 # ---------- 興達 ----------
 xd_main = prefix(inner_tag(xd, r'<main id="mainContent"', "</main>"), "xd")
@@ -155,7 +179,7 @@ tn_main = prefix(inner_tag(tn, r'<main id="mainContent"', "</main>"), "tn")
 tn_nav = prefix(inner_tag(tn, r'<nav id="toc"'), "tn")
 
 # ---------- 取台中 head（含三段 style），加客製 ----------
-head = tc[: tc.index("</head>")]
+head = tc[: tc.index("</head>")] if BASE else fragments["head"]
 head = head.replace(
     "<title>台中電廠燃氣計畫環說書 重點摘要（一期／二期／機組更替）</title>",
     "<title>台電五廠燃氣計畫環評摘要｜台中・協和・大林・興達・通霄</title>",
@@ -590,24 +614,28 @@ os.makedirs(OUT_DIR, exist_ok=True)
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(head + "\n" + BODY)
 
-os.makedirs(os.path.dirname(XD_OUT), exist_ok=True)
-with open(XD_OUT, "w", encoding="utf-8") as f:
-    f.write(xd)
+if XD_OUT:
+    os.makedirs(os.path.dirname(XD_OUT), exist_ok=True)
+    with open(XD_OUT, "w", encoding="utf-8") as f:
+        f.write(xd)
 
 os.makedirs(os.path.dirname(XD_DEPLOY_OUT), exist_ok=True)
 with open(XD_DEPLOY_OUT, "w", encoding="utf-8") as f:
     f.write(xd)
 
-os.makedirs(os.path.dirname(TN_OUT), exist_ok=True)
-with open(TN_OUT, "w", encoding="utf-8") as f:
-    f.write(tn)
+if TN_OUT:
+    os.makedirs(os.path.dirname(TN_OUT), exist_ok=True)
+    with open(TN_OUT, "w", encoding="utf-8") as f:
+        f.write(tn)
 
 os.makedirs(os.path.dirname(TN_DEPLOY_OUT), exist_ok=True)
 with open(TN_DEPLOY_OUT, "w", encoding="utf-8") as f:
     f.write(tn)
 
 print("WROTE", OUT, os.path.getsize(OUT), "bytes")
-print("WROTE", XD_OUT, os.path.getsize(XD_OUT), "bytes")
+if XD_OUT:
+    print("WROTE", XD_OUT, os.path.getsize(XD_OUT), "bytes")
 print("WROTE", XD_DEPLOY_OUT, os.path.getsize(XD_DEPLOY_OUT), "bytes")
-print("WROTE", TN_OUT, os.path.getsize(TN_OUT), "bytes")
+if TN_OUT:
+    print("WROTE", TN_OUT, os.path.getsize(TN_OUT), "bytes")
 print("WROTE", TN_DEPLOY_OUT, os.path.getsize(TN_DEPLOY_OUT), "bytes")
