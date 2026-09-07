@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib
+import os
 import tempfile
 import unittest
 
@@ -9,7 +10,7 @@ from scripts.verify_eia_sources import audit_pair, audit_sources
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_ROOT = ROOT.parent
+SOURCE_ROOT = Path(os.environ.get("TPC_EIA_DATA_DIR", ROOT / "source-data"))
 
 
 class SourceTraceabilityTests(unittest.TestCase):
@@ -51,6 +52,19 @@ class SourceTraceabilityTests(unittest.TestCase):
             self.assertEqual(result.pdf_pages, 2)
             self.assertEqual(result.marker_count, 2)
             self.assertEqual(result.sha256, digest)
+
+            original = md_path.read_text(encoding="utf-8")
+            for replacement in ("0" * 64, "invalid", "", digest + "00"):
+                with self.subTest(sha=replacement):
+                    md_path.write_text(original.replace(digest, replacement) + "\n" + digest,
+                                       encoding="utf-8")
+                    result = audit_pair(pdf_path, md_path)
+                    self.assertFalse(result.ok)
+                    self.assertIn("Markdown 未記錄正確 SHA-256", result.errors)
+            md_path.write_text(original + f"\n- SHA-256：{digest}", encoding="utf-8")
+            self.assertFalse(audit_pair(pdf_path, md_path).ok, "重複 SHA 欄位應被拒絕")
+            md_path.write_text(original.replace(f"`{digest}`", digest.upper()), encoding="utf-8")
+            self.assertTrue(audit_pair(pdf_path, md_path).ok)
 
     def test_audit_pair_rejects_non_continuous_page_markers(self):
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -121,7 +135,8 @@ class SourceTraceabilityTests(unittest.TestCase):
             self.assertIn("Markdown 記錄的原始 PDF 檔名不一致", result.errors)
             self.assertIn("Markdown 記錄的 PDF 頁數不一致", result.errors)
 
-    @unittest.skipUnless((SOURCE_ROOT / "台中燃氣計劃").is_dir(), "本機未提供環評來源工作區")
+    @unittest.skipUnless(SOURCE_ROOT.is_dir() or os.environ.get("TPC_EIA_REQUIRE_SOURCES") == "1",
+                         "本機未提供環評來源工作區；正式驗收需 TPC_EIA_REQUIRE_SOURCES=1")
     def test_current_five_plant_workspace_has_15_traceable_pairs(self):
         report = audit_sources(SOURCE_ROOT)
 

@@ -7,6 +7,7 @@ import argparse
 from dataclasses import dataclass
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 from typing import Sequence, Tuple
@@ -125,7 +126,11 @@ def audit_pair(pdf_path: Path, markdown_path: Path, plant: str = "", chapter: st
         errors.append("頁碼標記不連續")
     if marker_count != pdf_pages:
         errors.append("頁碼標記數與 PDF 頁數不一致")
-    if digest not in markdown:
+    declared_hashes = re.findall(r"^- SHA-256：([^\n]*)$", markdown, re.MULTILINE)
+    declared_hash = declared_hashes[0].strip() if len(declared_hashes) == 1 else ""
+    if re.fullmatch(r"`[0-9a-fA-F]{64}`", declared_hash):
+        declared_hash = declared_hash[1:-1]
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", declared_hash) or declared_hash.lower() != digest:
         errors.append("Markdown 未記錄正確 SHA-256")
 
     if not re.search(r"^# \S.+$", markdown, re.MULTILINE):
@@ -202,7 +207,7 @@ def report_as_dict(report: AuditReport) -> dict:
 
 
 def main() -> int:
-    default_root = Path(__file__).resolve().parents[2]
+    default_root = Path(os.environ.get("TPC_EIA_DATA_DIR", Path(__file__).resolve().parents[1] / "source-data"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=default_root)
     parser.add_argument("--json", action="store_true", help="輸出 JSON 驗證報告")

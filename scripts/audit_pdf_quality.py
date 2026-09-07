@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import argparse
 from dataclasses import asdict, dataclass
+from datetime import date
+import hashlib
 import json
+import os
 from pathlib import Path
 import re
 from typing import Tuple
@@ -33,6 +36,7 @@ class QualityResult:
     lowest_native_text_characters: int
     declared_extraction_method: str
     errors: Tuple[str, ...]
+    reviewed_markdown_pages: Tuple[int, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -103,6 +107,33 @@ def expected_extraction_method(candidate_count: int, page_count: int) -> str:
     return "混合式"
 
 
+def reviewed_pages(pdf_path: Path, markdown_path: Path, page_count: int) -> Tuple[int, ...]:
+    """Accept explicit human reviews only for the exact PDF and Markdown bytes."""
+    review_path = Path(str(markdown_path) + ".review.json")
+    if not review_path.exists():
+        return ()
+    review = json.loads(review_path.read_text(encoding="utf-8"))
+    if not isinstance(review, dict):
+        raise ValueError("人工確認紀錄必須為 JSON 物件")
+    for key, path in (("pdf_sha256", pdf_path), ("markdown_sha256", markdown_path)):
+        if review.get(key) != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise ValueError(f"人工確認紀錄 {key} 不符，必須重新確認")
+    if not isinstance(review.get("reviewed_by"), str) or not review["reviewed_by"].strip():
+        raise ValueError("人工確認紀錄缺少確認人")
+    reviewed_at = review.get("reviewed_at")
+    if not isinstance(reviewed_at, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", reviewed_at):
+        raise ValueError("人工確認日期必須為 YYYY-MM-DD")
+    date.fromisoformat(reviewed_at)
+    pages = review.get("pages")
+    if not isinstance(pages, dict) or not pages:
+        raise ValueError("人工確認紀錄缺少頁碼與原因")
+    for number, reason in pages.items():
+        if (not re.fullmatch(r"[1-9][0-9]*", number) or int(number) > page_count
+                or not isinstance(reason, str) or not reason.strip()):
+            raise ValueError("人工確認頁碼或原因無效")
+    return tuple(sorted(int(number) for number in pages))
+
+
 def analyze_pair(
     pdf_path: Path,
     markdown_path: Path,
@@ -123,6 +154,11 @@ def analyze_pair(
     reader = PdfReader(str(pdf_path))
     native_texts = tuple(page.extract_text() or "" for page in reader.pages)
     page_count = len(native_texts)
+    if page_count == 0:
+        return QualityResult(
+            plant, chapter, pdf_path, markdown_path, 0, 0, (), (), (), 0, 0, "",
+            ("PDF 沒有頁面",),
+        )
     native_counts = tuple(compact_character_count(text) for text in native_texts)
     candidate_pages = tuple(
         index
@@ -141,11 +177,19 @@ def analyze_pair(
     marker_numbers = tuple(number for number, _ in page_sections)
     if marker_numbers != tuple(range(1, page_count + 1)):
         errors.append("Markdown 頁碼標記與 PDF 頁數不一致")
-    unresolved_pages = tuple(
+    low_text_pages = tuple(
         number
         for number, text in page_sections
         if needs_ocr(text, minimum_characters)
     )
+    accepted_pages = ()
+    try:
+        accepted_pages = reviewed_pages(pdf_path, markdown_path, page_count)
+    except (OSError, ValueError, TypeError) as exc:
+        errors.append(f"人工確認紀錄無效：{exc}")
+    unresolved_pages = tuple(number for number in low_text_pages if number not in accepted_pages)
+    if unresolved_pages:
+        errors.append("Markdown 低文字量或異常頁尚未人工確認：" + page_list(unresolved_pages))
 
     declared_method = metadata_value(markdown, "擷取方式")
     expected_method = expected_extraction_method(len(candidate_pages), page_count)
@@ -168,6 +212,7 @@ def analyze_pair(
         lowest_native_text_characters=lowest_characters,
         declared_extraction_method=declared_method,
         errors=tuple(errors),
+        reviewed_markdown_pages=tuple(number for number in low_text_pages if number in accepted_pages),
     )
 
 
@@ -215,7 +260,7 @@ def page_list(pages: Tuple[int, ...]) -> str:
 
 
 def main() -> int:
-    default_root = Path(__file__).resolve().parents[2]
+    default_root = Path(os.environ.get("TPC_EIA_DATA_DIR", Path(__file__).resolve().parents[1] / "source-data"))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, default=default_root)
     parser.add_argument("--minimum-characters", type=int, default=50)
