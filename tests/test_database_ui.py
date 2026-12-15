@@ -29,7 +29,7 @@ class DatabaseUiTests(unittest.TestCase):
         cls.parser.feed(INDEX)
 
     def test_four_primary_workspace_tabs_and_panels_are_bound(self):
-        for ws in ("db", "transitions", "emissions", "fuels", "eia"):
+        for ws in ("db", "emissions", "fuels", "eia"):
             with self.subTest(workspace=ws):
                 tab = self.parser.by_id[f"wstab-{ws}"]
                 panel = self.parser.by_id[f"ws-{ws}"]
@@ -38,8 +38,15 @@ class DatabaseUiTests(unittest.TestCase):
                 self.assertEqual(panel["role"], "tabpanel")
                 self.assertEqual(panel["aria-labelledby"], f"wstab-{ws}")
 
-    def test_transitions_workspace_has_interactive_chart_and_unit_controls(self):
+    def test_transitions_workspace_lives_inside_taichung_p3_panel(self):
+        self.assertNotIn("wstab-transitions", self.parser.by_id)
+        p3_start = INDEX.index('id="panel-p3"')
+        p3_end = INDEX.index('id="plant-hsiehho"')
+        p3_html = INDEX[p3_start:p3_end]
         for elem_id in (
+            "tc-tr-board",
+            "tc-tr-chart",
+            "tc-tr-tables",
             "trNodeBar",
             "trUnitBoard",
             "trStageDetail",
@@ -53,7 +60,7 @@ class DatabaseUiTests(unittest.TestCase):
             "trP2TableWrap",
         ):
             with self.subTest(elem_id=elem_id):
-                self.assertIn(elem_id, self.parser.by_id)
+                self.assertIn(f'id="{elem_id}"', p3_html)
 
     def test_database_subtabs_are_organized_by_domain_topics(self):
         for dbtab in ("matrix", "special", "fuel", "air", "water", "all"):

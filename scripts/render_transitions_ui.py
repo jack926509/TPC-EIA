@@ -72,8 +72,10 @@ TRANSITIONS_CSS = """
   .tr-table-row-sel td{background:#e7f3f0 !important}
   .tr-table-click tbody tr{cursor:pointer}
 
-  @media(max-width:960px){
+  @media(max-width:1240px){
     .tr-stage-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:960px){
     .unit-cells.gas-cells{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media(max-width:880px){
@@ -88,79 +90,65 @@ TRANSITIONS_CSS = """
 """
 
 
+TRANSITIONS_TOC_HTML = '''<div class="grp">互動儀表板 · 機組與排量</div>
+<a href="#tc-tr-board">16 部機組互動盤面</a>
+<a href="#tc-tr-chart">互動趨勢圖（空污／用煤）</a>
+<a href="#tc-tr-tables">一二期逐年與階段明細表</a>'''
+
+
 def render_transitions_panel() -> str:
-    """輸出『機組更迭與排量』獨立主工作區 DOM。"""
-    return '''<section class="ws-panel" id="ws-transitions" role="tabpanel" aria-labelledby="wstab-transitions" hidden>
-  <header class="db-hero">
-    <div class="hero-kicker">全廠機組更迭・空污排放・用煤量整合推估</div>
-    <h1>台中電廠一期 → 二期｜機組數更迭與排放量預估</h1>
-    <p class="hero-subtitle">串聯一期環說書第七章（107～114 年逐年推估，含最劣／常態情境）與二期環說書第七章（#3～#6 氣商轉 5 階段、燃煤除役／轉緊急備用、用煤量與溫室氣體）。點選任一年度或圖表長條即可聯動檢視全廠 16 部機組狀態。</p>
-    <div class="db-kpis">
-      <div class="db-kpi"><div class="v">10 煤 → 0 煤常態</div><div class="l">煤#1～#4 除役拆除；煤#5～#10 轉緊急備用</div></div>
-      <div class="db-kpi"><div class="v">0 氣 → 6 氣商轉</div><div class="l">一期 2 部（≤260 萬瓩）＋二期 4 部（≤550 萬瓩）</div></div>
-      <div class="db-kpi"><div class="v">29,700 → 4,936 噸</div><div class="l">PM＋SOx＋NOx 合計較 107 年減量 83.4%</div></div>
-      <div class="db-kpi"><div class="v">1,597 → 0 萬噸煤</div><div class="l">終期發電無煤化（緊急備用測試上限 10 萬噸/年）</div></div>
+    """輸出嵌入台中環評『機組更替』分頁（#panel-p3）的互動式機組更迭與排量章節。"""
+    return '''<section id="tc-tr-board">
+  <div class="sec-h"><span class="num">互動</span><h2>全廠 16 部機組更迭互動盤面（一期 107–114 → 二期 6 氣終期）</h2></div>
+  <p class="db-card-sub">整合一期第七章（7-24～7-38 頁，表 7.1.2-11～14）與二期第七章（7-17～7-26 頁，表 7.1.2-10～11、圖 7.1.2-5、表 7.1.3-3）。點選任一年度／階段或下方圖表長條即可聯動檢視全廠 10 煤 + 6 氣狀態、過渡期最大機組數、用煤量與空污推估。</p>
+  <div class="tr-node-bar" id="trNodeBar"></div>
+  <div class="tr-stage-grid">
+    <div class="unit-board" id="trUnitBoard"></div>
+    <div class="stage-detail" id="trStageDetail"></div>
+  </div>
+</section>
+
+<section id="tc-tr-chart">
+  <div class="sec-h"><span class="num">圖表</span><h2>互動式趨勢圖（空污排放・用煤量・機組數・溫室氣體）</h2></div>
+  <div class="subtab-bar" id="trChartModeTabs" role="tablist" aria-label="圖表主題分頁">
+    <button id="trmode-emissions" class="on" role="tab" aria-selected="true" tabindex="0" data-mode="emissions">空污排放＋機組數連動</button>
+    <button id="trmode-coal" role="tab" aria-selected="false" tabindex="-1" data-mode="coal">用煤量＋空污總量連動</button>
+    <button id="trmode-co2e" role="tab" aria-selected="false" tabindex="-1" data-mode="co2e">溫室氣體（CO₂e）演變</button>
+  </div>
+
+  <div class="tr-ctrl-row" id="trChartCtrls">
+    <div class="seg-group" id="trPollutantSeg" role="group" aria-label="選擇污染物">
+      <button type="button" class="on" data-pol="total">三項合計</button>
+      <button type="button" data-pol="pm">粒狀物 PM</button>
+      <button type="button" data-pol="sox">硫氧化物 SOx</button>
+      <button type="button" data-pol="nox">氮氧化物 NOx</button>
     </div>
-  </header>
-
-  <div class="subtab-bar" id="trPlantTabs" role="tablist" aria-label="電廠機組更迭分頁">
-    <button id="trptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" data-trplant="taichung">台中電廠（一期 → 二期全歷程）</button>
-  </div>
-
-  <div class="db-card">
-    <h2>一、全廠 16 部機組狀態更迭互動盤面（點擊年度／階段或圖表聯動）</h2>
-    <p class="db-card-sub">一期按「107～114 逐年」呈現，二期按「燃氣 #3～#6 商轉次年度」階段呈現；涵蓋二期商轉穩定前 1 年過渡期最大機組數與緊急備用電力設施規定。</p>
-    <div class="tr-node-bar" id="trNodeBar"></div>
-    <div class="tr-stage-grid">
-      <div class="unit-board" id="trUnitBoard"></div>
-      <div class="stage-detail" id="trStageDetail"></div>
+    <div class="seg-group" id="trScenarioSeg" role="group" aria-label="一期情境切換">
+      <button type="button" class="on" data-scen="worst">一期：最劣情境（表 7.1.2-13）</button>
+      <button type="button" data-scen="normal">一期：常態情境（表 7.1.2-14，銜接二期）</button>
     </div>
-  </div>
-
-  <div class="db-card">
-    <h2>二、互動式趨勢圖表（空污排放・用煤量・機組數・溫室氣體）</h2>
-    <div class="subtab-bar" id="trChartModeTabs" role="tablist" aria-label="圖表主題分頁">
-      <button id="trmode-emissions" class="on" role="tab" aria-selected="true" tabindex="0" data-mode="emissions">空污排放＋機組數連動</button>
-      <button id="trmode-coal" role="tab" aria-selected="false" tabindex="-1" data-mode="coal">用煤量＋空污總量連動</button>
-      <button id="trmode-co2e" role="tab" aria-selected="false" tabindex="-1" data-mode="co2e">溫室氣體（CO₂e）演變</button>
+    <div class="seg-group" id="trChartTypeSeg" role="group" aria-label="圖表類型">
+      <button type="button" class="on" data-ctype="bar">柱狀圖</button>
+      <button type="button" data-ctype="line">折線圖</button>
     </div>
-
-    <div class="tr-ctrl-row" id="trChartCtrls">
-      <div class="seg-group" id="trPollutantSeg" role="group" aria-label="選擇污染物">
-        <button type="button" class="on" data-pol="total">三項合計</button>
-        <button type="button" data-pol="pm">粒狀物 PM</button>
-        <button type="button" data-pol="sox">硫氧化物 SOx</button>
-        <button type="button" data-pol="nox">氮氧化物 NOx</button>
-      </div>
-      <div class="seg-group" id="trScenarioSeg" role="group" aria-label="一期情境切換">
-        <button type="button" class="on" data-scen="worst">一期：最劣情境（表 7.1.2-13）</button>
-        <button type="button" data-scen="normal">一期：常態情境（表 7.1.2-14，銜接二期）</button>
-      </div>
-      <div class="seg-group" id="trChartTypeSeg" role="group" aria-label="圖表類型">
-        <button type="button" class="on" data-ctype="bar">柱狀圖</button>
-        <button type="button" data-ctype="line">折線圖</button>
-      </div>
-      <label class="tr-check" id="trOverlayWrap">
-        <input type="checkbox" id="trOverlayUnits" checked> 疊加燃煤／燃氣機組數折線
-      </label>
-    </div>
-
-    <div class="tr-hover-bar" id="trHoverBar">移動滑鼠至圖表欄位查看詳細數據，點擊欄位可立即切換上方機組盤面。</div>
-    <div class="tr-chart-stage" id="trChartStage"></div>
-    <div class="chart-legend" id="trChartLegend"></div>
+    <label class="tr-check" id="trOverlayWrap">
+      <input type="checkbox" id="trOverlayUnits" checked> 疊加燃煤／燃氣機組數折線
+    </label>
   </div>
 
-  <div class="db-card">
-    <h2 id="trP1TableTitle">三、台中一期全廠逐年空污排放量及減量效益推估（107～114 年）</h2>
-    <p class="db-card-sub" id="trP1TableSub">對應一期第七章表 7.1.2-13（最劣情境）／表 7.1.2-14（常態情境）；保留原表「-」不填 0。點擊任一列可連動上方機組盤面。</p>
-    <div class="tbl-scroll" id="trP1TableWrap"></div>
-  </div>
+  <div class="tr-hover-bar" id="trHoverBar">移動滑鼠至圖表欄位查看詳細數據，點擊欄位可立即切換上方機組盤面。</div>
+  <div class="tr-chart-stage" id="trChartStage"></div>
+  <div class="chart-legend" id="trChartLegend"></div>
+</section>
 
-  <div class="db-card">
-    <h2>四、台中二期各商轉階段機組更迭、空污、用煤量與溫室氣體總表</h2>
-    <p class="db-card-sub">對應二期第七章表 7.1.2-10、表 7.1.2-11（註 2：銜接自一期常態終期 8,423 噸）、圖 7.1.2-5 與表 7.1.3-3；點擊任一列可連動上方機組盤面。</p>
-    <div class="tbl-scroll" id="trP2TableWrap"></div>
-  </div>
+<section id="tc-tr-tables">
+  <div class="sec-h"><span class="num">明細</span><h2 id="trP1TableTitle">台中一期全廠逐年空污排放量及減量效益推估（107～114 年）</h2></div>
+  <p class="db-card-sub" id="trP1TableSub">對應一期第七章表 7.1.2-13（最劣情境）／表 7.1.2-14（常態情境）；保留原表「-」不填 0。點擊任一列可連動上方機組盤面。</p>
+  <div class="tbl-scroll" id="trP1TableWrap"></div>
+
+  <h3 style="margin-top:26px">台中二期各商轉階段機組更迭、空污、用煤量與溫室氣體總表</h3>
+  <p class="db-card-sub">對應二期第七章表 7.1.2-10、表 7.1.2-11（註 2：銜接自一期常態終期 8,423 噸）、圖 7.1.2-5 與表 7.1.3-3；點擊任一列可連動上方機組盤面。</p>
+  <div class="tbl-scroll" id="trP2TableWrap"></div>
 </section>'''
 
 
@@ -605,7 +593,7 @@ TRANSITIONS_SCRIPT = """
 
     function renderTables(){
       const scenTitle = p1Scen==='worst' ? '表 7.1.2-13（最劣情境）' : '表 7.1.2-14（常態情境）';
-      document.getElementById('trP1TableTitle').textContent = '三、台中一期全廠逐年空污排放量及減量效益推估｜' + scenTitle;
+      document.getElementById('trP1TableTitle').textContent = '台中一期全廠逐年空污排放量及減量效益推估｜' + scenTitle;
 
       const groups = [
         ['pm','粒狀污染物'],
