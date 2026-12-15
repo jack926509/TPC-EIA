@@ -72,7 +72,7 @@ TRANSITIONS_CSS = """
   .tr-table-row-sel td{background:#e7f3f0 !important}
   .tr-table-click tbody tr{cursor:pointer}
 
-  @media(max-width:1240px){
+  @media(max-width:1040px){
     .tr-stage-grid{grid-template-columns:1fr}
   }
   @media(max-width:960px){

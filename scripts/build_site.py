@@ -266,9 +266,6 @@ def main():
 
   /* ===== 統一環評頁面元件 ===== */
   .site-toolbar #navToggle{{flex:0 0 auto}}
-  #navClose{{display:none}}
-  .wrap{{grid-template-columns:272px minmax(0,1fr);max-width:1440px}}
-  aside{{top:102px;height:calc(100dvh - 102px);padding:26px 22px 60px;border-right:1px solid var(--line);background:#ffffff}}
   .plant-panel p,.plant-panel li{{text-wrap:pretty}}
 
   .plant-hero{{margin:0 0 20px;padding:24px 28px;background:var(--panel);border:1px solid var(--line);
@@ -755,6 +752,7 @@ def main():
   </div>
   <button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
 </div>
+<div id="drawerScrim" aria-hidden="true"></div>
 <div class="wrap">
 <aside id="chapterDrawer" aria-label="章節導覽">
   <button id="navClose" class="ctrl-btn" aria-label="關閉章節導覽">× 關閉</button>

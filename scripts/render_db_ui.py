@@ -64,15 +64,32 @@ DB_CSS = """
   .tag-review-mini{display:inline-block;padding:1px 6px;margin-left:5px;border-radius:999px;
     background:#f9ede6;color:#9b5426;font-size:10.5px;font-weight:800;vertical-align:1px}
 
-  /* 版面切換：總覽與歷年資料採全寬無側欄，單廠環評摘要保留左側目錄 */
+  /* 版面統一全寬：側邊目錄改為按需展開的浮動抽屜，絕不壓縮主內容閱讀寬度 */
   body[data-layout="wide"] aside,
   body[data-layout="wide"] #navToggle{display:none !important}
-  body[data-layout="wide"] .wrap{grid-template-columns:minmax(0,1fr);max-width:1440px}
-  body[data-layout="wide"] main{max-width:1360px;padding:28px 28px 96px}
-  body[data-layout="sidebar"] aside{top:102px;height:calc(100dvh - 102px)}
-  body[data-layout="sidebar"] main{max-width:1100px;padding:28px 44px 104px}
+  body[data-layout="wide"] .wrap,
+  body[data-layout="sidebar"] .wrap{grid-template-columns:minmax(0,1fr);max-width:1440px}
+  body[data-layout="wide"] main{max-width:1360px;margin:0 auto;padding:28px 28px 96px}
+  body[data-layout="sidebar"] main{max-width:1240px;margin:0 auto;padding:28px 32px 104px}
   body[data-layout="sidebar"] .phase-panel>section,
   body[data-layout="sidebar"] .plant-panel>section{scroll-margin-top:118px}
+  body[data-layout="sidebar"] #navToggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    position:static;flex:0 0 auto;min-height:36px;padding:6px 12px;border-radius:8px;
+    border:1px solid var(--rule);background:#ffffff;color:#203440;font:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;white-space:nowrap;box-shadow:none;z-index:auto}
+  body[data-layout="sidebar"] #navToggle:hover{border-color:var(--gas);color:var(--gas)}
+  aside{position:fixed;left:0;top:101px;bottom:0;width:280px;max-width:84vw;height:auto;z-index:930;
+    padding:18px 20px 48px;background:#ffffff;border-right:1px solid var(--line);overflow-y:auto;
+    box-shadow:0 8px 30px rgba(15,23,42,.12);transform:translateX(-105%);visibility:hidden;
+    transition:transform .18s ease-out,visibility .18s ease-out}
+  body.nav-open aside{transform:translateX(0);visibility:visible}
+  #navClose{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;
+    margin:0 0 14px auto;border-radius:8px;border:1px solid var(--rule);background:#f5f7f6;
+    color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  #navClose:hover{background:#e7ecea}
+  #drawerScrim{position:fixed;inset:0;z-index:925;background:rgba(15,23,42,.22);opacity:0;
+    pointer-events:none;transition:opacity .18s ease-out}
+  body.nav-open #drawerScrim{opacity:1;pointer-events:auto}
   #plant-hsingta2 code{overflow-wrap:anywhere;word-break:break-all}
 
   .ws-panel[hidden]{display:none}
@@ -179,6 +196,7 @@ DB_CSS = """
     .plant-tabs button,.history-tabs button{min-width:auto;padding:8px 11px;font-size:13.5px}
     .plant-tabs button small,.history-tabs button small{display:none}
     body[data-layout="wide"] main,body[data-layout="sidebar"] main{padding:18px 14px 72px}
+    aside{top:0;padding-top:calc(20px + env(safe-area-inset-top))}
     .db-hero{padding:18px 16px}
     .db-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
     .subtab-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
