@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "description": "台電公司歷年實際排放與燃料使用量專用電廠及機組主檔（與環評資料完全獨立，可持續新增全台各電廠及個別機組）",
+  "plants": [
+    {"id": "linkou", "name": "林口發電廠", "short_name": "林口", "region": "北部", "fuel_primary": "coal"},
+    {"id": "datan", "name": "大潭發電廠", "short_name": "大潭", "region": "北部", "fuel_primary": "lng"},
+    {"id": "hsiehho", "name": "協和發電廠", "short_name": "協和", "region": "北部", "fuel_primary": "heavy_oil"},
+    {"id": "tunghsiao", "name": "通霄發電廠", "short_name": "通霄", "region": "中部", "fuel_primary": "lng"},
+    {"id": "taichung", "name": "台中發電廠", "short_name": "台中", "region": "中部", "fuel_primary": "coal"},
+    {"id": "hsingta", "name": "興達發電廠", "short_name": "興達", "region": "南部", "fuel_primary": "mixed"},
+    {"id": "nanpu", "name": "南部發電廠", "short_name": "南部", "region": "南部", "fuel_primary": "lng"},
+    {"id": "dalin", "name": "大林發電廠", "short_name": "大林", "region": "南部", "fuel_primary": "mixed"},
+    {"id": "chienshan", "name": "尖山發電廠", "short_name": "尖山", "region": "離島", "fuel_primary": "heavy_oil"},
+    {"id": "tashan", "name": "塔山發電廠", "short_name": "塔山", "region": "離島", "fuel_primary": "heavy_oil"}
+  ],
+  "units": [],
+  "pollutants": [
+    {"id": "pm", "name": "粒狀污染物（PM／TSP）", "formula": "PM"},
+    {"id": "pm25", "name": "細懸浮微粒（PM2.5）", "formula": "PM2.5"},
+    {"id": "sox", "name": "硫氧化物（SOx）", "formula": "SOx"},
+    {"id": "nox", "name": "氮氧化物（NOx）", "formula": "NOx"},
+    {"id": "co2e", "name": "溫室氣體（CO₂e）", "formula": "CO₂e"},
+    {"id": "nh3", "name": "氨氣（NH₃）", "formula": "NH₃"},
+    {"id": "hcho", "name": "甲醛（HCHO）", "formula": "HCHO"}
+  ],
+  "fuels": [
+    {"id": "coal", "name": "燃煤"},
+    {"id": "lng", "name": "天然氣（LNG）"},
+    {"id": "heavy_oil", "name": "重油"},
+    {"id": "diesel", "name": "輕油／柴油"},
+    {"id": "hydrogen", "name": "混燒氫氣"}
+  ],
+  "sources": []
+}

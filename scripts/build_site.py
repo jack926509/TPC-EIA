@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""建置台電環保與發電業務資料庫（4 大主工作區 + 6 廠環評摘要）單頁自包含 HTML。"""
+"""建置台電環保業務查詢（環評資料與歷年資料獨立分流）單頁自包含 HTML。"""
 import os
 from pathlib import Path
 import re
@@ -10,7 +10,12 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from render_db_ui import DB_CSS, DB_SCRIPT, render_db_panels  # noqa: E402
-from render_transitions_ui import TRANSITIONS_CSS, TRANSITIONS_SCRIPT, TRANSITIONS_TOC_HTML, render_transitions_panel  # noqa: E402
+from render_transitions_ui import (  # noqa: E402
+    TRANSITIONS_CSS,
+    TRANSITIONS_SCRIPT,
+    TRANSITIONS_TOC_HTML,
+    render_transitions_panel,
+)
 from validate_db import load_and_validate_db  # noqa: E402
 
 BASE = os.environ.get("TPC_EIA_SOURCE_DIR", str(SCRIPT_DIR.parents[1]))
@@ -74,10 +79,10 @@ PLANT_UI = {
     "hsingta": {
         "kicker": "環境影響評估重點摘要",
         "title": "興達電廠燃氣機組更新改建計畫",
-        "subtitle": "一期環評限制與逐年排放摘要",
+        "subtitle": "環評限制與逐年排放摘要",
         "disclaimer": "<b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。",
         "stats": (
-            ("3 部", "一期新建燃氣複循環機組"),
+            ("3 部", "新建燃氣複循環機組"),
             ("≤390 萬瓩", "總裝置容量"),
             ("5 ppm", "NOx 小時排放濃度"),
             ("1,735 公噸／年", "NOx 承諾排放量"),
@@ -87,9 +92,9 @@ PLANT_UI = {
         "kicker": "環境影響評估及專審重點摘要 · 審查中",
         "title": "興達電廠第二期更新改建計畫",
         "subtitle": "環說書送審章節與專案小組初審資料摘要（與一期分屬不同環評案）",
-        "disclaimer": "<b>審查中提醒：</b>本案尚在環評專案小組審查階段；送審文件中之規劃、對策、溢氨 2 ppm 與甲醛 0.091 ppm 等專審說明，不等同已核定之環評結論或操作許可。",
+        "disclaimer": "<b>審查中提醒：</b>本案尚在環評專案小組審查階段；送審文件中之規劃、對策與答覆，不等同已核定之環評結論或操作許可。",
         "stats": (
-            ("2 部", "新燃氣 #4～#5 機組"),
+            ("2 部", "新燃氣 #4～#5 複循環機組"),
             ("≤280 萬瓩", "總裝置容量"),
             ("5.0 ppm", "NOx 小時設定限值"),
             ("998.0 公噸／年", "NOx 文件推估量"),
@@ -163,7 +168,7 @@ def main():
     db_bundle = load_and_validate_db(DATA_DIR)
     tc, hh, dl, xd, xd2, tn = map(read, (TC, HH, DL, XD, XD2, TN))
 
-    # ---------- 台中：三個 panel 內容 ----------
+    # ---------- 台中：保留原始一期／二期／機組更替內容，不修改原文 ----------
     p1s = tc.index('<div id="panel1"')
     p2s = tc.index('<div id="panel2"')
     p3s = tc.index('<div id="panel3"')
@@ -181,7 +186,7 @@ def main():
     tc_nav2 = prefix(inner_tag(tc, r'<nav id="toc"'), "tc")
     tc_nav3 = prefix(inner_tag(tc, r'<nav id="toc3"'), "tc")
 
-    # ---------- 協和 / 大林 / 興達一期 / 興達二期 / 通霄 ----------
+    # ---------- 協和 / 大林 / 興達一期 / 興達二期 / 通霄（原文保留不改） ----------
     hh_main = strip_source_hero(prefix(inner_tag(hh, r'<main id="mainContent"', "</main>"), "hh"))
     hh_nav = prefix(inner_tag(hh, r'<nav id="toc"'), "hh")
 
@@ -201,7 +206,7 @@ def main():
     head = tc[: tc.index("</head>")]
     head = head.replace(
         "<title>台中電廠燃氣計畫環說書 重點摘要（一期／二期／機組更替）</title>",
-        "<title>台電環保與發電業務資料庫｜環評・歷年排放・燃料量</title>",
+        "<title>台電環保業務查詢｜環評資料・歷年資料</title>",
     )
     head = head.replace("#toTop:hover{background:#0c655b}", "#toTop:hover{background:var(--gas-dark)}")
     head = head.replace("background:linear-gradient(90deg,var(--steel),#5a7d97)", "background:var(--steel)")
@@ -211,30 +216,19 @@ def main():
 <style id="merge">
   /* ===== 各廠主題色（data-theme 切換；沿用 --gas token） ===== */
   :root{{ --coral:#c44a6a; --gas-dark:#0c655b }}
-  body[data-theme="taichung"]{{ --gas:#0f7a6e; --gas-soft:#e3f1ee; --gas-dark:#0c655b; --ring:#0f7a6e }}
-  body[data-theme="hsiehho"]{{ --gas:#0a6e8a; --gas-soft:#e0eff3; --gas-dark:#085a72; --ring:#0a6e8a }}
-  body[data-theme="dalin"]{{ --gas:#0f6e54; --gas-soft:#e6f1ec; --gas-dark:#0b5642; --ring:#0f6e54 }}
-  body[data-theme="hsingta"]{{ --gas:#80691c; --gas-soft:#f6f0d8; --gas-dark:#5f4d13; --ring:#80691c }}
-  body[data-theme="tunghsiao"]{{ --gas:#6f4f86; --gas-soft:#f2eaf7; --gas-dark:#503762; --ring:#6f4f86 }}
+  body[data-theme="taichung"]{{ --gas:#0f7a6e; --gas-soft:#e6f2ef; --gas-dark:#0c655b; --ring:#0f7a6e }}
+  body[data-theme="hsiehho"]{{ --gas:#0a6e8a; --gas-soft:#e4f1f5; --gas-dark:#085a72; --ring:#0a6e8a }}
+  body[data-theme="dalin"]{{ --gas:#0f6e54; --gas-soft:#e8f2ee; --gas-dark:#0b5642; --ring:#0f6e54 }}
+  body[data-theme="hsingta"]{{ --gas:#80691c; --gas-soft:#f7f1dd; --gas-dark:#5f4d13; --ring:#80691c }}
+  body[data-theme="tunghsiao"]{{ --gas:#6f4f86; --gas-soft:#f3ecf8; --gas-dark:#503762; --ring:#6f4f86 }}
   .wrap{{grid-template-columns:268px minmax(0,1fr)}}
   main,.plant-panel,.phase-panel{{min-width:0}}
-  #plant-hsingta code{{overflow-wrap:anywhere;word-break:break-all}}
-  #plant-tunghsiao code{{overflow-wrap:anywhere;word-break:break-all}}
+  #plant-hsingta code,#plant-tunghsiao code{{overflow-wrap:anywhere;word-break:break-all}}
   #plant-tunghsiao table{{min-width:760px}}
 
-  /* ===== 頂層電廠分頁 ===== */
-  .plant-tabs{{display:flex; gap:8px; max-width:1240px; margin:0 auto; padding:16px 22px 2px}}
-  .plant-tabs button{{flex:1; font:inherit; font-size:15px; font-weight:800; cursor:pointer;
-    padding:12px 8px; border-radius:11px; border:1px solid var(--line); background:#fff; color:var(--ink-soft);
-    line-height:1.3; transition:background var(--t),color var(--t),border-color var(--t)}}
-  .plant-tabs button small{{display:block; font-weight:500; font-size:11px; color:#9aa6b2; margin-top:3px}}
-  .plant-tabs button.on{{background:var(--gas); color:#fff; border-color:var(--gas); box-shadow:var(--shadow)}}
-  .plant-tabs button.on small{{color:rgba(255,255,255,.85)}}
-  @media (hover:hover){{ .plant-tabs button:hover{{border-color:var(--gas); color:var(--gas)}}
-    .plant-tabs button.on:hover{{color:#fff}} }}
   .plant-panel[hidden]{{display:none}}
-  @keyframes plantIn{{from{{opacity:0; transform:translateY(6px)}} to{{opacity:1; transform:none}}}}
-  .plant-panel:not([hidden]){{animation:plantIn .24s ease both}}
+  @keyframes plantIn{{from{{opacity:0; transform:translateY(4px)}} to{{opacity:1; transform:none}}}}
+  .plant-panel:not([hidden]){{animation:plantIn .18s ease-out both}}
 
   /* ===== coral / flame 提示框、校正、合規標記 ===== */
   .kpi .v.coral{{color:var(--coral)}}
@@ -269,92 +263,60 @@ def main():
   .cut-leg i{{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:5px; vertical-align:middle}}
   .cut-leg .lo{{background:var(--flame)}} .cut-leg .ln{{background:var(--gas)}}
   #plant-dalin .cut-row{{grid-template-columns:120px 1fr 150px}}
-  @media (hover:hover){{ .shrink .st{{transition:transform var(--t),box-shadow var(--t),border-color var(--t)}}
-    .shrink .st:hover{{transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:var(--gas)}} }}
 
-  /* ===== 手機 ===== */
-  @media(max-width:880px){{
-    .wrap{{grid-template-columns:minmax(0,1fr)}}
-    .plant-tabs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:52px 16px 2px;gap:6px}}
-    .plant-tabs button{{font-size:13.5px; padding:9px 6px}}
-    .plant-tabs button small{{font-size:10px}}
-    main{{padding-top:26px}}
-    .cut-row{{grid-template-columns:1fr; gap:4px; margin:14px 0}}
-    .cut-row .cv{{text-align:left}}
-    #plant-dalin .cut-row{{grid-template-columns:1fr}}
-  }}
-  /* ===== 統一技術資料儀表板 ===== */
-  :root{{
-    --paper:#f4f6f5; --panel:#fff; --ink:#17232d; --ink-soft:#536270;
-    --line:#dce2e0; --rule:#cbd4d2; --radius:14px;
-    --shadow:0 1px 2px rgba(20,40,50,.05),0 8px 24px rgba(20,40,50,.06);
-    --shadow-hover:0 2px 5px rgba(20,40,50,.08),0 12px 28px rgba(20,40,50,.08);
-  }}
-  body{{background:var(--paper);color:var(--ink)}}
-  .site-toolbar{{position:sticky;top:0;z-index:920;display:flex;align-items:center;min-height:72px;
-    padding:10px 22px;background:rgba(244,246,245,.97);border-bottom:1px solid var(--line)}}
+  /* ===== 統一環評頁面元件 ===== */
   .site-toolbar #navToggle{{flex:0 0 auto}}
   #navClose{{display:none}}
-  .wrap{{grid-template-columns:280px minmax(0,1fr);max-width:1440px}}
-  aside{{top:72px;height:calc(100vh - 72px);padding:30px 24px 60px;border-right:1px solid var(--line)}}
-  main{{width:100%;max-width:1120px;padding:38px 52px 120px}}
-  main,.plant-panel,.phase-panel{{min-width:0}}
+  .wrap{{grid-template-columns:272px minmax(0,1fr);max-width:1440px}}
+  aside{{top:102px;height:calc(100dvh - 102px);padding:26px 22px 60px;border-right:1px solid var(--line);background:#ffffff}}
   .plant-panel p,.plant-panel li{{text-wrap:pretty}}
 
-  .plant-tabs{{display:flex;gap:8px;width:min(100%,1160px);margin:0 auto;padding:0}}
-  .plant-tabs button{{flex:1;min-height:46px;padding:7px 9px;border-radius:10px;line-height:1.25;
-    transition:background var(--t) ease-out,color var(--t) ease-out,border-color var(--t) ease-out}}
-  .plant-panel:not([hidden]){{animation-duration:.18s;animation-timing-function:ease-out}}
-
-  .plant-hero{{margin:0 0 22px;padding:28px 30px;background:var(--panel);border:1px solid var(--line);
-    border-top:5px solid var(--gas);border-radius:var(--radius);box-shadow:var(--shadow)}}
-  .hero-kicker{{font-size:12px;line-height:1.4;letter-spacing:.12em;color:var(--gas);font-weight:800}}
-  .plant-hero h1{{margin:8px 0 6px;font-size:clamp(26px,3vw,38px);line-height:1.22;text-wrap:balance}}
-  .hero-subtitle{{margin:0;color:var(--ink-soft);font-size:16px}}
-  .hero-disclaimer{{margin:16px 0 0;padding:10px 12px;color:var(--ink-soft);font-size:12.5px;
+  .plant-hero{{margin:0 0 20px;padding:24px 28px;background:var(--panel);border:1px solid var(--line);
+    border-left:4px solid var(--gas);border-radius:var(--radius);box-shadow:var(--shadow)}}
+  .hero-kicker{{font-size:12px;line-height:1.4;letter-spacing:.08em;color:var(--gas);font-weight:800}}
+  .plant-hero h1{{margin:6px 0 6px;font-size:clamp(24px,2.8vw,34px);line-height:1.24;text-wrap:balance}}
+  .hero-subtitle{{margin:0;color:var(--ink-soft);font-size:15px}}
+  .hero-disclaimer{{margin:14px 0 0;padding:10px 12px;color:var(--ink-soft);font-size:12.5px;
     background:#faf7ef;border:1px solid #eadfc8;border-radius:8px}}
   .hero-disclaimer b{{color:var(--flame)}}
-  .hero-stats{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}}
+  .hero-stats{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}}
   .hero-stat{{min-width:0;padding:13px 14px;background:var(--gas-soft);border:1px solid var(--line);border-radius:10px}}
-  .hero-stat .value{{font-size:clamp(19px,2vw,25px);line-height:1.15;color:var(--gas);font-weight:800;
+  .hero-stat .value{{font-size:clamp(18px,1.9vw,24px);line-height:1.15;color:var(--gas);font-weight:800;
     font-variant-numeric:tabular-nums;overflow-wrap:anywhere}}
-  .hero-stat .label{{margin-top:5px;color:var(--ink-soft);font-size:11.5px;line-height:1.45}}
+  .hero-stat .label{{margin-top:4px;color:var(--ink-soft);font-size:11.5px;line-height:1.4}}
 
-  .phase-tabs{{margin:0 0 18px;padding:5px;background:#e9eeec;border-radius:12px}}
-  .phase-tabs button{{min-height:46px;border-color:transparent;box-shadow:none}}
-  .phase-panel>section,.plant-panel>section{{margin:0 0 18px;padding:26px 28px;background:var(--panel);
-    border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,40,50,.04);scroll-margin-top:94px}}
-  .phase-panel>section h2,.plant-panel>section h2{{font-size:22px;line-height:1.35;text-wrap:balance}}
+  .phase-tabs{{margin:0 0 18px;padding:5px;background:#e9eeec;border-radius:11px;border:1px solid var(--line)}}
+  .phase-tabs button{{min-height:46px;border-color:transparent;box-shadow:none;border-radius:8px}}
+  .phase-panel>section,.plant-panel>section{{margin:0 0 18px;padding:24px 26px;background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);scroll-margin-top:118px}}
+  .phase-panel>section h2,.plant-panel>section h2{{font-size:21px;line-height:1.35;text-wrap:balance}}
   .kpis{{gap:10px}}
   .kpi{{border-radius:10px;box-shadow:none}}
-  .kpi .v{{font-size:23px}}
+  .kpi .v{{font-size:22px}}
   table,.tbl-scroll{{border-radius:9px}}
   .note{{border-radius:0 9px 9px 0}}
   .src{{background:#f6f8f7}}
-  #plant-hsingta code,#plant-tunghsiao code{{overflow-wrap:anywhere;word-break:break-all}}
 
   @media(max-width:880px){{
-    .site-toolbar{{min-height:0;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}}
     .site-toolbar #navToggle{{display:inline-flex;align-items:center;justify-content:center;gap:6px;position:static;
-      min-height:44px;padding:8px 12px;border-radius:10px;z-index:auto;box-shadow:none}}
+      min-height:38px;padding:6px 10px;border-radius:8px;z-index:auto;box-shadow:none;font-size:13px}}
     #navClose{{display:flex;align-items:center;justify-content:center;min-height:44px;
       margin:0 0 18px auto;border-radius:10px}}
-    .plant-tabs{{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;width:auto;margin:0;padding:0 2px 2px;
-      scrollbar-width:thin;overscroll-behavior-inline:contain}}
-    .plant-tabs button{{flex:0 0 auto;min-width:105px;min-height:44px;font-size:13.5px;padding:7px 9px}}
-    .plant-tabs button small{{font-size:10px}}
+    .plant-tabs{{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px}}
+    .plant-tabs button{{flex:0 0 auto;min-height:44px;font-size:13.5px;padding:8px 11px}}
     .wrap{{grid-template-columns:minmax(0,1fr)}}
-    aside{{top:0;height:100dvh;padding-top:calc(26px + env(safe-area-inset-top));transition:transform .18s ease-out}}
-    main{{padding:20px 14px 72px}}
-    .plant-hero{{padding:21px 18px;margin-bottom:16px}}
+    aside{{top:0;height:100dvh;padding-top:calc(24px + env(safe-area-inset-top));transition:transform .18s ease-out}}
+    .plant-hero{{padding:18px 16px;margin-bottom:16px}}
     .hero-stats{{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
-    .phase-panel>section,.plant-panel>section{{padding:21px 18px;margin-bottom:14px;scroll-margin-top:82px}}
+    .phase-panel>section,.plant-panel>section{{padding:18px 16px;margin-bottom:14px;scroll-margin-top:106px}}
     .phase-tabs{{overflow-x:auto;flex-wrap:nowrap}}
-    .phase-tabs button{{flex:0 0 min(180px,62vw);min-height:44px}}
+    .phase-tabs button{{flex:0 0 min(176px,58vw);min-height:44px}}
+    .cut-row,#plant-dalin .cut-row{{grid-template-columns:1fr; gap:4px; margin:14px 0}}
+    .cut-row .cv{{text-align:left}}
   }}
   @media(max-width:460px){{
     .hero-stats{{grid-template-columns:1fr}}
-    .plant-hero h1{{font-size:26px}}
+    .plant-hero h1{{font-size:24px}}
   }}
   @media (prefers-reduced-motion: reduce){{ .plant-panel:not([hidden]){{animation:none}} }}
 {DB_CSS}
@@ -367,7 +329,8 @@ def main():
     NAVBLOCKS = f"""  <div id="sidebarNav">
     <div class="nav-block on" data-nav="taichung:p1"><nav aria-label="台中一期章節">{tc_nav1}</nav></div>
     <div class="nav-block" data-nav="taichung:p2"><nav aria-label="台中二期章節">{tc_nav2}</nav></div>
-    <div class="nav-block" data-nav="taichung:p3"><nav aria-label="台中機組更替章節">{TRANSITIONS_TOC_HTML}{tc_nav3}</nav></div>
+    <div class="nav-block" data-nav="taichung:p3"><nav aria-label="台中機組更替章節">{tc_nav3}</nav></div>
+    <div class="nav-block" data-nav="taichung:p4"><nav aria-label="台中全廠排放與用煤推估章節">{TRANSITIONS_TOC_HTML}</nav></div>
     <div class="nav-block" data-nav="hsiehho"><nav aria-label="協和章節">{hh_nav}</nav></div>
     <div class="nav-block" data-nav="dalin"><nav aria-label="大林章節">{dl_nav}</nav></div>
     <div class="nav-block" data-nav="hsingta"><nav aria-label="興達一期章節">{xd_nav}</nav></div>
@@ -380,11 +343,13 @@ def main():
   <div class="phase-tabs" role="tablist" aria-label="台中計畫分頁">
     <button id="tab-p1" class="on" role="tab" aria-selected="true" tabindex="0" onclick="showSubPhase('p1')">一期<small>2 部燃氣 · 109 年</small></button>
     <button id="tab-p2" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p2')">二期<small>4 部燃氣 · 114 年</small></button>
-    <button id="tab-p3" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p3')">機組更替<small>全程整合 · 排放與用煤</small></button>
+    <button id="tab-p3" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p3')">機組更替<small>全程整合 · 一期→二期</small></button>
+    <button id="tab-p4" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p4')">全廠排放與用煤推估<small>C07 表 7.1.2-10～14</small></button>
   </div>
   <div id="panel-p1" class="phase-panel on" role="tabpanel" aria-labelledby="tab-p1">{tc_p1}</div>
   <div id="panel-p2" class="phase-panel" role="tabpanel" aria-labelledby="tab-p2">{tc_p2}</div>
-  <div id="panel-p3" class="phase-panel" role="tabpanel" aria-labelledby="tab-p3">{render_transitions_panel()}{tc_p3}</div>
+  <div id="panel-p3" class="phase-panel" role="tabpanel" aria-labelledby="tab-p3">{tc_p3}</div>
+  <div id="panel-p4" class="phase-panel" role="tabpanel" aria-labelledby="tab-p4">{render_transitions_panel()}</div>
 </section>"""
 
     HH_PANEL = f'<section class="plant-panel" id="plant-hsiehho" role="tabpanel" aria-labelledby="ptab-hsiehho" hidden>{render_plant_hero("hsiehho")}{hh_main}</section>'
@@ -398,7 +363,6 @@ def main():
     SCRIPT = f"""
 <script>
   const root=document.documentElement, body=document.body;
-  const WORKSPACES=['db','emissions','fuels','eia'];
   const PLANTS=['taichung','hsiehho','dalin','hsingta','hsingta2','tunghsiao'];
   const BRAND={{
     taichung:['台中電廠燃氣計畫 · 環說書摘要','一期（2 部）╱二期（4 部）'],
@@ -408,7 +372,7 @@ def main():
     hsingta2:['興達電廠第二期 · 環評及專審摘要','審查中 · 新燃氣 #4～#5（2 部）'],
     tunghsiao:['通霄電廠燃氣計畫 · 環說書摘要','第二期更新改建計畫']
   }};
-  let curWs='db', curPlant='taichung', curSub='p1';
+  let curDomain='eia', curEiaView='overview', curHistView='emissions', curPlant='taichung', curSub='p1';
 
   function updateBrand(p){{
     document.getElementById('brand').innerHTML=BRAND[p][0];
@@ -422,11 +386,14 @@ def main():
   }}
   function keepPlantTabVisible(){{
     if(!window.matchMedia('(max-width:880px)').matches) return;
-    const activeWs=document.getElementById('wstab-'+curWs);
-    if(activeWs) requestAnimationFrame(()=>activeWs.scrollIntoView({{behavior:'auto',block:'nearest',inline:'center'}}));
-    if(curWs!=='eia') return;
-    const active=document.getElementById('ptab-'+curPlant);
-    if(active) requestAnimationFrame(()=>active.scrollIntoView({{behavior:'auto',block:'nearest',inline:'center'}}));
+    if(curDomain==='eia'){{
+      const id = curEiaView==='overview' ? 'ptab-overview' : ('ptab-'+curPlant);
+      const active=document.getElementById(id);
+      if(active) requestAnimationFrame(()=>active.scrollIntoView({{behavior:'auto',block:'nearest',inline:'center'}}));
+    }} else {{
+      const active=document.getElementById('htab-'+curHistView);
+      if(active) requestAnimationFrame(()=>active.scrollIntoView({{behavior:'auto',block:'nearest',inline:'center'}}));
+    }}
   }}
 
   /* ---- 閱讀進度條 + 回到頂端 ---- */
@@ -437,7 +404,7 @@ def main():
     toTop.classList.toggle('show',st>400);
   }}
 
-  /* ---- scroll-spy：僅在環評摘要模式啟用 ---- */
+  /* ---- scroll-spy：僅於單廠環評摘要模式啟用 ---- */
   let spyObs=null;
   function currentContainer(){{
     return curPlant==='taichung' ? document.getElementById('panel-'+curSub)
@@ -445,7 +412,7 @@ def main():
   }}
   function refreshSpy(){{
     if(spyObs) spyObs.disconnect();
-    if(curWs!=='eia') return;
+    if(curDomain!=='eia' || curEiaView==='overview') return;
     const cont=currentContainer();
     const navBlock=document.querySelector('#sidebarNav .nav-block.on');
     if(!cont||!navBlock) return;
@@ -460,45 +427,118 @@ def main():
     cont.querySelectorAll('section[id]').forEach(s=>spyObs.observe(s));
   }}
 
-  /* ---- 第一層主工作區切換 ---- */
-  function selectWorkspace(ws,opts){{
+  function hideAllMainPanels(){{
+    document.getElementById('ws-eia-overview').hidden=true;
+    document.getElementById('ws-eia-plants').hidden=true;
+    document.getElementById('ws-history-emissions').hidden=true;
+    document.getElementById('ws-history-fuels').hidden=true;
+  }}
+
+  /* ---- 第一層領域切換：環評資料 ↔ 歷年資料（完全獨立） ---- */
+  function selectDomain(domain,opts){{
     opts=opts||{{}};
-    if(!WORKSPACES.includes(ws)) ws='db';
-    curWs=ws;
-    const isEia=(ws==='eia');
-    body.dataset.mode=isEia?'eia':'database';
-    body.dataset.theme=isEia?curPlant:'db';
-    document.getElementById('plantToolbarRow').hidden=!isEia;
-    WORKSPACES.forEach(w=>{{
-      const btn=document.getElementById('wstab-'+w);
-      const panel=document.getElementById('ws-'+w);
-      const on=(w===ws);
+    curDomain=(domain==='history')?'history':'eia';
+    const isHist=(curDomain==='history');
+    document.getElementById('dtab-eia').classList.toggle('on',!isHist);
+    document.getElementById('dtab-eia').setAttribute('aria-selected',!isHist?'true':'false');
+    document.getElementById('dtab-history').classList.toggle('on',isHist);
+    document.getElementById('dtab-history').setAttribute('aria-selected',isHist?'true':'false');
+    document.getElementById('eiaSubnavRow').hidden=isHist;
+    document.getElementById('historySubnavRow').hidden=!isHist;
+    document.getElementById('toolbarScopeNote').textContent = isHist
+      ? '全公司各電廠歷年實績（獨立於環評）'
+      : '六廠七案環評文件對照與原文摘要';
+
+    if(isHist){{
+      selectHistoryView(curHistView,opts);
+    }} else if(curEiaView==='overview'){{
+      selectEiaOverview(opts);
+    }} else {{
+      selectPlant(curPlant,opts);
+    }}
+  }}
+
+  function selectEiaOverview(opts){{
+    opts=opts||{{}};
+    curDomain='eia'; curEiaView='overview';
+    document.getElementById('dtab-eia').classList.add('on');
+    document.getElementById('dtab-eia').setAttribute('aria-selected','true');
+    document.getElementById('dtab-history').classList.remove('on');
+    document.getElementById('dtab-history').setAttribute('aria-selected','false');
+    document.getElementById('eiaSubnavRow').hidden=false;
+    document.getElementById('historySubnavRow').hidden=true;
+    document.getElementById('toolbarScopeNote').textContent='六廠七案環評文件對照與原文摘要';
+
+    body.dataset.layout='wide';
+    body.dataset.theme='db';
+    hideAllMainPanels();
+    document.getElementById('ws-eia-overview').hidden=false;
+    if(spyObs) spyObs.disconnect();
+
+    const ovTab=document.getElementById('ptab-overview');
+    ovTab.classList.add('on'); ovTab.setAttribute('aria-selected','true'); ovTab.tabIndex=0;
+    PLANTS.forEach(p=>{{
+      const t=document.getElementById('ptab-'+p);
+      t.classList.remove('on'); t.setAttribute('aria-selected','false'); t.tabIndex=-1;
+    }});
+    keepPlantTabVisible();
+    if(!opts.noHash){{ try{{history.replaceState(null,'','#eia-overview')}}catch(e){{}} }}
+    if(opts.scrollTop!==false) window.scrollTo({{top:0,behavior:'auto'}});
+    onScroll();
+  }}
+
+  function selectHistoryView(view,opts){{
+    opts=opts||{{}};
+    if(view!=='emissions' && view!=='fuels') view='emissions';
+    curDomain='history'; curHistView=view;
+    document.getElementById('dtab-eia').classList.remove('on');
+    document.getElementById('dtab-eia').setAttribute('aria-selected','false');
+    document.getElementById('dtab-history').classList.add('on');
+    document.getElementById('dtab-history').setAttribute('aria-selected','true');
+    document.getElementById('eiaSubnavRow').hidden=true;
+    document.getElementById('historySubnavRow').hidden=false;
+    document.getElementById('toolbarScopeNote').textContent='全公司各電廠歷年實績（獨立於環評）';
+
+    body.dataset.layout='wide';
+    body.dataset.theme='history';
+    hideAllMainPanels();
+    if(spyObs) spyObs.disconnect();
+
+    ['emissions','fuels'].forEach(v=>{{
+      const btn=document.getElementById('htab-'+v);
+      const panel=document.getElementById('ws-history-'+v);
+      const on=(v===view);
       btn.classList.toggle('on',on);
       btn.setAttribute('aria-selected',on?'true':'false');
       btn.tabIndex=on?0:-1;
       panel.hidden=!on;
     }});
-    if(isEia){{
-      syncNav(); refreshSpy();
-    }} else if(spyObs){{
-      spyObs.disconnect();
-    }}
     keepPlantTabVisible();
-    if(!opts.noHash){{
-      if(isEia) writeHash();
-      else {{ try{{history.replaceState(null,'','#'+ws)}}catch(e){{}} }}
-    }}
+    if(!opts.noHash){{ try{{history.replaceState(null,'','#history/'+view)}}catch(e){{}} }}
     if(opts.scrollTop!==false) window.scrollTo({{top:0,behavior:'auto'}});
     onScroll();
   }}
 
-  /* ---- 第二層電廠分頁切換 ---- */
+  /* ---- 環評資料：各廠摘要切換 ---- */
   function selectPlant(plant,opts){{
     opts=opts||{{}};
     if(!PLANTS.includes(plant)) plant='taichung';
-    curPlant=plant;
-    if(curWs!=='eia') selectWorkspace('eia',{{noHash:true,scrollTop:false}});
+    curDomain='eia'; curEiaView='plant'; curPlant=plant;
+    document.getElementById('dtab-eia').classList.add('on');
+    document.getElementById('dtab-eia').setAttribute('aria-selected','true');
+    document.getElementById('dtab-history').classList.remove('on');
+    document.getElementById('dtab-history').setAttribute('aria-selected','false');
+    document.getElementById('eiaSubnavRow').hidden=false;
+    document.getElementById('historySubnavRow').hidden=true;
+    document.getElementById('toolbarScopeNote').textContent='六廠七案環評文件對照與原文摘要';
+
+    body.dataset.layout='sidebar';
     body.dataset.theme=plant; body.dataset.plant=plant;
+    hideAllMainPanels();
+    document.getElementById('ws-eia-plants').hidden=false;
+
+    const ovTab=document.getElementById('ptab-overview');
+    ovTab.classList.remove('on'); ovTab.setAttribute('aria-selected','false'); ovTab.tabIndex=-1;
     PLANTS.forEach(p=>{{
       const t=document.getElementById('ptab-'+p);
       t.classList.toggle('on',p===plant);
@@ -516,9 +556,9 @@ def main():
   }}
   function showSubPhase(sub,opts){{
     opts=opts||{{}};
-    if(!/^p[123]$/.test(sub)) sub='p1';
+    if(!/^p[1234]$/.test(sub)) sub='p1';
     curSub=sub;
-    ['p1','p2','p3'].forEach(s=>{{
+    ['p1','p2','p3','p4'].forEach(s=>{{
       const t=document.getElementById('tab-'+s);
       t.classList.toggle('on',s===sub);
       t.setAttribute('aria-selected',s===sub?'true':'false');
@@ -532,11 +572,13 @@ def main():
       onScroll();
     }}
   }}
-  window.selectWorkspace=selectWorkspace;
+  window.selectDomain=selectDomain;
+  window.selectEiaOverview=selectEiaOverview;
+  window.selectHistoryView=selectHistoryView;
   window.selectPlant=selectPlant;
   window.showSubPhase=showSubPhase;
 
-  /* ---- hash 路由（向下相容 #<plant>/<sub?>/<section?> 並支援 #db/#emissions/#fuels/#eia） ---- */
+  /* ---- hash 路由 ---- */
   function writeHash(section){{
     let h='#'+curPlant;
     if(curPlant==='taichung') h+='/'+curSub;
@@ -545,30 +587,37 @@ def main():
   }}
   function applyHash(){{
     const parts=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
-    if(!parts.length){{ selectWorkspace('db',{{noHash:true,scrollTop:false}}); return; }}
+    if(!parts.length){{ selectEiaOverview({{noHash:true,scrollTop:false}}); return; }}
     const head=parts[0];
-    if(head==='transitions'){{
-      curSub='p3';
-      selectPlant('taichung',{{noHash:true,scrollTop:false}});
-      showSubPhase('p3',{{noHash:true,scrollTop:false,fromPlant:true}});
+    if(head==='eia-overview'||head==='db'){{
+      selectEiaOverview({{noHash:true,scrollTop:false}});
+      if(parts[1]) selectDbTab(parts[1]);
       return;
     }}
-    if(head==='db'||head==='emissions'||head==='fuels'){{
-      selectWorkspace(head,{{noHash:true,scrollTop:false}});
-      if(head==='db' && parts[1]) selectDbTab(parts[1]);
+    if(head==='history'){{
+      selectHistoryView(parts[1]==='fuels'?'fuels':'emissions',{{noHash:true,scrollTop:false}});
+      return;
+    }}
+    if(head==='emissions'||head==='fuels'){{
+      selectHistoryView(head,{{noHash:true,scrollTop:false}});
+      return;
+    }}
+    if(head==='transitions'){{
+      curSub='p4';
+      selectPlant('taichung',{{noHash:true,scrollTop:false}});
+      showSubPhase('p4',{{noHash:true,scrollTop:false,fromPlant:true}});
       return;
     }}
     if(head==='eia'){{
-      selectWorkspace('eia',{{noHash:true,scrollTop:false}});
       selectPlant(curPlant,{{noHash:true,scrollTop:false}});
       return;
     }}
     let plant=PLANTS.includes(head)?head:'taichung';
     let sub='p1', sec=null;
     if(plant==='taichung'){{
-      if(/^p[123]$/.test(parts[1]||'')){{ sub=parts[1]; sec=parts[2]||null; }}
+      if(/^p[1234]$/.test(parts[1]||'')){{ sub=parts[1]; sec=parts[2]||null; }}
       else if(parts[1]){{ sec=parts[1]; const c=sec.slice(3,4);
-        sub = c==='a'?'p1' : c==='s'?'p2' : (c==='m'||c==='t')?'p3' : 'p1'; }}
+        sub = c==='a'?'p1' : c==='s'?'p2' : c==='m'?'p3' : c==='t'?'p4' : 'p1'; }}
       curSub=sub;
       selectPlant('taichung',{{noHash:true,scrollTop:false}});
       showSubPhase(sub,{{noHash:true,scrollTop:false,fromPlant:true}});
@@ -594,42 +643,35 @@ def main():
   }});
 
   /* ---- 既有環評表格加上橫向捲動容器 ---- */
-  document.querySelectorAll('#ws-eia table').forEach(t=>{{
+  document.querySelectorAll('#ws-eia-plants table').forEach(t=>{{
     if(t.closest('.tbl-scroll')) return;
     const w=document.createElement('div'); w.className='tbl-scroll';
     t.parentNode.insertBefore(w,t); w.appendChild(t);
   }});
 
-  /* ---- 主工作區鍵盤操作 ---- */
-  const wstabs=WORKSPACES.map(w=>document.getElementById('wstab-'+w));
-  document.querySelector('.workspace-tabs').addEventListener('keydown',e=>{{
-    const cur=wstabs.indexOf(document.activeElement); if(cur<0) return;
-    let n=cur;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%WORKSPACES.length;
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+WORKSPACES.length-1)%WORKSPACES.length;
-    else if(e.key==='Home') n=0; else if(e.key==='End') n=WORKSPACES.length-1; else return;
-    e.preventDefault(); selectWorkspace(WORKSPACES[n],{{scrollTop:false}}); wstabs[n].focus();
-  }});
-
   /* ---- 台中子分頁鍵盤操作 ---- */
-  const subtabs=['p1','p2','p3'].map(s=>document.getElementById('tab-'+s));
+  const subtabs=['p1','p2','p3','p4'].map(s=>document.getElementById('tab-'+s));
   document.querySelector('#plant-taichung .phase-tabs').addEventListener('keydown',e=>{{
     const cur=subtabs.indexOf(document.activeElement); if(cur<0) return;
     let n=cur;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%3;
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+2)%3;
-    else if(e.key==='Home') n=0; else if(e.key==='End') n=2; else return;
-    e.preventDefault(); showSubPhase(['p1','p2','p3'][n]); subtabs[n].focus();
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%4;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+3)%4;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=3; else return;
+    e.preventDefault(); showSubPhase(['p1','p2','p3','p4'][n]); subtabs[n].focus();
   }});
-  /* ---- 電廠分頁鍵盤操作 ---- */
-  const planttabs=PLANTS.map(p=>document.getElementById('ptab-'+p));
+
+  /* ---- 環評次導覽分頁鍵盤操作（總覽 + 6 廠） ---- */
+  const eiaAllTabs=['overview',...PLANTS].map(k=>document.getElementById('ptab-'+k));
   document.querySelector('.plant-tabs').addEventListener('keydown',e=>{{
-    const cur=planttabs.indexOf(document.activeElement); if(cur<0) return;
+    const cur=eiaAllTabs.indexOf(document.activeElement); if(cur<0) return;
     let n=cur;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%PLANTS.length;
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+PLANTS.length-1)%PLANTS.length;
-    else if(e.key==='Home') n=0; else if(e.key==='End') n=PLANTS.length-1; else return;
-    e.preventDefault(); selectPlant(PLANTS[n],{{scrollTop:false}}); planttabs[n].focus();
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%eiaAllTabs.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+eiaAllTabs.length-1)%eiaAllTabs.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=eiaAllTabs.length-1; else return;
+    e.preventDefault();
+    if(n===0) selectEiaOverview({{scrollTop:false}});
+    else selectPlant(PLANTS[n-1],{{scrollTop:false}});
+    eiaAllTabs[n].focus();
   }});
 
   /* ---- 時序圖：依燃氣圓點自動標註累計部數 N/6 ---- */
@@ -674,28 +716,41 @@ def main():
 </body>
 </html>"""
 
-    BODY = f"""<body data-mode="database" data-plant="taichung" data-theme="db">
+    BODY = f"""<body data-layout="wide" data-plant="taichung" data-theme="db">
 <a class="skip" href="#mainContent">跳至內容</a>
 <div id="progress"></div>
 <div class="site-toolbar">
-  <div class="toolbar-row">
-    <div class="site-brand-pill">台電業務資料庫</div>
-    <div class="workspace-tabs" role="tablist" aria-label="主功能分頁">
-      <button id="wstab-db" class="on" role="tab" aria-selected="true" aria-controls="ws-db" tabindex="0" onclick="selectWorkspace('db')">環評資料庫<small>各廠查詢與對照</small></button>
-      <button id="wstab-emissions" role="tab" aria-selected="false" aria-controls="ws-emissions" tabindex="-1" onclick="selectWorkspace('emissions')">歷年空氣污染物<small>排放量、濃度、強度</small></button>
-      <button id="wstab-fuels" role="tab" aria-selected="false" aria-controls="ws-fuels" tabindex="-1" onclick="selectWorkspace('fuels')">歷年燃料使用量<small>各電廠及機組</small></button>
-      <button id="wstab-eia" role="tab" aria-selected="false" aria-controls="ws-eia" tabindex="-1" onclick="selectWorkspace('eia')">各廠環評摘要<small>六廠重點整理</small></button>
+  <div class="toolbar-top">
+    <div class="toolbar-brand">
+      <div class="site-title">台電環保業務查詢</div>
+      <div class="domain-switch" role="tablist" aria-label="資料領域切換">
+        <button id="dtab-eia" class="on" role="tab" aria-selected="true" data-domain="eia" onclick="selectDomain('eia')">環評資料</button>
+        <button id="dtab-history" role="tab" aria-selected="false" data-domain="history" onclick="selectDomain('history')">歷年資料</button>
+      </div>
+    </div>
+    <div class="toolbar-scope-note" id="toolbarScopeNote">六廠七案環評文件對照與原文摘要</div>
+  </div>
+  <div class="toolbar-sub" id="eiaSubnavRow">
+    <div class="toolbar-sub-inner">
+      <button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="chapterDrawer">☰ 目錄</button>
+      <div class="plant-tabs" role="tablist" aria-label="環評電廠與總覽分頁">
+        <button id="ptab-overview" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectEiaOverview()">總覽對照<small>7 案</small></button>
+        <span class="sub-divider" aria-hidden="true"></span>
+        <button id="ptab-taichung" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('taichung')">台中<small>一二期</small></button>
+        <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和</button>
+        <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林</button>
+        <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達一期</button>
+        <button id="ptab-hsingta2" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta2')">興達二期<span class="tag-review-mini">審查中</span></button>
+        <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>二期</small></button>
+      </div>
     </div>
   </div>
-  <div class="toolbar-row toolbar-row-plants" id="plantToolbarRow" hidden>
-    <button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="chapterDrawer">☰ 目錄</button>
-    <div class="plant-tabs" role="tablist" aria-label="電廠選擇">
-      <button id="ptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectPlant('taichung')">台中<small>燃氣一二期</small></button>
-      <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和<small>更新改建</small></button>
-      <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
-      <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達一期<small>更新改建</small></button>
-      <button id="ptab-hsingta2" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta2')">興達二期<small>審查中</small></button>
-      <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>第二期更新</small></button>
+  <div class="toolbar-sub" id="historySubnavRow" hidden>
+    <div class="toolbar-sub-inner">
+      <div class="history-tabs" role="tablist" aria-label="歷年資料項目分頁">
+        <button id="htab-emissions" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectHistoryView('emissions')">歷年空氣污染物<small>排放量・濃度・強度</small></button>
+        <button id="htab-fuels" role="tab" aria-selected="false" tabindex="-1" onclick="selectHistoryView('fuels')">歷年燃料使用量<small>各電廠及機組</small></button>
+      </div>
     </div>
   </div>
   <button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
@@ -709,7 +764,7 @@ def main():
 </aside>
 <main id="mainContent" tabindex="-1">
 {DB_PANELS}
-<section class="ws-panel" id="ws-eia" role="tabpanel" aria-labelledby="wstab-eia" hidden>
+<section class="ws-panel" id="ws-eia-plants" hidden>
 {TC_PANEL}
 {HH_PANEL}
 {DL_PANEL}

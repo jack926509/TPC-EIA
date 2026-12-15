@@ -39,7 +39,7 @@ class FivePlantSiteTests(unittest.TestCase):
                 self.assertEqual(panel["aria-labelledby"], f"ptab-{slug}")
 
     def test_route_and_brand_include_tunghsiao(self):
-        self.assertIn("<title>台電環保與發電業務資料庫", INDEX)
+        self.assertIn("<title>台電環保業務查詢", INDEX)
         self.assertNotIn("台電五大電廠", INDEX)
         self.assertIn(
             "const PLANTS=['taichung','hsiehho','dalin','hsingta','hsingta2','tunghsiao'];",

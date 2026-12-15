@@ -155,7 +155,7 @@ def render_transitions_panel() -> str:
 TRANSITIONS_SCRIPT = """
   /* ==== 台中電廠機組運轉配置與排放推估模組 ==== */
   (function initTransitions(){
-    const trList = DB.unit_transitions || [];
+    const trList = (DB.eia && DB.eia.unit_transitions) || [];
     if(!trList.length) return;
     const trData = trList[0]; // 台中一期→二期
     const timeline = [

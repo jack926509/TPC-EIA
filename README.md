@@ -4,7 +4,9 @@
 
 ## 資料處理原則
 
-- 結構化資料源統一維護於 `data/`（`catalog.json`、`eia_records.json`、`historical_emissions.json`、`historical_fuels.json`）。
+- 結構化資料源分兩大獨立領域維護於 `data/`：
+  - **環評資料**：`catalog.json`、`eia_records.json`、`unit_transitions.json`（涵蓋台中一二期、協和、大林、興達一二期、通霄二期）。
+  - **歷年資料**：`history_catalog.json`、`historical_emissions.json`、`historical_fuels.json`（與環評完全獨立，可持續納管全台各電廠及個別機組）。
 - PDF 與 Markdown 必須成對保存，Markdown 記錄來源網址、原始檔名、頁數、SHA-256、擷取方式及 `<!-- PDF_PAGE: N -->` 頁碼標記。
 - 污染物數值須分清楚「環評承諾」、「總量管制線」、「採購保證值」、「送審擬採」、「文件推估」與「操作許可證數值」，不得互相替代；未列或不適用之欄位須為 `null`，不可誤填 `0`。
 - 環評書推估年度序列存放於 `eia_records.json`，不與 `historical_emissions.json` 歷年實際運轉數據混放。
