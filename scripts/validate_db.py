@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""驗證台電業務資料庫 data/*.json 的結構、外鍵參照與數值口徑規則。"""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Sequence, Tuple
+
+
+SCOPE_LEVELS = frozenset({"plant", "phase", "unit_group", "unit"})
+EIA_CATEGORIES = frozenset({"fuel", "air_criteria", "air_special", "ghg", "cap_control", "water"})
+EIA_METRICS = frozenset({
+    "concentration",
+    "annual_emission",
+    "emission_rate",
+    "emission_intensity",
+    "fuel_consumption",
+    "fuel_rate",
+    "cap_limit",
+    "water_volume",
+    "temperature",
+    "other",
+})
+EIA_VALUE_STATUSES = frozenset({"exact", "approx", "range", "lt_dl", "not_listed", "not_applicable"})
+HIST_VALUE_STATUSES = frozenset({"exact", "approx", "lt_dl", "missing", "not_applicable"})
+NULL_ONLY_STATUSES = frozenset({"not_listed", "not_applicable", "missing"})
+VALUE_NATURES = frozenset({
+    "eia_commitment",
+    "cap_limit",
+    "eia_estimate",
+    "contract_guarantee",
+    "proposed_limit",
+    "permit_limit",
+    "alert_trigger",
+    "design_assumption",
+})
+REVIEW_STATUSES = frozenset({"approved", "under_review"})
+PERIOD_TYPES = frozenset({"year", "quarter", "month"})
+EMISSION_METRICS = frozenset({"emission_ton", "concentration", "intensity"})
+EMISSION_BASES = frozenset({
+    "cems",
+    "stack_test",
+    "fee_declaration",
+    "sustainability_report",
+    "eia_baseline",
+    "internal_report",
+})
+FUEL_BASES = frozenset({
+    "sustainability_report",
+    "energy_admin",
+    "internal_report",
+    "eia_baseline",
+})
+EXTRA_EIA_ITEMS = frozenset({"capacity", "water_intake", "thermal_discharge"})
+
+
+class DatabaseValidationError(ValueError):
+    """資料庫 JSON 驗證失敗時拋出的例外。"""
+
+    def __init__(self, errors: Sequence[str]):
+        self.errors = tuple(errors)
+        super().__init__("\n".join(self.errors))
+
+
+@dataclass(frozen=True)
+class ValidationReport:
+    ok: bool
+    errors: Tuple[str, ...]
+    counts: Dict[str, int]
+
+
+def _load_json(path: Path, errors: List[str]) -> Dict[str, Any]:
+    if not path.is_file():
+        errors.append(f"缺少資料檔：{path.name}")
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        errors.append(f"{path.name} 解析失敗：{exc}")
+        return {}
+    if not isinstance(data, dict):
+        errors.append(f"{path.name} 頂層必須為 JSON 物件")
+        return {}
+    if data.get("schema_version") != "1.0":
+        errors.append(f"{path.name} schema_version 必須為 '1.0'")
+    return data
+
+
+def _collect_ids(items: Any, label: str, errors: List[str]) -> Dict[str, Dict[str, Any]]:
+    by_id: Dict[str, Dict[str, Any]] = {}
+    if not isinstance(items, list):
+        errors.append(f"catalog.json 缺少陣列：{label}")
+        return by_id
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"].strip():
+            errors.append(f"catalog.{label}[{idx}] 缺少有效字串 id")
+            continue
+        item_id = item["id"]
+        if item_id in by_id:
+            errors.append(f"catalog.{label} 出現重複 id：{item_id}")
+        by_id[item_id] = item
+    return by_id
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _validate_period(rec: Dict[str, Any], prefix: str, errors: List[str]) -> None:
+    year = rec.get("year_ad")
+    if not isinstance(year, int) or isinstance(year, bool) or not (1950 <= year <= 2100):
+        errors.append(f"{prefix}: year_ad 須為 1950～2100 整數")
+    ptype = rec.get("period_type")
+    pval = rec.get("period_value")
+    if ptype not in PERIOD_TYPES:
+        errors.append(f"{prefix}: period_type 無效 ({ptype})")
+        return
+    if ptype == "year":
+        if pval is not None:
+            errors.append(f"{prefix}: period_type='year' 時 period_value 須為 null")
+    elif ptype == "quarter":
+        if not isinstance(pval, int) or isinstance(pval, bool) or not (1 <= pval <= 4):
+            errors.append(f"{prefix}: period_type='quarter' 時 period_value 須為 1～4")
+    elif ptype == "month":
+        if not isinstance(pval, int) or isinstance(pval, bool) or not (1 <= pval <= 12):
+            errors.append(f"{prefix}: period_type='month' 時 period_value 須為 1～12")
+
+
+def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]:
+    errors: List[str] = []
+    catalog = _load_json(data_dir / "catalog.json", errors)
+    eia_doc = _load_json(data_dir / "eia_records.json", errors)
+    em_doc = _load_json(data_dir / "historical_emissions.json", errors)
+    fuel_doc = _load_json(data_dir / "historical_fuels.json", errors)
+
+    plants = _collect_ids(catalog.get("plants"), "plants", errors)
+    projects = _collect_ids(catalog.get("projects"), "projects", errors)
+    units = _collect_ids(catalog.get("units"), "units", errors)
+    pollutants = _collect_ids(catalog.get("pollutants"), "pollutants", errors)
+    fuels = _collect_ids(catalog.get("fuels"), "fuels", errors)
+    sources = _collect_ids(catalog.get("sources"), "sources", errors)
+
+    for pid, proj in projects.items():
+        if proj.get("plant_id") not in plants:
+            errors.append(f"catalog.projects[{pid}]: plant_id 不存在 ({proj.get('plant_id')})")
+        if proj.get("review_status") not in REVIEW_STATUSES:
+            errors.append(f"catalog.projects[{pid}]: review_status 無效 ({proj.get('review_status')})")
+
+    for uid, unit in units.items():
+        if unit.get("plant_id") not in plants:
+            errors.append(f"catalog.units[{uid}]: plant_id 不存在 ({unit.get('plant_id')})")
+        if unit.get("scope_level") not in SCOPE_LEVELS:
+            errors.append(f"catalog.units[{uid}]: scope_level 無效 ({unit.get('scope_level')})")
+
+    for sid, src in sources.items():
+        if src.get("plant_id") not in plants:
+            errors.append(f"catalog.sources[{sid}]: plant_id 不存在 ({src.get('plant_id')})")
+
+    valid_eia_items = set(pollutants) | set(fuels) | EXTRA_EIA_ITEMS
+
+    eia_records = eia_doc.get("records", [])
+    if not isinstance(eia_records, list):
+        errors.append("eia_records.json 的 records 須為陣列")
+        eia_records = []
+    seen_eia_ids = set()
+    for idx, rec in enumerate(eia_records):
+        rid = rec.get("id") if isinstance(rec, dict) else None
+        prefix = f"eia_records[{rid or idx}]"
+        if not isinstance(rec, dict) or not isinstance(rid, str) or not rid.strip():
+            errors.append(f"{prefix}: 缺少有效字串 id")
+            continue
+        if rid in seen_eia_ids:
+            errors.append(f"{prefix}: 重複 id")
+        seen_eia_ids.add(rid)
+
+        if rec.get("plant_id") not in plants:
+            errors.append(f"{prefix}: plant_id 不存在 ({rec.get('plant_id')})")
+        if rec.get("project_id") not in projects:
+            errors.append(f"{prefix}: project_id 不存在 ({rec.get('project_id')})")
+        elif projects[rec["project_id"]].get("plant_id") != rec.get("plant_id"):
+            errors.append(f"{prefix}: project_id 與 plant_id 不一致")
+        uid = rec.get("unit_id")
+        if uid != "ALL" and uid not in units:
+            errors.append(f"{prefix}: unit_id 不存在 ({uid})")
+        if rec.get("scope_level") not in SCOPE_LEVELS:
+            errors.append(f"{prefix}: scope_level 無效 ({rec.get('scope_level')})")
+        if rec.get("category") not in EIA_CATEGORIES:
+            errors.append(f"{prefix}: category 無效 ({rec.get('category')})")
+        if rec.get("item_id") not in valid_eia_items:
+            errors.append(f"{prefix}: item_id 未定義於字典 ({rec.get('item_id')})")
+        if rec.get("metric") not in EIA_METRICS:
+            errors.append(f"{prefix}: metric 無效 ({rec.get('metric')})")
+        vstatus = rec.get("value_status")
+        if vstatus not in EIA_VALUE_STATUSES:
+            errors.append(f"{prefix}: value_status 無效 ({vstatus})")
+        vnum = rec.get("value_numeric")
+        if vnum is not None and not _is_number(vnum):
+            errors.append(f"{prefix}: value_numeric 須為數值或 null")
+        if vstatus in NULL_ONLY_STATUSES and vnum is not None:
+            errors.append(f"{prefix}: value_status='{vstatus}' 時 value_numeric 必須為 null，不可填 {vnum}")
+        if not isinstance(rec.get("value_display"), str) or not rec["value_display"].strip():
+            errors.append(f"{prefix}: value_display 不可為空")
+        if rec.get("value_nature") not in VALUE_NATURES:
+            errors.append(f"{prefix}: value_nature 無效 ({rec.get('value_nature')})")
+        if rec.get("source_id") not in sources:
+            errors.append(f"{prefix}: source_id 不存在 ({rec.get('source_id')})")
+        if not isinstance(rec.get("source_ref"), str) or not rec["source_ref"].strip():
+            errors.append(f"{prefix}: source_ref 不可為空")
+        if rec.get("review_status") not in REVIEW_STATUSES:
+            errors.append(f"{prefix}: review_status 無效 ({rec.get('review_status')})")
+
+    em_records = em_doc.get("records", [])
+    if not isinstance(em_records, list):
+        errors.append("historical_emissions.json 的 records 須為陣列")
+        em_records = []
+    seen_em_ids = set()
+    for idx, rec in enumerate(em_records):
+        rid = rec.get("id") if isinstance(rec, dict) else None
+        prefix = f"historical_emissions[{rid or idx}]"
+        if not isinstance(rec, dict) or not isinstance(rid, str) or not rid.strip():
+            errors.append(f"{prefix}: 缺少有效字串 id")
+            continue
+        if rid in seen_em_ids:
+            errors.append(f"{prefix}: 重複 id")
+        seen_em_ids.add(rid)
+        _validate_period(rec, prefix, errors)
+        if rec.get("plant_id") not in plants:
+            errors.append(f"{prefix}: plant_id 不存在 ({rec.get('plant_id')})")
+        uid = rec.get("unit_id")
+        if uid != "ALL" and uid not in units:
+            errors.append(f"{prefix}: unit_id 不存在 ({uid})")
+        if rec.get("scope_level") not in SCOPE_LEVELS:
+            errors.append(f"{prefix}: scope_level 無效")
+        if rec.get("pollutant_id") not in pollutants:
+            errors.append(f"{prefix}: pollutant_id 不存在 ({rec.get('pollutant_id')})")
+        if rec.get("metric") not in EMISSION_METRICS:
+            errors.append(f"{prefix}: metric 無效 ({rec.get('metric')})")
+        vstatus = rec.get("value_status")
+        if vstatus not in HIST_VALUE_STATUSES:
+            errors.append(f"{prefix}: value_status 無效 ({vstatus})")
+        vnum = rec.get("value_numeric")
+        if vnum is not None and not _is_number(vnum):
+            errors.append(f"{prefix}: value_numeric 須為數值或 null")
+        if vstatus in NULL_ONLY_STATUSES and vnum is not None:
+            errors.append(f"{prefix}: value_status='{vstatus}' 時 value_numeric 必須為 null")
+        if rec.get("basis") not in EMISSION_BASES:
+            errors.append(f"{prefix}: basis 無效 ({rec.get('basis')})")
+        if rec.get("source_id") not in sources:
+            errors.append(f"{prefix}: source_id 不存在 ({rec.get('source_id')})")
+
+    fuel_records = fuel_doc.get("records", [])
+    if not isinstance(fuel_records, list):
+        errors.append("historical_fuels.json 的 records 須為陣列")
+        fuel_records = []
+    seen_fuel_ids = set()
+    for idx, rec in enumerate(fuel_records):
+        rid = rec.get("id") if isinstance(rec, dict) else None
+        prefix = f"historical_fuels[{rid or idx}]"
+        if not isinstance(rec, dict) or not isinstance(rid, str) or not rid.strip():
+            errors.append(f"{prefix}: 缺少有效字串 id")
+            continue
+        if rid in seen_fuel_ids:
+            errors.append(f"{prefix}: 重複 id")
+        seen_fuel_ids.add(rid)
+        _validate_period(rec, prefix, errors)
+        if rec.get("plant_id") not in plants:
+            errors.append(f"{prefix}: plant_id 不存在 ({rec.get('plant_id')})")
+        uid = rec.get("unit_id")
+        if uid != "ALL" and uid not in units:
+            errors.append(f"{prefix}: unit_id 不存在 ({uid})")
+        if rec.get("scope_level") not in SCOPE_LEVELS:
+            errors.append(f"{prefix}: scope_level 無效")
+        if rec.get("fuel_id") not in fuels:
+            errors.append(f"{prefix}: fuel_id 不存在 ({rec.get('fuel_id')})")
+        vstatus = rec.get("value_status")
+        if vstatus not in HIST_VALUE_STATUSES:
+            errors.append(f"{prefix}: value_status 無效 ({vstatus})")
+        vnum = rec.get("value_numeric")
+        if vnum is not None and not _is_number(vnum):
+            errors.append(f"{prefix}: value_numeric 須為數值或 null")
+        if vstatus in NULL_ONLY_STATUSES and vnum is not None:
+            errors.append(f"{prefix}: value_status='{vstatus}' 時 value_numeric 必須為 null")
+        if rec.get("basis") not in FUEL_BASES:
+            errors.append(f"{prefix}: basis 無效 ({rec.get('basis')})")
+        if rec.get("source_id") not in sources:
+            errors.append(f"{prefix}: source_id 不存在 ({rec.get('source_id')})")
+
+    counts = {
+        "plants": len(plants),
+        "projects": len(projects),
+        "units": len(units),
+        "pollutants": len(pollutants),
+        "fuels": len(fuels),
+        "sources": len(sources),
+        "eia_records": len(eia_records),
+        "historical_emissions": len(em_records),
+        "historical_fuels": len(fuel_records),
+    }
+    report = ValidationReport(ok=not errors, errors=tuple(errors), counts=counts)
+    bundle = {
+        "catalog": catalog,
+        "eia_records": eia_records,
+        "historical_emissions": em_records,
+        "historical_fuels": fuel_records,
+    }
+    return report, bundle
+
+
+def load_and_validate_db(data_dir: Path) -> Dict[str, Any]:
+    report, bundle = validate_database(data_dir)
+    if not report.ok:
+        raise DatabaseValidationError(report.errors)
+    return bundle
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="驗證台電業務資料庫 JSON 結構與參照完整性")
+    parser.add_argument(
+        "--data-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "data",
+        help="data 目錄路徑",
+    )
+    parser.add_argument("--json", action="store_true", help="以 JSON 格式輸出結果")
+    args = parser.parse_args(argv)
+
+    report, _ = validate_database(args.data_dir.resolve())
+    if args.json:
+        print(json.dumps({"ok": report.ok, "counts": report.counts, "errors": list(report.errors)}, ensure_ascii=False, indent=2))
+    else:
+        status = "PASS" if report.ok else "FAIL"
+        print(f"資料庫驗證狀態：{status}")
+        print(
+            f"電廠 {report.counts['plants']}、環評案 {report.counts['projects']}、"
+            f"機組/期別 {report.counts['units']}、來源 {report.counts['sources']}、"
+            f"環評紀錄 {report.counts['eia_records']}、"
+            f"歷年排放 {report.counts['historical_emissions']}、"
+            f"歷年燃料 {report.counts['historical_fuels']}"
+        )
+        for err in report.errors:
+            print(f"  - {err}")
+    return 0 if report.ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

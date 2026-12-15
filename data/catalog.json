@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0",
+  "plants": [
+    {
+      "id": "taichung",
+      "name": "台中發電廠",
+      "short_name": "台中",
+      "region": "中部",
+      "theme_color": "#0f7a6e",
+      "eia_tab_slug": "taichung"
+    },
+    {
+      "id": "hsiehho",
+      "name": "協和發電廠",
+      "short_name": "協和",
+      "region": "北部",
+      "theme_color": "#0a6e8a",
+      "eia_tab_slug": "hsiehho"
+    },
+    {
+      "id": "dalin",
+      "name": "大林發電廠",
+      "short_name": "大林",
+      "region": "南部",
+      "theme_color": "#0f6e54",
+      "eia_tab_slug": "dalin"
+    },
+    {
+      "id": "hsingta",
+      "name": "興達發電廠",
+      "short_name": "興達",
+      "region": "南部",
+      "theme_color": "#80691c",
+      "eia_tab_slug": "hsingta"
+    },
+    {
+      "id": "tunghsiao",
+      "name": "通霄發電廠",
+      "short_name": "通霄",
+      "region": "中部",
+      "theme_color": "#6f4f86",
+      "eia_tab_slug": "tunghsiao"
+    }
+  ],
+  "projects": [
+    {
+      "id": "taichung-p1",
+      "plant_id": "taichung",
+      "name": "台中一期",
+      "full_name": "台中發電廠新建燃氣機組計畫（一期）",
+      "eia_tab_slug": "taichung",
+      "eia_hash": "#taichung/p1",
+      "review_status": "approved"
+    },
+    {
+      "id": "taichung-p2",
+      "plant_id": "taichung",
+      "name": "台中二期",
+      "full_name": "台中電廠第二期新建燃氣機組計畫",
+      "eia_tab_slug": "taichung",
+      "eia_hash": "#taichung/p2",
+      "review_status": "approved"
+    },
+    {
+      "id": "hsiehho",
+      "plant_id": "hsiehho",
+      "name": "協和",
+      "full_name": "協和發電廠更新改建計畫",
+      "eia_tab_slug": "hsiehho",
+      "eia_hash": "#hsiehho",
+      "review_status": "approved"
+    },
+    {
+      "id": "dalin",
+      "plant_id": "dalin",
+      "name": "大林",
+      "full_name": "大林發電廠燃氣機組更新改建計畫",
+      "eia_tab_slug": "dalin",
+      "eia_hash": "#dalin",
+      "review_status": "approved"
+    },
+    {
+      "id": "hsingta-p1",
+      "plant_id": "hsingta",
+      "name": "興達一期",
+      "full_name": "興達電廠燃氣機組更新改建計畫（一期）",
+      "eia_tab_slug": "hsingta",
+      "eia_hash": "#hsingta",
+      "review_status": "approved"
+    },
+    {
+      "id": "hsingta-p2",
+      "plant_id": "hsingta",
+      "name": "興達二期",
+      "full_name": "興達電廠第二期更新改建計畫",
+      "eia_tab_slug": "hsingta2",
+      "eia_hash": "#hsingta2",
+      "review_status": "under_review"
+    },
+    {
+      "id": "tunghsiao-p2",
+      "plant_id": "tunghsiao",
+      "name": "通霄二期",
+      "full_name": "通霄電廠第二期更新改建計畫",
+      "eia_tab_slug": "tunghsiao",
+      "eia_hash": "#tunghsiao",
+      "review_status": "approved"
+    }
+  ],
+  "units": [
+    {
+      "id": "taichung-p1-ccgt",
+      "plant_id": "taichung",
+      "phase": "一期",
+      "name": "一期新建燃氣機組（2 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 2600,
+      "status": "construction"
+    },
+    {
+      "id": "taichung-p2-ccgt",
+      "plant_id": "taichung",
+      "phase": "二期",
+      "name": "二期新建燃氣機組（4 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 5500,
+      "status": "planned"
+    },
+    {
+      "id": "hsiehho-ccgt",
+      "plant_id": "hsiehho",
+      "phase": "更新改建",
+      "name": "新建燃氣複循環機組（2 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 2600,
+      "status": "planned"
+    },
+    {
+      "id": "dalin-ccgt",
+      "plant_id": "dalin",
+      "phase": "更新改建",
+      "name": "新建燃氣複循環機組（2 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 1400,
+      "status": "planned"
+    },
+    {
+      "id": "hsingta-p1-ccgt",
+      "plant_id": "hsingta",
+      "phase": "一期",
+      "name": "一期新建燃氣機組（3 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 3900,
+      "status": "construction"
+    },
+    {
+      "id": "hsingta-p2-ccgt",
+      "plant_id": "hsingta",
+      "phase": "二期",
+      "name": "二期新建燃氣 #4～#5（2 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 2800,
+      "status": "under_review"
+    },
+    {
+      "id": "tunghsiao-p2-ccgt",
+      "plant_id": "tunghsiao",
+      "phase": "二期",
+      "name": "二期新建燃氣 #4～#8（5 部）",
+      "scope_level": "phase",
+      "fuel_type": "lng",
+      "capacity_mw": 3300,
+      "status": "planned"
+    }
+  ],
+  "pollutants": [
+    {
+      "id": "nox",
+      "name": "氮氧化物（NOx）",
+      "formula": "NOx",
+      "group": "air_criteria",
+      "aliases": ["NOx", "NO2", "氮氧化物", "氮氧化合物", "二氧化氮"]
+    },
+    {
+      "id": "sox",
+      "name": "硫氧化物（SOx）",
+      "formula": "SOx",
+      "group": "air_criteria",
+      "aliases": ["SOx", "SO2", "硫氧化物", "二氧化硫"]
+    },
+    {
+      "id": "pm",
+      "name": "粒狀污染物（PM／TSP）",
+      "formula": "PM",
+      "group": "air_criteria",
+      "aliases": ["PM", "TSP", "粒狀物", "粒狀污染物", "總懸浮微粒"]
+    },
+    {
+      "id": "pm25",
+      "name": "細懸浮微粒（PM2.5）",
+      "formula": "PM2.5",
+      "group": "air_criteria",
+      "aliases": ["PM2.5", "PM₂.₅", "細懸浮微粒"]
+    },
+    {
+      "id": "nh3",
+      "name": "氨氣（溢氨／NH₃）",
+      "formula": "NH₃",
+      "group": "air_special",
+      "aliases": ["氨", "氨氣", "溢氨", "氨溢出", "氨溢漏", "逸散氨", "液氨", "NH3", "NH₃", "Ammonia", "Ammonia slip"]
+    },
+    {
+      "id": "hcho",
+      "name": "甲醛（HCHO）",
+      "formula": "HCHO",
+      "group": "air_special",
+      "aliases": ["甲醛", "HCHO", "Formaldehyde"]
+    },
+    {
+      "id": "co2e",
+      "name": "溫室氣體（CO₂e）",
+      "formula": "CO₂e",
+      "group": "ghg",
+      "aliases": ["CO2", "CO2e", "CO₂e", "溫室氣體", "碳排", "排碳", "二氧化碳當量"]
+    }
+  ],
+  "fuels": [
+    {
+      "id": "lng",
+      "name": "天然氣（LNG）",
+      "aliases": ["天然氣", "LNG", "燃氣", "液化天然氣", "氣體燃料"]
+    },
+    {
+      "id": "coal",
+      "name": "燃煤",
+      "aliases": ["煤", "燃煤", "煤炭", "用煤"]
+    },
+    {
+      "id": "heavy_oil",
+      "name": "重油",
+      "aliases": ["重油", "燃油", "燃料油"]
+    },
+    {
+      "id": "diesel",
+      "name": "輕油／柴油",
+      "aliases": ["輕油", "柴油", "超低硫柴油"]
+    },
+    {
+      "id": "hydrogen",
+      "name": "氫氣（混燒）",
+      "aliases": ["氫", "氫氣", "混氫", "混燒氫氣"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "tc1-c05",
+      "plant_id": "taichung",
+      "title": "台中發電廠新建燃氣機組計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "台中一期_C05.pdf",
+      "sha256": "0e27e35b6b6bb2d7df1cd499df633bfffc008f90583ded4737c927d664502231",
+      "url": "https://drive.google.com/file/d/1j1aGeUxT7o19e6cb5X--ZeO8UpeJMbFg/view"
+    },
+    {
+      "id": "tc1-c07",
+      "plant_id": "taichung",
+      "title": "台中發電廠新建燃氣機組計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "台中一期_C07.pdf",
+      "sha256": "e53c8616e2b625aa00ff853221d406d5ac101dd7a1c96960ba7e52bc53cc885d",
+      "url": "https://drive.google.com/file/d/1kxaRfNdAY27mGqdhYqY9imHAWl2TgnFe/view"
+    },
+    {
+      "id": "tc2-c05",
+      "plant_id": "taichung",
+      "title": "台中電廠第二期新建燃氣機組計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "台中二期_C05.pdf",
+      "sha256": "0381411fb07b88aa7e1f3b0fcf16ab2481f5055478a3998920bcab3f2f06b8a0",
+      "url": ""
+    },
+    {
+      "id": "tc2-c07",
+      "plant_id": "taichung",
+      "title": "台中電廠第二期新建燃氣機組計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "台中二期_C07.pdf",
+      "sha256": "c5a77af77d98b2b76797f9ba47f6dbd2dc1eaab884945fc4fddbabb84a153b70",
+      "url": ""
+    },
+    {
+      "id": "hh-c05",
+      "plant_id": "hsiehho",
+      "title": "協和發電廠更新改建計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "C05.pdf",
+      "sha256": "0e493b38fdf3cffe0ff5c06a5c001fea2812c74ce8345196cbc10ec185da4a0e",
+      "url": ""
+    },
+    {
+      "id": "hh-c07",
+      "plant_id": "hsiehho",
+      "title": "協和發電廠更新改建計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "C07.pdf",
+      "sha256": "41674ec6beb1384e639c032d91ab9940677a94f7ab89d07110a20e2ea564eb0e",
+      "url": ""
+    },
+    {
+      "id": "dl-c05",
+      "plant_id": "dalin",
+      "title": "大林發電廠燃氣機組更新改建計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "C05.pdf",
+      "sha256": "ff1f9a30c5095e1c63124ed02d4a110a608c0517376c9c88231378c2c92580d3",
+      "url": ""
+    },
+    {
+      "id": "dl-c07",
+      "plant_id": "dalin",
+      "title": "大林發電廠燃氣機組更新改建計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "C07.pdf",
+      "sha256": "2fa1fd0fd9e79cf9afda595da1eae8cfdf6210f9084ceeb27c273963cae12b7e",
+      "url": ""
+    },
+    {
+      "id": "dl-c08",
+      "plant_id": "dalin",
+      "title": "大林發電廠燃氣機組更新改建計畫 第八章",
+      "doc_type": "eia_chapter",
+      "file_name": "C08.pdf",
+      "sha256": "977e0c79fc78b17bc94ce6272e4805fbc8a62db450fe56185872e055cb4823c7",
+      "url": "https://drive.google.com/file/d/1vN_vBFh7UKKp5lPBLzEGOu7dBWQDihFq/view"
+    },
+    {
+      "id": "xd1-c05",
+      "plant_id": "hsingta",
+      "title": "興達電廠燃氣機組更新改建計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "C05.pdf",
+      "sha256": "1a22cde301a472ec67b8816c98672151c0cdbbcf7f5e7d07b8c82b039bea7650",
+      "url": "https://drive.google.com/file/d/1jj1Z5FZROa5dy8cpa4xWhvnxpnb8zwqP/view"
+    },
+    {
+      "id": "xd1-c07",
+      "plant_id": "hsingta",
+      "title": "興達電廠燃氣機組更新改建計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "C07.pdf",
+      "sha256": "1b06ce21766e019a9b78ed36761b3e83ed348765f7b6c799bb672df3114f891f",
+      "url": "https://drive.google.com/file/d/1Q_u32T8BSv8x5igjRVSPnbWcf182Z6PO/view"
+    },
+    {
+      "id": "xd1-c08",
+      "plant_id": "hsingta",
+      "title": "興達電廠燃氣機組更新改建計畫 第八章",
+      "doc_type": "eia_chapter",
+      "file_name": "C08.pdf",
+      "sha256": "31c6db7384b5bbd78b2803902c4136a2fdec319a79fa42fbcd792c2d1b6eeaa1",
+      "url": "https://drive.google.com/file/d/1fKrq59JMTYWBx3AgrEKT2ijWfL25WXcV/view"
+    },
+    {
+      "id": "xd2-c05",
+      "plant_id": "hsingta",
+      "title": "興達電廠第二期更新改建計畫 第五章（送審版）",
+      "doc_type": "eia_chapter",
+      "file_name": "C05.pdf",
+      "sha256": "810c6d96492a3fc57c85fd8871498a05ea2a2dc248f4e01143ecd241d8e8d210",
+      "url": ""
+    },
+    {
+      "id": "xd2-c07",
+      "plant_id": "hsingta",
+      "title": "興達電廠第二期更新改建計畫 第七章（送審版）",
+      "doc_type": "eia_chapter",
+      "file_name": "C07.pdf",
+      "sha256": "abf467e0ef80d1ff4fbdc0490e9546477a7ce96b4e51d9f6eadfe7bcde7198f2",
+      "url": ""
+    },
+    {
+      "id": "xd2-brief",
+      "plant_id": "hsingta",
+      "title": "興達電廠第二期更新改建計畫 專一審簡報 v6",
+      "doc_type": "review_briefing",
+      "file_name": "1150902-興達二期專一審簡報v6.pdf",
+      "sha256": "ef03670dd765d5d9af15e83b57bc58d23381381db25c7b22465b90529bc7df1a",
+      "url": ""
+    },
+    {
+      "id": "tn2-c05",
+      "plant_id": "tunghsiao",
+      "title": "通霄電廠第二期更新改建計畫 第五章",
+      "doc_type": "eia_chapter",
+      "file_name": "C05.pdf",
+      "sha256": "5a3897dc4bf918b8109a24cd064f5cc226e589a4aa65dce4bfe8751b30234d97",
+      "url": "https://drive.google.com/file/d/1BRoM8ZEY5ph0E7tobF7ShkWMWivz_L9X/view"
+    },
+    {
+      "id": "tn2-c07",
+      "plant_id": "tunghsiao",
+      "title": "通霄電廠第二期更新改建計畫 第七章",
+      "doc_type": "eia_chapter",
+      "file_name": "C07.pdf",
+      "sha256": "1cbaaa4656d06c9685d99c592f90a8096c4fea294fc0a89364854fc7ff9dc0ff",
+      "url": "https://drive.google.com/file/d/1v-GrHsJ0Vi_QjrFo7powEhRuw-hvuf_U/view"
+    }
+  ]
+}

@@ -40,6 +40,7 @@ class VersionedBuilderTests(unittest.TestCase):
             for relative_path in (
                 Path("index.html"),
                 Path("hsingta/index.html"),
+                Path("hsingta2/index.html"),
                 Path("tunghsiao/index.html"),
             ):
                 with self.subTest(relative_path=relative_path):

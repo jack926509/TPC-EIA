@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>台電五廠燃氣計畫環評摘要｜台中・協和・大林・興達・通霄</title>
+<title>台電環保與發電業務資料庫｜環評・歷年排放・燃料量</title>
 <style>
   :root{
     --ink:#1b2733; --ink-soft:#48586a; --paper:#fbfaf6; --panel:#ffffff;
@@ -409,7 +409,7 @@
   .plant-panel p,.plant-panel li{text-wrap:pretty}
 
   .plant-tabs{display:flex;gap:8px;width:min(100%,1160px);margin:0 auto;padding:0}
-  .plant-tabs button{flex:1;min-height:50px;padding:8px 10px;border-radius:11px;line-height:1.25;
+  .plant-tabs button{flex:1;min-height:46px;padding:7px 9px;border-radius:10px;line-height:1.25;
     transition:background var(--t) ease-out,color var(--t) ease-out,border-color var(--t) ease-out}
   .plant-panel:not([hidden]){animation-duration:.18s;animation-timing-function:ease-out}
 
@@ -464,21 +464,175 @@
     .plant-hero h1{font-size:26px}
   }
   @media (prefers-reduced-motion: reduce){ .plant-panel:not([hidden]){animation:none} }
+
+  /* ===== 主工作區分頁與資料庫介面 ===== */
+  body[data-theme="db"]{ --gas:#2f4858; --gas-soft:#eaf0f3; --gas-dark:#203440; --ring:#2f4858 }
+  body[data-theme="hsingta2"]{ --gas:#9b5426; --gas-soft:#f9ede6; --gas-dark:#733c18; --ring:#9b5426 }
+  .site-toolbar{flex-direction:column;align-items:stretch;gap:8px;padding:10px 22px}
+  .toolbar-row{display:flex;align-items:center;gap:10px;width:min(100%,1396px);margin:0 auto}
+  .toolbar-row-plants[hidden]{display:none}
+  .site-brand-pill{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#203440;letter-spacing:.03em;
+    padding:6px 12px;border-radius:9px;background:#e5ecee;white-space:nowrap}
+  .workspace-tabs{display:flex;gap:8px;flex:1;min-width:0}
+  .workspace-tabs button{flex:1;min-height:46px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);font:inherit;font-size:14.5px;font-weight:800;cursor:pointer;line-height:1.25;
+    transition:background .16s ease-out,color .16s ease-out,border-color .16s ease-out}
+  .workspace-tabs button small{display:block;font-weight:500;font-size:11px;color:#7a8895;margin-top:2px}
+  .workspace-tabs button.on{background:#2f4858;color:#fff;border-color:#2f4858;box-shadow:var(--shadow)}
+  .workspace-tabs button.on small{color:rgba(255,255,255,.85)}
+  @media (hover:hover){
+    .workspace-tabs button:hover{border-color:#2f4858;color:#2f4858}
+    .workspace-tabs button.on:hover{color:#fff}
+  }
+
+  /* 資料庫模式：隱藏左側電廠目錄，展開為寬版主內容 */
+  body[data-mode="database"] aside,
+  body[data-mode="database"] #navToggle{display:none !important}
+  body[data-mode="database"] .wrap{grid-template-columns:minmax(0,1fr);max-width:1440px}
+  body[data-mode="database"] main{max-width:1396px;padding:28px 26px 96px}
+  body[data-mode="eia"] aside{top:126px;height:calc(100vh - 126px)}
+  body[data-mode="eia"] .phase-panel>section,
+  body[data-mode="eia"] .plant-panel>section{scroll-margin-top:144px}
+  #plant-hsingta2 code{overflow-wrap:anywhere;word-break:break-all}
+
+  .ws-panel[hidden]{display:none}
+  .db-hero{margin:0 0 18px;padding:24px 26px;background:var(--panel);border:1px solid var(--line);
+    border-top:5px solid #2f4858;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .db-hero .hero-kicker{color:#2f4858}
+  .db-hero h1{margin:6px 0 6px;font-size:clamp(24px,2.6vw,34px);line-height:1.22}
+  .db-hero .hero-subtitle{margin:0;color:var(--ink-soft);font-size:15px}
+  .db-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+  .db-kpi{padding:12px 14px;background:#eef3f5;border:1px solid var(--line);border-radius:10px}
+  .db-kpi .v{font-size:22px;font-weight:800;color:#203440;font-variant-numeric:tabular-nums;line-height:1.2}
+  .db-kpi .l{font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+
+  /* 資料庫次分頁列 */
+  .subtab-bar{display:flex;gap:6px;flex-wrap:wrap;padding:6px;margin:0 0 16px;background:#e6eceb;
+    border-radius:12px;border:1px solid var(--line)}
+  .subtab-bar button{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid transparent;
+    background:transparent;color:#3d4d5a;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+    transition:background .15s ease-out,color .15s ease-out}
+  .subtab-bar button.on{background:#2f4858;color:#fff;box-shadow:0 1px 3px rgba(20,40,50,.15)}
+  @media (hover:hover){
+    .subtab-bar button:not(.on):hover{background:#fff;color:#203440}
+  }
+
+  /* 篩選卡片 */
+  .db-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 2px rgba(20,40,50,.04)}
+  .db-card h2{margin:0 0 10px;font-size:20px;color:#203440;line-height:1.35}
+  .db-card-sub{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft)}
+  .filter-bar{display:grid;grid-template-columns:2fr repeat(3,minmax(130px,1fr)) auto;gap:10px;align-items:end}
+  .filter-bar-3{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:10px;align-items:end}
+  .f-field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:5px}
+  .f-field input,.f-field select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule);
+    border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+  .f-field input:focus,.f-field select:focus{outline:2px solid #2f4858;outline-offset:1px;border-color:#2f4858}
+  .btn-reset{min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--rule);background:#f4f6f5;
+    color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .btn-reset:hover{background:#e7ecea}
+  .quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+  .quick-chips span{font-size:12px;color:var(--ink-soft);font-weight:700;margin-right:2px}
+  .q-chip{min-height:36px;padding:4px 11px;border-radius:999px;border:1px solid var(--rule);background:#f7f9f8;
+    color:#2f4858;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .q-chip:hover{background:#e5eff3;border-color:#2f4858}
+  .result-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:14px 0 10px;font-size:13px;color:var(--ink-soft)}
+  .result-meta b{color:#203440;font-variant-numeric:tabular-nums}
+
+  /* 資料庫表格與標籤 */
+  .db-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:860px}
+  .db-table th{background:#2f4858;color:#fff;padding:10px 11px;text-align:left;font-weight:700;white-space:nowrap}
+  .db-table td{border-bottom:1px solid var(--line);padding:10px 11px;vertical-align:top;line-height:1.5}
+  .db-table tr:last-child td{border-bottom:0}
+  .db-table tr:hover td{background:#f8faf9}
+  .db-table .num{font-variant-numeric:tabular-nums;font-weight:700;color:#17232d}
+  .db-table .muted-val{color:#7a8895;font-style:italic}
+  .db-matrix{width:100%;border-collapse:collapse;font-size:13px;min-width:1020px}
+  .db-matrix th{background:#2f4858;color:#fff;padding:10px;text-align:left;vertical-align:top}
+  .db-matrix th.sticky-col,.db-matrix td.sticky-col{position:sticky;left:0;z-index:2;min-width:155px}
+  .db-matrix th.sticky-col{background:#203440}
+  .db-matrix td.sticky-col{background:#f5f8f7;font-weight:800;color:#203440;border-right:1px solid var(--line)}
+  .db-matrix td{border-bottom:1px solid var(--line);border-right:1px solid #ebefee;padding:10px;vertical-align:top;line-height:1.45;min-width:128px}
+  .db-matrix tr:last-child td{border-bottom:0}
+  .m-val{font-weight:800;color:#17232d;font-variant-numeric:tabular-nums;display:block;margin-bottom:4px}
+  .m-val.is-none{font-weight:500;color:#7a8895;font-style:italic}
+  .m-meta{font-size:11.5px;color:var(--ink-soft);display:block;margin-top:4px}
+
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.4;white-space:nowrap}
+  .b-commit{background:#e5f3ee;color:#0f6e54}
+  .b-contract{background:#e2f0f5;color:#0a6e8a}
+  .b-cap{background:#fbf0e2;color:#8c5218}
+  .b-proposed{background:#f9ede6;color:#9b5426}
+  .b-estimate{background:#eef2f4;color:#43515d}
+  .b-permit{background:#f2eaf7;color:#5f4478}
+  .b-review{background:#fff0e6;color:#9b5426;border:1px solid #e6c3a8;margin-left:4px}
+  .plant-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .jump-link{display:inline-block;margin-top:4px;font-size:12px;color:#2f4858;font-weight:700;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+
+  /* 歷年圖表與空狀態 */
+  .chart-wrap{background:#fbfcfc;border:1px solid var(--line);border-radius:11px;padding:16px;margin:14px 0;overflow-x:auto}
+  .chart-wrap svg{display:block;width:100%;max-width:980px;height:auto;margin:0 auto}
+  .chart-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+  .chart-legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+  .empty-state{padding:26px 22px;background:#f7f9f8;border:1px dashed var(--rule);border-radius:12px;margin:14px 0}
+  .empty-state h3{margin:0 0 8px;font-size:16px;color:#203440}
+  .empty-state p{margin:0 0 8px;font-size:13.5px;color:var(--ink-soft);line-height:1.65}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+  .ref-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .ref-box .rk{font-size:12px;color:var(--ink-soft);font-weight:700}
+  .ref-box .rv{font-size:17px;font-weight:800;color:#203440;margin:4px 0;font-variant-numeric:tabular-nums}
+  .ref-box .rs{font-size:11.5px;color:var(--ink-soft)}
+
+  @media(max-width:980px){
+    .filter-bar{grid-template-columns:1fr 1fr}
+    .filter-bar-3{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:880px){
+    .site-toolbar{padding:calc(8px + env(safe-area-inset-top)) 12px 8px;gap:6px}
+    .toolbar-row{gap:6px}
+    .site-brand-pill{display:none}
+    .workspace-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;overscroll-behavior-inline:contain}
+    .workspace-tabs button{flex:0 0 auto;min-width:112px;min-height:44px;font-size:13.5px;padding:6px 10px}
+    .workspace-tabs button small{font-size:10px}
+    body[data-mode="database"] main{padding:18px 14px 72px}
+    .db-hero{padding:18px 16px}
+    .db-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .subtab-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+    .filter-bar,.filter-bar-3{grid-template-columns:1fr}
+    .db-card{padding:16px 14px}
+  }
+  @media(max-width:460px){
+    .db-kpis{grid-template-columns:1fr}
+  }
+
 </style>
 </head>
-<body data-plant="taichung" data-theme="taichung">
+<body data-mode="database" data-plant="taichung" data-theme="db">
 <a class="skip" href="#mainContent">跳至內容</a>
 <div id="progress"></div>
 <div class="site-toolbar">
-<button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="chapterDrawer">☰ 目錄</button>
-<button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
-<div class="plant-tabs" role="tablist" aria-label="電廠選擇">
-  <button id="ptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectPlant('taichung')">台中<small>燃氣一二期</small></button>
-  <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和<small>更新改建</small></button>
-  <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
-  <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達<small>更新改建</small></button>
-  <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>第二期更新</small></button>
-</div>
+  <div class="toolbar-row">
+    <div class="site-brand-pill">台電業務資料庫</div>
+    <div class="workspace-tabs" role="tablist" aria-label="主功能分頁">
+      <button id="wstab-db" class="on" role="tab" aria-selected="true" aria-controls="ws-db" tabindex="0" onclick="selectWorkspace('db')">環評資料庫<small>快查・7 案對照</small></button>
+      <button id="wstab-emissions" role="tab" aria-selected="false" aria-controls="ws-emissions" tabindex="-1" onclick="selectWorkspace('emissions')">歷年污染物<small>排放量・濃度・強度</small></button>
+      <button id="wstab-fuels" role="tab" aria-selected="false" aria-controls="ws-fuels" tabindex="-1" onclick="selectWorkspace('fuels')">歷年燃料量<small>各電廠與機組</small></button>
+      <button id="wstab-eia" role="tab" aria-selected="false" aria-controls="ws-eia" tabindex="-1" onclick="selectWorkspace('eia')">各廠環評摘要<small>6 廠全文整理</small></button>
+    </div>
+  </div>
+  <div class="toolbar-row toolbar-row-plants" id="plantToolbarRow" hidden>
+    <button id="navToggle" class="ctrl-btn" aria-expanded="false" aria-controls="chapterDrawer">☰ 目錄</button>
+    <div class="plant-tabs" role="tablist" aria-label="電廠選擇">
+      <button id="ptab-taichung" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectPlant('taichung')">台中<small>燃氣一二期</small></button>
+      <button id="ptab-hsiehho" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsiehho')">協和<small>更新改建</small></button>
+      <button id="ptab-dalin" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('dalin')">大林<small>燃氣計劃</small></button>
+      <button id="ptab-hsingta" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta')">興達一期<small>更新改建</small></button>
+      <button id="ptab-hsingta2" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('hsingta2')">興達二期<small>審查中</small></button>
+      <button id="ptab-tunghsiao" role="tab" aria-selected="false" tabindex="-1" onclick="selectPlant('tunghsiao')">通霄<small>第二期更新</small></button>
+    </div>
+  </div>
+  <button id="toTop" title="回到頂端" aria-label="回到頂端">↑</button>
 </div>
 <div class="wrap">
 <aside id="chapterDrawer" aria-label="章節導覽">
@@ -562,13 +716,22 @@
     <a href="#dl-s716" class="sub">7.1.6 地形地質土壤</a>
     <a href="#dl-s717" class="sub">7.1.7 廢棄物</a>
   </nav></div>
-    <div class="nav-block" data-nav="hsingta"><nav aria-label="興達章節">
+    <div class="nav-block" data-nav="hsingta"><nav aria-label="興達一期章節">
     <a href="#xd-s-basic">計畫規模</a>
     <a href="#xd-s-limits">新機組限制</a>
     <a href="#xd-s-annual">105–117 年逐年數列</a>
     <a href="#xd-s-breakdown">排放組成</a>
     <a href="#xd-s-control">總量與操作條件</a>
     <a href="#xd-s-source">來源與判讀</a>
+  </nav></div>
+    <div class="nav-block" data-nav="hsingta2"><nav aria-label="興達二期章節">
+    <a href="#xd2-p2-basic">計畫規模</a>
+    <a href="#xd2-p2-air">空污與抵換</a>
+    <a href="#xd2-p2-water">用水與溫排水</a>
+    <a href="#xd2-p2-construction">施工與監測</a>
+    <a href="#xd2-p2-review">八大審查議題</a>
+    <a href="#xd2-p2-pending">尚待確認事項</a>
+    <a href="#xd2-p2-source">來源與判讀</a>
   </nav></div>
     <div class="nav-block" data-nav="tunghsiao"><nav aria-label="通霄章節">
     <a href="#tn-overview">計畫規模</a>
@@ -579,6 +742,158 @@
   </div>
 </aside>
 <main id="mainContent" tabindex="-1">
+<section class="ws-panel" id="ws-db" role="tabpanel" aria-labelledby="wstab-db">
+  <header class="db-hero">
+    <div class="hero-kicker">台電公司環保與發電業務資料庫</div>
+    <h1>環評指標快查與 7 案跨廠對照</h1>
+    <p class="hero-subtitle">整合台中（一、二期）、協和、大林、興達（一、二期）與通霄二期之燃料需求、傳統空污、甲醛、氨氣（溢氨）、溫室氣體與水資源數據；每筆皆保留性質標示與 PDF 頁碼來源。</p>
+    <div class="db-kpis">
+      <div class="db-kpi"><div class="v">7 案</div><div class="l">涵蓋 5 座電廠、7 項環評計畫（含興達二期）</div></div>
+      <div class="db-kpi"><div class="v">84 筆</div><div class="l">已核對可追溯環評結構化指標</div></div>
+      <div class="db-kpi"><div class="v">0 筆</div><div class="l">歷年污染物實績（持續擴充中）</div></div>
+      <div class="db-kpi"><div class="v">0 筆</div><div class="l">歷年燃料量實績（持續擴充中）</div></div>
+    </div>
+  </header>
+
+  <div class="subtab-bar" id="dbSubtabs" role="tablist" aria-label="環評資料庫分類分頁">
+    <button id="dbtab-matrix" class="on" role="tab" aria-selected="true" tabindex="0" data-dbtab="matrix">跨廠對照矩陣</button>
+    <button id="dbtab-special" role="tab" aria-selected="false" tabindex="-1" data-dbtab="special">甲醛與氨氣專區</button>
+    <button id="dbtab-fuel" role="tab" aria-selected="false" tabindex="-1" data-dbtab="fuel">燃料與溫室氣體</button>
+    <button id="dbtab-air" role="tab" aria-selected="false" tabindex="-1" data-dbtab="air">傳統空污與總量</button>
+    <button id="dbtab-water" role="tab" aria-selected="false" tabindex="-1" data-dbtab="water">用水與溫排水</button>
+    <button id="dbtab-all" role="tab" aria-selected="false" tabindex="-1" data-dbtab="all">全部指標快查</button>
+  </div>
+
+  <div id="dbMatrixView" class="db-card">
+    <h2>7 項環評計畫核心指標橫向對照</h2>
+    <p class="db-card-sub">一眼比較各廠裝置容量、天然氣需求、NOx／PM／SOx、氨氣（溢氨）、甲醛、溫室氣體與用水條件；「審查中」與「文件推估」均分開標註，不與已核定承諾混稱。</p>
+    <div class="tbl-scroll" id="dbMatrixContainer"></div>
+  </div>
+
+  <div id="dbListView" class="db-card" hidden>
+    <h2 id="dbListTitle">環評指標明細查詢</h2>
+    <div class="filter-bar">
+      <div class="f-field">
+        <label for="dbSearch">關鍵字快查（支援別名：甲醛、NH3、溢氨、天然氣、CO2e…）</label>
+        <input id="dbSearch" type="search" placeholder="輸入關鍵字，例如：甲醛、溢氨、5 ppm、大林、興達二期">
+      </div>
+      <div class="f-field">
+        <label for="dbPlantFilter">電廠／計畫</label>
+        <select id="dbPlantFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="dbNatureFilter">數值性質</label>
+        <select id="dbNatureFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="dbStatusFilter">審查狀態</label>
+        <select id="dbStatusFilter">
+          <option value="ALL">全部狀態</option>
+          <option value="approved">已核定／既有環說書</option>
+          <option value="under_review">審查中（送審／專審）</option>
+        </select>
+      </div>
+      <button type="button" class="btn-reset" id="dbResetBtn">重設篩選</button>
+    </div>
+    <div class="quick-chips" aria-label="常用快查詞">
+      <span>快速查找：</span>
+      <button type="button" class="q-chip" data-q="甲醛">甲醛</button>
+      <button type="button" class="q-chip" data-q="溢氨">氨氣／溢氨</button>
+      <button type="button" class="q-chip" data-q="天然氣">天然氣需求量</button>
+      <button type="button" class="q-chip" data-q="NOx">NOx 限值與年量</button>
+      <button type="button" class="q-chip" data-q="CO2e">溫室氣體</button>
+      <button type="button" class="q-chip" data-q="興達二期">興達二期</button>
+    </div>
+    <div class="result-meta" id="dbResultMeta"></div>
+    <div class="tbl-scroll" id="dbListContainer"></div>
+  </div>
+</section>
+
+<section class="ws-panel" id="ws-emissions" role="tabpanel" aria-labelledby="wstab-emissions" hidden>
+  <header class="db-hero">
+    <div class="hero-kicker">歷年營運實績資料庫</div>
+    <h1>歷年污染物排放量・濃度・排放強度</h1>
+    <p class="hero-subtitle">支援「各電廠全廠」與「單一機組」雙層粒度查詢；已入庫實績將自動繪製年度趨勢圖，並疊加對應電廠之環評上限作為對照參考線。</p>
+  </header>
+
+  <div class="subtab-bar" id="emMetricTabs" role="tablist" aria-label="歷年污染物指標分頁">
+    <button id="emtab-emission_ton" class="on" role="tab" aria-selected="true" tabindex="0" data-metric="emission_ton">年排放量</button>
+    <button id="emtab-concentration" role="tab" aria-selected="false" tabindex="-1" data-metric="concentration">排放濃度</button>
+    <button id="emtab-intensity" role="tab" aria-selected="false" tabindex="-1" data-metric="intensity">排放強度</button>
+  </div>
+
+  <div class="db-card">
+    <div class="filter-bar-3">
+      <div class="f-field">
+        <label for="emPlantFilter">電廠</label>
+        <select id="emPlantFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="emScopeFilter">統計粒度（全廠／機組）</label>
+        <select id="emScopeFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="emPollutantFilter">污染物項目</label>
+        <select id="emPollutantFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="emBasisFilter">統計口徑</label>
+        <select id="emBasisFilter">
+          <option value="ALL">全部口徑</option>
+          <option value="cems">CEMS 連續監測</option>
+          <option value="stack_test">定期檢測</option>
+          <option value="fee_declaration">空污費申報</option>
+          <option value="sustainability_report">永續報告書</option>
+          <option value="internal_report">內部統計報表</option>
+        </select>
+      </div>
+    </div>
+    <div id="emContent"></div>
+  </div>
+</section>
+
+<section class="ws-panel" id="ws-fuels" role="tabpanel" aria-labelledby="wstab-fuels" hidden>
+  <header class="db-hero">
+    <div class="hero-kicker">歷年燃料消耗資料庫</div>
+    <h1>歷年燃料使用量（各電廠與機組）</h1>
+    <p class="hero-subtitle">依電廠、機組與燃料別（天然氣、燃煤、重油、輕油、混氫）查詢歷年燃料使用量，並並列對應電廠之環評規劃需求量以供對照。</p>
+  </header>
+
+  <div class="subtab-bar" id="fuelScopeTabs" role="tablist" aria-label="歷年燃料粒度分頁">
+    <button id="fueltab-ALL" class="on" role="tab" aria-selected="true" tabindex="0" data-scope="ALL">全部粒度</button>
+    <button id="fueltab-plant" role="tab" aria-selected="false" tabindex="-1" data-scope="plant">各電廠全廠</button>
+    <button id="fueltab-unit" role="tab" aria-selected="false" tabindex="-1" data-scope="unit">單一機組／機組群</button>
+  </div>
+
+  <div class="db-card">
+    <div class="filter-bar-3">
+      <div class="f-field">
+        <label for="fuelPlantFilter">電廠</label>
+        <select id="fuelPlantFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="fuelUnitFilter">機組／期別</label>
+        <select id="fuelUnitFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="fuelTypeFilter">燃料種類</label>
+        <select id="fuelTypeFilter"></select>
+      </div>
+      <div class="f-field">
+        <label for="fuelBasisFilter">資料來源口徑</label>
+        <select id="fuelBasisFilter">
+          <option value="ALL">全部口徑</option>
+          <option value="internal_report">內部統計報表</option>
+          <option value="sustainability_report">永續報告書</option>
+          <option value="energy_admin">能源署公開統計</option>
+        </select>
+      </div>
+    </div>
+    <div id="fuelContent"></div>
+  </div>
+</section>
+<script id="tpcDbData" type="application/json">{"catalog":{"fuels":[{"aliases":["天然氣","LNG","燃氣","液化天然氣","氣體燃料"],"id":"lng","name":"天然氣（LNG）"},{"aliases":["煤","燃煤","煤炭","用煤"],"id":"coal","name":"燃煤"},{"aliases":["重油","燃油","燃料油"],"id":"heavy_oil","name":"重油"},{"aliases":["輕油","柴油","超低硫柴油"],"id":"diesel","name":"輕油／柴油"},{"aliases":["氫","氫氣","混氫","混燒氫氣"],"id":"hydrogen","name":"氫氣（混燒）"}],"plants":[{"eia_tab_slug":"taichung","id":"taichung","name":"台中發電廠","region":"中部","short_name":"台中","theme_color":"#0f7a6e"},{"eia_tab_slug":"hsiehho","id":"hsiehho","name":"協和發電廠","region":"北部","short_name":"協和","theme_color":"#0a6e8a"},{"eia_tab_slug":"dalin","id":"dalin","name":"大林發電廠","region":"南部","short_name":"大林","theme_color":"#0f6e54"},{"eia_tab_slug":"hsingta","id":"hsingta","name":"興達發電廠","region":"南部","short_name":"興達","theme_color":"#80691c"},{"eia_tab_slug":"tunghsiao","id":"tunghsiao","name":"通霄發電廠","region":"中部","short_name":"通霄","theme_color":"#6f4f86"}],"pollutants":[{"aliases":["NOx","NO2","氮氧化物","氮氧化合物","二氧化氮"],"formula":"NOx","group":"air_criteria","id":"nox","name":"氮氧化物（NOx）"},{"aliases":["SOx","SO2","硫氧化物","二氧化硫"],"formula":"SOx","group":"air_criteria","id":"sox","name":"硫氧化物（SOx）"},{"aliases":["PM","TSP","粒狀物","粒狀污染物","總懸浮微粒"],"formula":"PM","group":"air_criteria","id":"pm","name":"粒狀污染物（PM／TSP）"},{"aliases":["PM2.5","PM₂.₅","細懸浮微粒"],"formula":"PM2.5","group":"air_criteria","id":"pm25","name":"細懸浮微粒（PM2.5）"},{"aliases":["氨","氨氣","溢氨","氨溢出","氨溢漏","逸散氨","液氨","NH3","NH₃","Ammonia","Ammonia slip"],"formula":"NH₃","group":"air_special","id":"nh3","name":"氨氣（溢氨／NH₃）"},{"aliases":["甲醛","HCHO","Formaldehyde"],"formula":"HCHO","group":"air_special","id":"hcho","name":"甲醛（HCHO）"},{"aliases":["CO2","CO2e","CO₂e","溫室氣體","碳排","排碳","二氧化碳當量"],"formula":"CO₂e","group":"ghg","id":"co2e","name":"溫室氣體（CO₂e）"}],"projects":[{"eia_hash":"#taichung/p1","eia_tab_slug":"taichung","full_name":"台中發電廠新建燃氣機組計畫（一期）","id":"taichung-p1","name":"台中一期","plant_id":"taichung","review_status":"approved"},{"eia_hash":"#taichung/p2","eia_tab_slug":"taichung","full_name":"台中電廠第二期新建燃氣機組計畫","id":"taichung-p2","name":"台中二期","plant_id":"taichung","review_status":"approved"},{"eia_hash":"#hsiehho","eia_tab_slug":"hsiehho","full_name":"協和發電廠更新改建計畫","id":"hsiehho","name":"協和","plant_id":"hsiehho","review_status":"approved"},{"eia_hash":"#dalin","eia_tab_slug":"dalin","full_name":"大林發電廠燃氣機組更新改建計畫","id":"dalin","name":"大林","plant_id":"dalin","review_status":"approved"},{"eia_hash":"#hsingta","eia_tab_slug":"hsingta","full_name":"興達電廠燃氣機組更新改建計畫（一期）","id":"hsingta-p1","name":"興達一期","plant_id":"hsingta","review_status":"approved"},{"eia_hash":"#hsingta2","eia_tab_slug":"hsingta2","full_name":"興達電廠第二期更新改建計畫","id":"hsingta-p2","name":"興達二期","plant_id":"hsingta","review_status":"under_review"},{"eia_hash":"#tunghsiao","eia_tab_slug":"tunghsiao","full_name":"通霄電廠第二期更新改建計畫","id":"tunghsiao-p2","name":"通霄二期","plant_id":"tunghsiao","review_status":"approved"}],"schema_version":"1.0","sources":[{"doc_type":"eia_chapter","file_name":"台中一期_C05.pdf","id":"tc1-c05","plant_id":"taichung","sha256":"0e27e35b6b6bb2d7df1cd499df633bfffc008f90583ded4737c927d664502231","title":"台中發電廠新建燃氣機組計畫 第五章","url":"https://drive.google.com/file/d/1j1aGeUxT7o19e6cb5X--ZeO8UpeJMbFg/view"},{"doc_type":"eia_chapter","file_name":"台中一期_C07.pdf","id":"tc1-c07","plant_id":"taichung","sha256":"e53c8616e2b625aa00ff853221d406d5ac101dd7a1c96960ba7e52bc53cc885d","title":"台中發電廠新建燃氣機組計畫 第七章","url":"https://drive.google.com/file/d/1kxaRfNdAY27mGqdhYqY9imHAWl2TgnFe/view"},{"doc_type":"eia_chapter","file_name":"台中二期_C05.pdf","id":"tc2-c05","plant_id":"taichung","sha256":"0381411fb07b88aa7e1f3b0fcf16ab2481f5055478a3998920bcab3f2f06b8a0","title":"台中電廠第二期新建燃氣機組計畫 第五章","url":""},{"doc_type":"eia_chapter","file_name":"台中二期_C07.pdf","id":"tc2-c07","plant_id":"taichung","sha256":"c5a77af77d98b2b76797f9ba47f6dbd2dc1eaab884945fc4fddbabb84a153b70","title":"台中電廠第二期新建燃氣機組計畫 第七章","url":""},{"doc_type":"eia_chapter","file_name":"C05.pdf","id":"hh-c05","plant_id":"hsiehho","sha256":"0e493b38fdf3cffe0ff5c06a5c001fea2812c74ce8345196cbc10ec185da4a0e","title":"協和發電廠更新改建計畫 第五章","url":""},{"doc_type":"eia_chapter","file_name":"C07.pdf","id":"hh-c07","plant_id":"hsiehho","sha256":"41674ec6beb1384e639c032d91ab9940677a94f7ab89d07110a20e2ea564eb0e","title":"協和發電廠更新改建計畫 第七章","url":""},{"doc_type":"eia_chapter","file_name":"C05.pdf","id":"dl-c05","plant_id":"dalin","sha256":"ff1f9a30c5095e1c63124ed02d4a110a608c0517376c9c88231378c2c92580d3","title":"大林發電廠燃氣機組更新改建計畫 第五章","url":""},{"doc_type":"eia_chapter","file_name":"C07.pdf","id":"dl-c07","plant_id":"dalin","sha256":"2fa1fd0fd9e79cf9afda595da1eae8cfdf6210f9084ceeb27c273963cae12b7e","title":"大林發電廠燃氣機組更新改建計畫 第七章","url":""},{"doc_type":"eia_chapter","file_name":"C08.pdf","id":"dl-c08","plant_id":"dalin","sha256":"977e0c79fc78b17bc94ce6272e4805fbc8a62db450fe56185872e055cb4823c7","title":"大林發電廠燃氣機組更新改建計畫 第八章","url":"https://drive.google.com/file/d/1vN_vBFh7UKKp5lPBLzEGOu7dBWQDihFq/view"},{"doc_type":"eia_chapter","file_name":"C05.pdf","id":"xd1-c05","plant_id":"hsingta","sha256":"1a22cde301a472ec67b8816c98672151c0cdbbcf7f5e7d07b8c82b039bea7650","title":"興達電廠燃氣機組更新改建計畫 第五章","url":"https://drive.google.com/file/d/1jj1Z5FZROa5dy8cpa4xWhvnxpnb8zwqP/view"},{"doc_type":"eia_chapter","file_name":"C07.pdf","id":"xd1-c07","plant_id":"hsingta","sha256":"1b06ce21766e019a9b78ed36761b3e83ed348765f7b6c799bb672df3114f891f","title":"興達電廠燃氣機組更新改建計畫 第七章","url":"https://drive.google.com/file/d/1Q_u32T8BSv8x5igjRVSPnbWcf182Z6PO/view"},{"doc_type":"eia_chapter","file_name":"C08.pdf","id":"xd1-c08","plant_id":"hsingta","sha256":"31c6db7384b5bbd78b2803902c4136a2fdec319a79fa42fbcd792c2d1b6eeaa1","title":"興達電廠燃氣機組更新改建計畫 第八章","url":"https://drive.google.com/file/d/1fKrq59JMTYWBx3AgrEKT2ijWfL25WXcV/view"},{"doc_type":"eia_chapter","file_name":"C05.pdf","id":"xd2-c05","plant_id":"hsingta","sha256":"810c6d96492a3fc57c85fd8871498a05ea2a2dc248f4e01143ecd241d8e8d210","title":"興達電廠第二期更新改建計畫 第五章（送審版）","url":""},{"doc_type":"eia_chapter","file_name":"C07.pdf","id":"xd2-c07","plant_id":"hsingta","sha256":"abf467e0ef80d1ff4fbdc0490e9546477a7ce96b4e51d9f6eadfe7bcde7198f2","title":"興達電廠第二期更新改建計畫 第七章（送審版）","url":""},{"doc_type":"review_briefing","file_name":"1150902-興達二期專一審簡報v6.pdf","id":"xd2-brief","plant_id":"hsingta","sha256":"ef03670dd765d5d9af15e83b57bc58d23381381db25c7b22465b90529bc7df1a","title":"興達電廠第二期更新改建計畫 專一審簡報 v6","url":""},{"doc_type":"eia_chapter","file_name":"C05.pdf","id":"tn2-c05","plant_id":"tunghsiao","sha256":"5a3897dc4bf918b8109a24cd064f5cc226e589a4aa65dce4bfe8751b30234d97","title":"通霄電廠第二期更新改建計畫 第五章","url":"https://drive.google.com/file/d/1BRoM8ZEY5ph0E7tobF7ShkWMWivz_L9X/view"},{"doc_type":"eia_chapter","file_name":"C07.pdf","id":"tn2-c07","plant_id":"tunghsiao","sha256":"1cbaaa4656d06c9685d99c592f90a8096c4fea294fc0a89364854fc7ff9dc0ff","title":"通霄電廠第二期更新改建計畫 第七章","url":"https://drive.google.com/file/d/1v-GrHsJ0Vi_QjrFo7powEhRuw-hvuf_U/view"}],"units":[{"capacity_mw":2600,"fuel_type":"lng","id":"taichung-p1-ccgt","name":"一期新建燃氣機組（2 部）","phase":"一期","plant_id":"taichung","scope_level":"phase","status":"construction"},{"capacity_mw":5500,"fuel_type":"lng","id":"taichung-p2-ccgt","name":"二期新建燃氣機組（4 部）","phase":"二期","plant_id":"taichung","scope_level":"phase","status":"planned"},{"capacity_mw":2600,"fuel_type":"lng","id":"hsiehho-ccgt","name":"新建燃氣複循環機組（2 部）","phase":"更新改建","plant_id":"hsiehho","scope_level":"phase","status":"planned"},{"capacity_mw":1400,"fuel_type":"lng","id":"dalin-ccgt","name":"新建燃氣複循環機組（2 部）","phase":"更新改建","plant_id":"dalin","scope_level":"phase","status":"planned"},{"capacity_mw":3900,"fuel_type":"lng","id":"hsingta-p1-ccgt","name":"一期新建燃氣機組（3 部）","phase":"一期","plant_id":"hsingta","scope_level":"phase","status":"construction"},{"capacity_mw":2800,"fuel_type":"lng","id":"hsingta-p2-ccgt","name":"二期新建燃氣 #4～#5（2 部）","phase":"二期","plant_id":"hsingta","scope_level":"phase","status":"under_review"},{"capacity_mw":3300,"fuel_type":"lng","id":"tunghsiao-p2-ccgt","name":"二期新建燃氣 #4～#8（5 部）","phase":"二期","plant_id":"tunghsiao","scope_level":"phase","status":"planned"}]},"eia_records":[{"category":"fuel","conditions":"2 部新建燃氣複循環機組","id":"tc1-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 14 頁","unit":"萬瓩","unit_id":"taichung-p1-ccgt","value_display":"≤260 萬瓩（2 部）","value_nature":"design_assumption","value_numeric":260,"value_status":"exact"},{"category":"fuel","conditions":"2 部新建燃氣機組合計","id":"tc1-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 14 頁","unit":"公噸/小時","unit_id":"taichung-p1-ccgt","value_display":"約 320 公噸/小時","value_nature":"design_assumption","value_numeric":320,"value_status":"approx"},{"category":"fuel","conditions":"容量因數 85%","id":"tc1-lng-yr-ton","item_id":"lng","item_label":"天然氣年需求量（重量）","metric":"fuel_consumption","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 21 頁","unit":"公噸/年","unit_id":"taichung-p1-ccgt","value_display":"2,382,720 公噸/年","value_nature":"design_assumption","value_numeric":2382720,"value_status":"approx"},{"category":"fuel","conditions":"密度 0.75 kg/m³、熱值 8,869 kcal/m³、容量因數 85%","id":"tc1-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c07","source_ref":"第七章 PDF 第 44 頁","unit":"m³/年","unit_id":"taichung-p1-ccgt","value_display":"31.77 億 m³/年（3,176,960,000 m³/年）","value_nature":"design_assumption","value_numeric":3176960000,"value_status":"exact"},{"category":"air_criteria","conditions":"乾基、15% O₂、負載 >70%","id":"tc1-nox-conc-hr","item_id":"nox","item_label":"NOx 小時排放濃度限值","metric":"concentration","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 3 頁（表 5-1）","unit":"ppm","unit_id":"taichung-p1-ccgt","value_display":"≤5 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"一期新建 2 部燃氣機組全年不分季","id":"tc1-nox-yr","item_id":"nox","item_label":"NOx 年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 3 頁（表 5-1）","unit":"公噸/年","unit_id":"taichung-p1-ccgt","value_display":"1,156 公噸/年","value_nature":"eia_commitment","value_numeric":1156,"value_status":"exact"},{"category":"air_criteria","conditions":"一期新建 2 部燃氣機組全年不分季","id":"tc1-pm-yr","item_id":"pm","item_label":"粒狀污染物年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 3 頁（表 5-1）","unit":"公噸/年","unit_id":"taichung-p1-ccgt","value_display":"113 公噸/年","value_nature":"eia_estimate","value_numeric":113,"value_status":"exact"},{"category":"air_criteria","conditions":"一期新建 2 部燃氣機組全年不分季","id":"tc1-sox-yr","item_id":"sox","item_label":"硫氧化物年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 3 頁（表 5-1）","unit":"公噸/年","unit_id":"taichung-p1-ccgt","value_display":"258 公噸/年","value_nature":"eia_estimate","value_numeric":258,"value_status":"exact"},{"category":"air_special","conditions":"設有液氨儲槽及 SCR 系統","id":"tc1-nh3","item_id":"nh3","item_label":"氨氣（溢氨）濃度限值","metric":"concentration","notes":"二期另行於採購合約規定溢氨 2 ppm 保證值","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"已檢索一期第 5、7 章全文未列溢氨數值；液氨儲槽見第五章 PDF 第 3、10 頁","unit":"ppm","unit_id":"taichung-p1-ccgt","value_display":"未列限值（設液氨儲槽供 SCR）","value_nature":"design_assumption","value_numeric":null,"value_status":"not_listed"},{"category":"air_special","conditions":"","id":"tc1-hcho","item_id":"hcho","item_label":"甲醛排放濃度","metric":"concentration","notes":"台中二期始明列甲醛 0.091 ppm 小時值上限","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c07","source_ref":"已檢索一期第 5、7 章全文未列","unit":"ppm","unit_id":"taichung-p1-ccgt","value_display":"文件未列","value_nature":"eia_estimate","value_numeric":null,"value_status":"not_listed"},{"category":"ghg","conditions":"環保署 6.0.3 版係數；4 部燃煤轉備用後淨減碳約 58.4 萬噸/年","id":"tc1-ghg","item_id":"co2e","item_label":"溫室氣體年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 3、21 頁；第七章 PDF 第 44 頁","unit":"萬公噸 CO₂e/年","unit_id":"taichung-p1-ccgt","value_display":"約 662.45 萬公噸 CO₂e/年","value_nature":"eia_estimate","value_numeric":662.45,"value_status":"approx"},{"category":"water","conditions":"燃氣機組 725 CMD + LNG 接收站 192 CMD","id":"tc1-water","item_id":"water_intake","item_label":"總用水量與溫排水條件","metric":"water_volume","notes":"","plant_id":"taichung","project_id":"taichung-p1","review_status":"approved","scope_level":"phase","source_id":"tc1-c05","source_ref":"第五章 PDF 第 4 頁","unit":"CMD","unit_id":"taichung-p1-ccgt","value_display":"917 CMD；溫排水 ≤42°C、500m 溫升 ≤4°C","value_nature":"eia_commitment","value_numeric":917,"value_status":"exact"},{"category":"fuel","conditions":"4 部燃氣複循環機組","id":"tc2-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c05","source_ref":"第五章 PDF 第 12 頁；第七章 PDF 第 25 頁","unit":"萬瓩","unit_id":"taichung-p2-ccgt","value_display":"≤550 萬瓩（4 部）","value_nature":"design_assumption","value_numeric":550,"value_status":"exact"},{"category":"fuel","conditions":"4 部新建燃氣機組合計","id":"tc2-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c05","source_ref":"第五章 PDF 第 12 頁；第七章 PDF 第 25 頁","unit":"公噸/小時","unit_id":"taichung-p2-ccgt","value_display":"約 640 公噸/小時","value_nature":"design_assumption","value_numeric":640,"value_status":"approx"},{"category":"fuel","conditions":"容量因數 80%","id":"tc2-lng-yr-ton","item_id":"lng","item_label":"天然氣年需求量（重量）","metric":"fuel_consumption","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 25～26 頁（表 7.1.3-2）","unit":"公噸/年","unit_id":"taichung-p2-ccgt","value_display":"4,485,120 公噸/年","value_nature":"design_assumption","value_numeric":4485120,"value_status":"exact"},{"category":"fuel","conditions":"密度 0.75 kg/m³、容量因數 80%","id":"tc2-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 25～26 頁（表 7.1.3-2）","unit":"m³/年","unit_id":"taichung-p2-ccgt","value_display":"59.80 億 m³/年（5,980,160,000 m³/年）","value_nature":"design_assumption","value_numeric":5980160000,"value_status":"exact"},{"category":"air_criteria","conditions":"一般操作 5 ppm（小時）／4 ppm（年均）；啟停操作 40 ppm（小時）","id":"tc2-nox-conc-hr","item_id":"nox","item_label":"NOx 排放濃度（小時／年均／啟停）","metric":"concentration","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c05","source_ref":"第五章 PDF 第 3、15 頁（表 5.3.1-1）","unit":"ppm","unit_id":"taichung-p2-ccgt","value_display":"小時 ≤5 ppm；年均 ≤4 ppm；啟停 ≤40 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"二期 4 部新建燃氣機組推估；不可與全廠環評上限混寫","id":"tc2-nox-yr","item_id":"nox","item_label":"NOx 年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c05","source_ref":"第五章 PDF 第 3、14 頁","unit":"公噸/年","unit_id":"taichung-p2-ccgt","value_display":"約 1,935.2 公噸/年","value_nature":"eia_estimate","value_numeric":1935.2,"value_status":"approx"},{"category":"air_criteria","conditions":"以 1 mg/Nm³ 估算，原文明載非排放標準承諾值","id":"tc2-pm-yr","item_id":"pm","item_label":"粒狀污染物年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 15 頁","unit":"公噸/年","unit_id":"taichung-p2-ccgt","value_display":"約 235.6 公噸/年","value_nature":"eia_estimate","value_numeric":235.6,"value_status":"approx"},{"category":"air_criteria","conditions":"以 1 ppm 估算，原文明載非排放標準承諾值","id":"tc2-sox-yr","item_id":"sox","item_label":"硫氧化物年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 15 頁","unit":"公噸/年","unit_id":"taichung-p2-ccgt","value_display":"約 673.1 公噸/年","value_nature":"eia_estimate","value_numeric":673.1,"value_status":"approx"},{"category":"air_special","conditions":"將於採購合約規定溢氨濃度為 2 ppm 並列為廠商保證值；納入衍生性 O₃／PM₁₀ 模擬","id":"tc2-nh3","item_id":"nh3","item_label":"溢氨濃度（廠商保證值）","metric":"concentration","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 15、17 頁","unit":"ppm","unit_id":"taichung-p2-ccgt","value_display":"2 ppm","value_nature":"contract_guarantee","value_numeric":2,"value_status":"exact"},{"category":"air_special","conditions":"依美國環保署相關規定作為排放濃度上限值；納入衍生性 O₃／PM₁₀ 模擬","id":"tc2-hcho","item_id":"hcho","item_label":"甲醛小時排放濃度上限","metric":"concentration","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第七章 PDF 第 15、17 頁","unit":"ppm","unit_id":"taichung-p2-ccgt","value_display":"0.091 ppm（小時值）","value_nature":"eia_commitment","value_numeric":0.091,"value_status":"exact"},{"category":"ghg","conditions":"環境部排放係數管理表 6.0.4 版；第五章摘要約 1,247 萬噸","id":"tc2-ghg","item_id":"co2e","item_label":"溫室氣體年排放量","metric":"annual_emission","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c07","source_ref":"第五章 PDF 第 4 頁；第七章 PDF 第 26 頁（表 7.1.3-2）","unit":"萬公噸 CO₂e/年","unit_id":"taichung-p2-ccgt","value_display":"1,246.97 萬公噸 CO₂e/年","value_nature":"eia_estimate","value_numeric":1246.97,"value_status":"exact"},{"category":"water","conditions":"綜合廢水 396 CMD 與生活污水處理後回收再利用","id":"tc2-water","item_id":"water_intake","item_label":"用水量與製程回收率","metric":"water_volume","notes":"","plant_id":"taichung","project_id":"taichung-p2","review_status":"approved","scope_level":"phase","source_id":"tc2-c05","source_ref":"第五章 PDF 第 4 頁","unit":"CMD","unit_id":"taichung-p2-ccgt","value_display":"646 CMD（自來水）；製程回收率約 88%","value_nature":"eia_commitment","value_numeric":646,"value_status":"exact"},{"category":"fuel","conditions":"2 部燃氣複循環機組","id":"hh-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 77～78 頁（表 7.1.6-28）","unit":"萬瓩","unit_id":"hsiehho-ccgt","value_display":"≤260 萬瓩（2 部 × 130 萬瓩）","value_nature":"design_assumption","value_numeric":260,"value_status":"exact"},{"category":"fuel","conditions":"2 部新建機組合計","id":"hh-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 77 頁","unit":"公噸/小時","unit_id":"hsiehho-ccgt","value_display":"約 320 公噸/小時（每部 160 公噸/小時）","value_nature":"design_assumption","value_numeric":320,"value_status":"approx"},{"category":"fuel","conditions":"容量因數 80%","id":"hh-lng-yr-ton","item_id":"lng","item_label":"天然氣年需求量（重量）","metric":"fuel_consumption","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 77～78 頁（表 7.1.6-28）","unit":"公噸/年","unit_id":"hsiehho-ccgt","value_display":"2,242,560 公噸/年","value_nature":"design_assumption","value_numeric":2242560,"value_status":"exact"},{"category":"fuel","conditions":"密度 0.75 kg/m³、容量因數 80%","id":"hh-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 77～78 頁（表 7.1.6-28）","unit":"m³/年","unit_id":"hsiehho-ccgt","value_display":"29.90 億 m³/年（2,990,080,000 m³/年）","value_nature":"design_assumption","value_numeric":2990080000,"value_status":"exact"},{"category":"air_criteria","conditions":"15% O₂、負載 >70%","id":"hh-nox-conc-hr","item_id":"nox","item_label":"NOx 排放濃度（小時限值／年均目標）","metric":"concentration","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c05","source_ref":"第五章 PDF 第 3、19 頁（表 5.4.2-1）","unit":"ppm","unit_id":"hsiehho-ccgt","value_display":"小時 5 ppm；年均努力目標 4 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"新建 2 部燃氣機組；相較既有 106 年許可 10,001 公噸/年大幅下降","id":"hh-nox-yr","item_id":"nox","item_label":"NOx 年排放量","metric":"annual_emission","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第五章 PDF 第 3、20 頁；第七章 PDF 第 61 頁","unit":"公噸/年","unit_id":"hsiehho-ccgt","value_display":"872.2 公噸/年（第五章載約 872）","value_nature":"eia_commitment","value_numeric":872.2,"value_status":"approx"},{"category":"air_criteria","conditions":"新建 2 部燃氣機組","id":"hh-pm-yr","item_id":"pm","item_label":"粒狀污染物年排放量","metric":"annual_emission","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 61 頁","unit":"公噸/年","unit_id":"hsiehho-ccgt","value_display":"約 106.2 公噸/年","value_nature":"eia_estimate","value_numeric":106.2,"value_status":"approx"},{"category":"air_criteria","conditions":"依中油天然氣含硫量規範 35 mg/m³（換算 0.8 ppm）推估","id":"hh-sox-yr","item_id":"sox","item_label":"硫氧化物年排放量","metric":"annual_emission","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 61 頁","unit":"公噸/年","unit_id":"hsiehho-ccgt","value_display":"約 242.7 公噸/年","value_nature":"eia_estimate","value_numeric":242.7,"value_status":"approx"},{"category":"air_special","conditions":"小時排放濃度 2 ppm、煙氣量 63,130 Nm³/min；納入衍生性 O₃／PM 網格模式模擬","id":"hh-nh3","item_id":"nh3","item_label":"氨溢出率（NH₃ slip）模式估計","metric":"concentration","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 68 頁","unit":"ppm","unit_id":"hsiehho-ccgt","value_display":"2 ppm（排放率 1.597 g/s）","value_nature":"eia_estimate","value_numeric":2,"value_status":"approx"},{"category":"air_special","conditions":"小時排放濃度 0.091 ppm、煙氣量 63,130 Nm³/min；納入衍生性 O₃／PM 網格模式模擬","id":"hh-hcho","item_id":"hcho","item_label":"甲醛模式估計濃度與排放率","metric":"concentration","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第七章 PDF 第 68 頁","unit":"ppm","unit_id":"hsiehho-ccgt","value_display":"0.091 ppm（排放率 0.128 g/s）","value_nature":"eia_estimate","value_numeric":0.091,"value_status":"approx"},{"category":"ghg","conditions":"CO₂ 622.88 + CH₄ 0.28 + N₂O 0.33 萬公噸 CO₂e/年","id":"hh-ghg","item_id":"co2e","item_label":"溫室氣體年排放量","metric":"annual_emission","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c07","source_ref":"第五章 PDF 第 3 頁；第七章 PDF 第 78 頁（表 7.1.6-28）","unit":"萬公噸 CO₂e/年","unit_id":"hsiehho-ccgt","value_display":"約 623.49 萬公噸 CO₂e/年","value_nature":"eia_estimate","value_numeric":623.49,"value_status":"approx"},{"category":"water","conditions":"填海面積縮減為 14.5 公頃；海水取水量較原方案減少 21.53%","id":"hh-water","item_id":"water_intake","item_label":"用水量與海水取水量","metric":"water_volume","notes":"","plant_id":"hsiehho","project_id":"hsiehho","review_status":"approved","scope_level":"phase","source_id":"hh-c05","source_ref":"第五章 PDF 第 4 頁","unit":"CMD","unit_id":"hsiehho-ccgt","value_display":"1,494 CMD（回收率 87.4%）；海水冷卻 70 CMS","value_nature":"eia_commitment","value_numeric":1494,"value_status":"exact"},{"category":"fuel","conditions":"2 部新建燃氣複循環機組","id":"dl-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c07","source_ref":"第七章 PDF 第 22～23 頁（表 7.1.2-2）","unit":"萬瓩","unit_id":"dalin-ccgt","value_display":"≤140 萬瓩（2 部單軸 1 配 1）","value_nature":"design_assumption","value_numeric":140,"value_status":"exact"},{"category":"fuel","conditions":"由中油公司供應，2 部機合計","id":"dl-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c05","source_ref":"第五章 PDF 第 5 頁；第七章 PDF 第 22～23 頁","unit":"公噸/小時","unit_id":"dalin-ccgt","value_display":"約 166 公噸/小時","value_nature":"design_assumption","value_numeric":166,"value_status":"approx"},{"category":"fuel","conditions":"容量因數 75%、密度 0.75 kg/m³、熱值 8,702 kcal/m³","id":"dl-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c07","source_ref":"第七章 PDF 第 22～23 頁（表 7.1.2-2）","unit":"m³/年","unit_id":"dalin-ccgt","value_display":"14.54 億 m³/年（1,454,160,000 m³/年）","value_nature":"design_assumption","value_numeric":1454160000,"value_status":"exact"},{"category":"air_criteria","conditions":"15% O₂、負載 70% 以上","id":"dl-nox-conc-hr","item_id":"nox","item_label":"NOx 小時排放濃度限值","metric":"concentration","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c05","source_ref":"第五章 PDF 第 2 頁","unit":"ppm","unit_id":"dalin-ccgt","value_display":"5 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"容量因數 75%；全數以大六機實際削減量差額 775 公噸/年抵換","id":"dl-nox-yr-new","item_id":"nox","item_label":"NOx 新建機組年排放量","metric":"annual_emission","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c05","source_ref":"第五章 PDF 第 2 頁；第七章 PDF 第 6～7 頁（表 7.1.1-6）","unit":"公噸/年","unit_id":"dalin-ccgt","value_display":"568 公噸/年（單機 284）","value_nature":"eia_commitment","value_numeric":568,"value_status":"exact"},{"category":"cap_control","conditions":"新建機組商轉且大六機降載後全廠 NOx 量，須與新建 568 區分","id":"dl-nox-yr-plant","item_id":"nox","item_label":"NOx 全廠預估年排放量","metric":"annual_emission","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"plant","source_id":"dl-c07","source_ref":"第七章 PDF 第 6～8 頁","unit":"公噸/年","unit_id":"ALL","value_display":"2,501 公噸/年（抵換額度 775 公噸/年）","value_nature":"eia_estimate","value_numeric":2501,"value_status":"exact"},{"category":"air_criteria","conditions":"天然氣屬潔淨燃料，空污排放以 NOx 為主","id":"dl-pm-sox","item_id":"pm","item_label":"粒狀物與硫氧化物年排放量","metric":"annual_emission","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c05","source_ref":"第五章 PDF 第 8 頁","unit":"公噸/年","unit_id":"dalin-ccgt","value_display":"文件載屬微量、未單列年量承諾","value_nature":"eia_estimate","value_numeric":null,"value_status":"not_listed"},{"category":"air_special","conditions":"第八章載明採購合約規定溢氨 2 ppm 並列為廠商保證值；第七章以 1.772 g/s 納入衍生性 PM 模式模擬","id":"dl-nh3","item_id":"nh3","item_label":"溢氨濃度（廠商保證值／模式估算）","metric":"concentration","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c08","source_ref":"第八章 PDF 第 4 頁；第七章 PDF 第 9 頁","unit":"ppm","unit_id":"dalin-ccgt","value_display":"2 ppm（單煙囪 1.772 g/s）","value_nature":"contract_guarantee","value_numeric":2,"value_status":"exact"},{"category":"air_special","conditions":"","id":"dl-hcho","item_id":"hcho","item_label":"甲醛排放濃度","metric":"concentration","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c07","source_ref":"已檢索第 5、7、8、10 章全文未列","unit":"ppm","unit_id":"dalin-ccgt","value_display":"文件未列","value_nature":"eia_estimate","value_numeric":null,"value_status":"not_listed"},{"category":"ghg","conditions":"抵減量 131.2 萬公噸 CO₂e/年；毛發電量 91.98 億度","id":"dl-ghg","item_id":"co2e","item_label":"溫室氣體年排放量（含抵減）","metric":"annual_emission","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"phase","source_id":"dl-c05","source_ref":"第五章 PDF 第 2 頁；第七章 PDF 第 22～23 頁","unit":"萬公噸 CO₂e/年","unit_id":"dalin-ccgt","value_display":"297.51 萬公噸 CO₂e/年（抵減後淨排 166.3 萬）","value_nature":"eia_estimate","value_numeric":297.51,"value_status":"exact"},{"category":"water","conditions":"放流口 ≤42°C、距排放口 500m 溫升 ≤4°C","id":"dl-water","item_id":"water_intake","item_label":"用水量與溫排水條件","metric":"water_volume","notes":"","plant_id":"dalin","project_id":"dalin","review_status":"approved","scope_level":"plant","source_id":"dl-c05","source_ref":"第五章 PDF 第 2、5 頁","unit":"CMD","unit_id":"ALL","value_display":"886 CMD（回收率 90.2%）；全廠溫排水 140.5 CMS（模擬溫升 2.56～2.84°C）","value_nature":"eia_commitment","value_numeric":886,"value_status":"exact"},{"category":"fuel","conditions":"一期 3 部燃氣複循環機組","id":"xd1-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c05","source_ref":"第五章 PDF 第 1 頁；第七章 PDF 第 48 頁","unit":"萬瓩","unit_id":"hsingta-p1-ccgt","value_display":"≤390 萬瓩（3 部 × 130 萬瓩）","value_nature":"design_assumption","value_numeric":390,"value_status":"exact"},{"category":"fuel","conditions":"3 部新建燃氣機組合計，中油永安接收站 36 吋專管供應","id":"xd1-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c05","source_ref":"第五章 PDF 第 16 頁；第七章 PDF 第 47～48 頁","unit":"公噸/小時","unit_id":"hsingta-p1-ccgt","value_display":"約 480 公噸/小時","value_nature":"design_assumption","value_numeric":480,"value_status":"approx"},{"category":"fuel","conditions":"容量因數 85%、密度 0.75 kg/m³、熱值 8,869 kcal/m³","id":"xd1-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第七章 PDF 第 47～48 頁（表 7.1.4-16）","unit":"m³/年","unit_id":"hsingta-p1-ccgt","value_display":"47.65 億 m³/年（4,765,440,000 m³/年）","value_nature":"design_assumption","value_numeric":4765440000,"value_status":"exact"},{"category":"air_criteria","conditions":"乾基、15% O₂、負載 >70%","id":"xd1-nox-conc-hr","item_id":"nox","item_label":"NOx 排放濃度限值（小時／年均）","metric":"concentration","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c05","source_ref":"第五章 PDF 第 2、18 頁；第七章 PDF 第 13 頁","unit":"ppm","unit_id":"hsingta-p1-ccgt","value_display":"小時 5 ppm；年均 5 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"3 部新建燃氣機組合計，容量因數 85%","id":"xd1-nox-yr","item_id":"nox","item_label":"NOx 承諾年排放量","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第五章 PDF 第 2 頁；第七章 PDF 第 13～14 頁","unit":"公噸/年","unit_id":"hsingta-p1-ccgt","value_display":"1,735 公噸/年","value_nature":"eia_commitment","value_numeric":1735,"value_status":"exact"},{"category":"air_criteria","conditions":"3 部新建燃氣機組合計","id":"xd1-pm-yr","item_id":"pm","item_label":"粒狀污染物年排放量","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第五章 PDF 第 18 頁；第七章 PDF 第 14 頁","unit":"公噸/年","unit_id":"hsingta-p1-ccgt","value_display":"約 169.2 公噸/年（第五章載 169.22）","value_nature":"eia_estimate","value_numeric":169.2,"value_status":"approx"},{"category":"air_criteria","conditions":"依中油天然氣最大含硫量換算 0.8 ppm 推估","id":"xd1-sox-yr","item_id":"sox","item_label":"硫氧化物年排放量","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第五章 PDF 第 18 頁；第七章 PDF 第 14～15 頁","unit":"公噸/年","unit_id":"hsingta-p1-ccgt","value_display":"約 387.3 公噸/年","value_nature":"eia_estimate","value_numeric":387.3,"value_status":"approx"},{"category":"air_special","conditions":"SCR 系統文件推估年排放量","id":"xd1-nh3","item_id":"nh3","item_label":"Ammonia slip（SCR 逸散氨年排放量）","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第五章 PDF 第 18 頁；第七章 PDF 第 14 頁","unit":"公噸/年","unit_id":"hsingta-p1-ccgt","value_display":"約 257.4 公噸/年","value_nature":"eia_estimate","value_numeric":257.4,"value_status":"approx"},{"category":"air_special","conditions":"","id":"xd1-hcho","item_id":"hcho","item_label":"甲醛排放濃度","metric":"concentration","notes":"興達二期專一審簡報另列甲醛 0.091 ppm 小時值擬採上限","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"已檢索一期第 5、7、8 章全文未列","unit":"ppm","unit_id":"hsingta-p1-ccgt","value_display":"文件未列","value_nature":"eia_estimate","value_numeric":null,"value_status":"not_listed"},{"category":"cap_control","conditions":"全廠總量管制線（107 年起）：PM 720、SOx 9,563、NOx 11,858 公噸/年","id":"xd1-cap-alert","item_id":"nox","item_label":"全廠總量警戒觸發條件（80%／90%）","metric":"cap_limit","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"plant","source_id":"xd1-c08","source_ref":"第七章 PDF 第 19 頁；第八章 PDF 第 19 頁","unit":"%","unit_id":"ALL","value_display":"80% 啟動總量管控；NOx 達 90% 通知優先降載","value_nature":"alert_trigger","value_numeric":90,"value_status":"exact"},{"category":"ghg","conditions":"環保署 6.0.3 版係數；毛發電量 290.39 億度","id":"xd1-ghg","item_id":"co2e","item_label":"溫室氣體年排放量","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c07","source_ref":"第五章 PDF 第 2 頁；第七章 PDF 第 48 頁（表 7.1.4-16）","unit":"萬公噸 CO₂e/年","unit_id":"hsingta-p1-ccgt","value_display":"約 993.68 萬公噸 CO₂e/年","value_nature":"eia_estimate","value_numeric":993.68,"value_status":"approx"},{"category":"water","conditions":"廢水採近零排放規劃","id":"xd1-water","item_id":"water_intake","item_label":"總用水量與回收率","metric":"water_volume","notes":"","plant_id":"hsingta","project_id":"hsingta-p1","review_status":"approved","scope_level":"phase","source_id":"xd1-c05","source_ref":"第五章 PDF 第 2、15 頁","unit":"CMD","unit_id":"hsingta-p1-ccgt","value_display":"1,432 CMD（自來水 689 + 海淡 743）；回收率 64.7%～69.0%","value_nature":"eia_commitment","value_numeric":1432,"value_status":"exact"},{"category":"fuel","conditions":"利用既有露天煤場拆除後空間，與一期分屬不同環評案","id":"xd2-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量（審查中）","metric":"other","notes":"尚在環評專案小組初審中","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c05","source_ref":"第五章 PDF 第 1～3 頁；第七章 PDF 第 23～24 頁","unit":"萬瓩","unit_id":"hsingta-p2-ccgt","value_display":"≤280 萬瓩（新燃氣 #4～#5，2 部）","value_nature":"design_assumption","value_numeric":280,"value_status":"exact"},{"category":"fuel","conditions":"2 部新建燃氣機組合計，由一期廠區既有輸氣系統供應","id":"xd2-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第七章 PDF 第 23～24 頁（表 7.1.5-3）","unit":"公噸/小時","unit_id":"hsingta-p2-ccgt","value_display":"330 公噸/小時","value_nature":"design_assumption","value_numeric":330,"value_status":"exact"},{"category":"fuel","conditions":"容量因數 85%","id":"xd2-lng-yr-ton","item_id":"lng","item_label":"天然氣年需求量（重量）","metric":"fuel_consumption","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第七章 PDF 第 23 頁","unit":"公噸/年","unit_id":"hsingta-p2-ccgt","value_display":"2,457,180 公噸/年","value_nature":"design_assumption","value_numeric":2457180,"value_status":"exact"},{"category":"fuel","conditions":"密度 0.75 kg/m³、熱值 8,845 kcal/m³、容量因數 85%","id":"xd2-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第七章 PDF 第 23～24 頁（表 7.1.5-3）","unit":"m³/年","unit_id":"hsingta-p2-ccgt","value_display":"32.76 億 m³/年（3,276,240,000 m³/年）","value_nature":"design_assumption","value_numeric":3276240000,"value_status":"exact"},{"category":"air_criteria","conditions":"送審文件設定限值／模式輸入；仍須以審查結論與許可確認","id":"xd2-nox-conc-hr","item_id":"nox","item_label":"NOx 排放濃度（送審設定）","metric":"concentration","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第五章 PDF 第 3 頁；第七章 PDF 第 7、20 頁","unit":"ppm","unit_id":"hsingta-p2-ccgt","value_display":"小時 5.0 ppm；年均 ≤4 ppm","value_nature":"proposed_limit","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"以年均 4 ppm、容量因數 85% 推估，非已核定上限","id":"xd2-nox-yr","item_id":"nox","item_label":"NOx 年排放量推估","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第五章 PDF 第 3 頁；第七章 PDF 第 20 頁","unit":"公噸/年","unit_id":"hsingta-p2-ccgt","value_display":"約 998.0 公噸/年","value_nature":"eia_estimate","value_numeric":998.0,"value_status":"approx"},{"category":"air_criteria","conditions":"年均估算前提 1 mg/Nm³（原文明載非排放標準承諾值）","id":"xd2-pm-yr","item_id":"pm","item_label":"粒狀污染物（TSP）年排放量推估","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第七章 PDF 第 7、20 頁","unit":"公噸/年","unit_id":"hsingta-p2-ccgt","value_display":"121.5 公噸/年（小時設定 2.0 mg/Nm³）","value_nature":"eia_estimate","value_numeric":121.5,"value_status":"approx"},{"category":"air_criteria","conditions":"年均估算前提 1 ppm（原文明載非排放標準承諾值）","id":"xd2-sox-yr","item_id":"sox","item_label":"硫氧化物年排放量推估","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第七章 PDF 第 7、20 頁","unit":"公噸/年","unit_id":"hsingta-p2-ccgt","value_display":"347.1 公噸/年（小時設定 2.0 ppm）","value_nature":"eia_estimate","value_numeric":347.1,"value_status":"approx"},{"category":"air_special","conditions":"專一審簡報載明將於採購合約規定為廠商保證值，並納入 O₃／PM₁₀ 模擬","id":"xd2-nh3","item_id":"nh3","item_label":"溢氨濃度（專審簡報廠商保證規劃）","metric":"concentration","notes":"C05/C07/C08 尚未列為已核定限制，屬專審回覆與規劃條件","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-brief","source_ref":"專一審簡報 v6 PDF 第 9、38 頁","unit":"ppm","unit_id":"hsingta-p2-ccgt","value_display":"2 ppm（小時值）","value_nature":"contract_guarantee","value_numeric":2,"value_status":"exact"},{"category":"air_special","conditions":"依美國環保署規定擬採為排放上限值，納入衍生性 O₃／PM₁₀ 模擬均符容許增量限值","id":"xd2-hcho","item_id":"hcho","item_label":"甲醛小時排放濃度（專審擬採上限）","metric":"concentration","notes":"尚在專案小組審查階段，非已核定環評結論","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-brief","source_ref":"專一審簡報 v6 PDF 第 9、38 頁","unit":"ppm","unit_id":"hsingta-p2-ccgt","value_display":"0.091 ppm（小時值）","value_nature":"proposed_limit","value_numeric":0.091,"value_status":"exact"},{"category":"ghg","conditions":"環境部 113 年 2 月排放係數管理表；推估發電量 208.49 億度","id":"xd2-ghg","item_id":"co2e","item_label":"溫室氣體年排放量推估","metric":"annual_emission","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c07","source_ref":"第五章 PDF 第 3 頁；第七章 PDF 第 24 頁（表 7.1.5-3）","unit":"萬公噸 CO₂e/年","unit_id":"hsingta-p2-ccgt","value_display":"681.30 萬公噸 CO₂e/年","value_nature":"eia_estimate","value_numeric":681.3,"value_status":"exact"},{"category":"water","conditions":"冷卻水利用既有取水灣及導流堤","id":"xd2-water","item_id":"water_intake","item_label":"用水量與製程回收率","metric":"water_volume","notes":"","plant_id":"hsingta","project_id":"hsingta-p2","review_status":"under_review","scope_level":"phase","source_id":"xd2-c05","source_ref":"第五章 PDF 第 3 頁","unit":"CMD","unit_id":"hsingta-p2-ccgt","value_display":"506 CMD（自來水）；回收率約 87.7%；放流 0～41 CMD","value_nature":"proposed_limit","value_numeric":506,"value_status":"exact"},{"category":"fuel","conditions":"5 部 1 對 1 燃氣複循環機組，規劃民國 118 年起陸續商轉","id":"tn2-capacity","item_id":"capacity","item_label":"新建燃氣裝置容量","metric":"other","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 2～3 頁","unit":"萬瓩","unit_id":"tunghsiao-p2-ccgt","value_display":"≤330 萬瓩（5 部，#4～#8）","value_nature":"design_assumption","value_numeric":330,"value_status":"exact"},{"category":"fuel","conditions":"5 部新建複循環機組合計","id":"tn2-lng-hr","item_id":"lng","item_label":"天然氣小時需求量","metric":"fuel_rate","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 12 頁","unit":"公噸/小時","unit_id":"tunghsiao-p2-ccgt","value_display":"約 406.2 公噸/小時","value_nature":"design_assumption","value_numeric":406.2,"value_status":"approx"},{"category":"fuel","conditions":"年營運天然氣需求量","id":"tn2-lng-yr-ton","item_id":"lng","item_label":"天然氣年需求量（重量）","metric":"fuel_consumption","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 12 頁","unit":"公噸/年","unit_id":"tunghsiao-p2-ccgt","value_display":"約 267 萬公噸/年","value_nature":"design_assumption","value_numeric":2670000,"value_status":"approx"},{"category":"fuel","conditions":"低位熱值 49,512 kJ/kg（約 8,869 kcal/m³）","id":"tn2-lng-yr-m3","item_id":"lng","item_label":"天然氣年需求量（體積）","metric":"fuel_consumption","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"第七章 PDF 第 39 頁","unit":"m³/年","unit_id":"tunghsiao-p2-ccgt","value_display":"35.58 億 m³/年（3,557,874,000 m³/年）","value_nature":"design_assumption","value_numeric":3557874000,"value_status":"exact"},{"category":"air_criteria","conditions":"乾基、15% O₂、機組負載率 ≥70%","id":"tn2-nox-conc-hr","item_id":"nox","item_label":"NOx 排放濃度（小時限值／年均目標）","metric":"concentration","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 3、13 頁（表 5.4.1-1）","unit":"ppm","unit_id":"tunghsiao-p2-ccgt","value_display":"小時 5 ppm；年均目標 ≤4 ppm","value_nature":"eia_commitment","value_numeric":5,"value_status":"exact"},{"category":"air_criteria","conditions":"新建 #4～#8 機組承諾量；與第七章模式推估 1,326 性質不同不可覆蓋","id":"tn2-nox-yr-commit","item_id":"nox","item_label":"NOx 環評承諾年排放量","metric":"annual_emission","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 3、14 頁（表 5.4.1-2）","unit":"公噸/年","unit_id":"tunghsiao-p2-ccgt","value_display":"1,061 公噸/年（全廠彙整 3,701）","value_nature":"eia_commitment","value_numeric":1061,"value_status":"exact"},{"category":"air_criteria","conditions":"第七章空品模式輸入推估量，不得取代第五章 1,061 承諾量","id":"tn2-nox-yr-model","item_id":"nox","item_label":"NOx 空品模式推估年排放量","metric":"annual_emission","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"第七章 PDF 第 31 頁（表 7.1.2-12）","unit":"公噸/年","unit_id":"tunghsiao-p2-ccgt","value_display":"1,326 公噸/年（模式輸入 5 ppm）","value_nature":"eia_estimate","value_numeric":1326,"value_status":"exact"},{"category":"air_criteria","conditions":"空品模式輸入","id":"tn2-pm-yr","item_id":"pm","item_label":"粒狀污染物空品模式推估年排放量","metric":"annual_emission","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"第七章 PDF 第 31 頁（表 7.1.2-12）","unit":"公噸/年","unit_id":"tunghsiao-p2-ccgt","value_display":"129 公噸/年（模式濃度 1 mg/Nm³）","value_nature":"eia_estimate","value_numeric":129,"value_status":"exact"},{"category":"air_criteria","conditions":"空品模式輸入","id":"tn2-sox-yr","item_id":"sox","item_label":"硫氧化物空品模式推估年排放量","metric":"annual_emission","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"第七章 PDF 第 31 頁（表 7.1.2-12）","unit":"公噸/年","unit_id":"tunghsiao-p2-ccgt","value_display":"295 公噸/年（模式濃度 0.8 ppm）","value_nature":"eia_estimate","value_numeric":295,"value_status":"exact"},{"category":"air_special","conditions":"設有液氨儲槽及 SCR 設備","id":"tn2-nh3","item_id":"nh3","item_label":"氨氣（溢氨）濃度限值","metric":"concentration","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"已檢索第 5、7 章全文未列溢氨數值；液氨儲槽見第五章 PDF 第 2、3、8 頁","unit":"ppm","unit_id":"tunghsiao-p2-ccgt","value_display":"未列限值（設液氨儲槽供 SCR）","value_nature":"design_assumption","value_numeric":null,"value_status":"not_listed"},{"category":"air_special","conditions":"","id":"tn2-hcho","item_id":"hcho","item_label":"甲醛排放濃度","metric":"concentration","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"已檢索第 5、7 章全文未列","unit":"ppm","unit_id":"tunghsiao-p2-ccgt","value_display":"文件未列","value_nature":"eia_estimate","value_numeric":null,"value_status":"not_listed"},{"category":"ghg","conditions":"扣減既有 #4、#5 機拆除減少之 291.98 萬公噸 CO₂e/年","id":"tn2-ghg","item_id":"co2e","item_label":"溫室氣體年排放量（含拆除扣減）","metric":"annual_emission","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c07","source_ref":"第五章 PDF 第 3 頁；第七章 PDF 第 39 頁","unit":"萬公噸 CO₂e/年","unit_id":"tunghsiao-p2-ccgt","value_display":"741.88 萬公噸 CO₂e/年（扣減舊機後淨增 449.90 萬）","value_nature":"eia_estimate","value_numeric":741.88,"value_status":"exact"},{"category":"water","conditions":"放流口 ≤42°C、距排放口 500m 溫升 ≤4°C；海淡能力 1,200 CMD","id":"tn2-water","item_id":"water_intake","item_label":"用水量與溫排水條件","metric":"water_volume","notes":"","plant_id":"tunghsiao","project_id":"tunghsiao-p2","review_status":"approved","scope_level":"phase","source_id":"tn2-c05","source_ref":"第五章 PDF 第 3、10、12 頁；第七章 PDF 第 72、74 頁","unit":"CMD","unit_id":"tunghsiao-p2-ccgt","value_display":"補充水 706 CMD（初始 2,199、回收率 ≥80%）；冷卻水 90 CMS（模擬最大升溫 3.40°C）","value_nature":"eia_commitment","value_numeric":706,"value_status":"exact"}],"historical_emissions":[],"historical_fuels":[]}</script>
+<section class="ws-panel" id="ws-eia" role="tabpanel" aria-labelledby="wstab-eia" hidden>
 <section class="plant-panel" id="plant-taichung" role="tabpanel" aria-labelledby="ptab-taichung">
   <header class="plant-hero">
       <div class="hero-kicker">環境影響評估重點摘要</div>
@@ -1751,9 +2066,9 @@
 <section class="plant-panel" id="plant-hsingta" role="tabpanel" aria-labelledby="ptab-hsingta" hidden><header class="plant-hero">
       <div class="hero-kicker">環境影響評估重點摘要</div>
       <h1>興達電廠燃氣機組更新改建計畫</h1>
-      <p class="hero-subtitle">環評限制與逐年排放摘要</p>
+      <p class="hero-subtitle">一期環評限制與逐年排放摘要</p>
       <p class="hero-disclaimer"><b>資料提醒：</b>數值取自環評文件，正式引用請依各列 PDF 頁碼回查原文。</p>
-      <div class="hero-stats"><div class="hero-stat"><div class="value">3 部</div><div class="label">新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤390 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">1,735 公噸／年</div><div class="label">NOx 承諾排放量</div></div></div>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">3 部</div><div class="label">一期新建燃氣複循環機組</div></div><div class="hero-stat"><div class="value">≤390 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5 ppm</div><div class="label">NOx 小時排放濃度</div></div><div class="hero-stat"><div class="value">1,735 公噸／年</div><div class="label">NOx 承諾排放量</div></div></div>
     </header>
     <section id="xd-s-basic">
       <h2>計畫規模與計算前提</h2>
@@ -1861,6 +2176,126 @@
       <p>環說書未列新建機組實際核發之操作許可證數值，本摘要不臆測；後續若要核對實際許可限制，應另以核發之固定污染源操作許可證為準。</p>
     </section>
   </section>
+<section class="plant-panel" id="plant-hsingta2" role="tabpanel" aria-labelledby="ptab-hsingta2" hidden><header class="plant-hero">
+      <div class="hero-kicker">環境影響評估及專審重點摘要 · 審查中</div>
+      <h1>興達電廠第二期更新改建計畫</h1>
+      <p class="hero-subtitle">環說書送審章節與專案小組初審資料摘要（與一期分屬不同環評案）</p>
+      <p class="hero-disclaimer"><b>審查中提醒：</b>本案尚在環評專案小組審查階段；送審文件中之規劃、對策、溢氨 2 ppm 與甲醛 0.091 ppm 等專審說明，不等同已核定之環評結論或操作許可。</p>
+      <div class="hero-stats"><div class="hero-stat"><div class="value">2 部</div><div class="label">新燃氣 #4～#5 機組</div></div><div class="hero-stat"><div class="value">≤280 萬瓩</div><div class="label">總裝置容量</div></div><div class="hero-stat"><div class="value">5.0 ppm</div><div class="label">NOx 小時設定限值</div></div><div class="hero-stat"><div class="value">998.0 公噸／年</div><div class="label">NOx 文件推估量</div></div></div>
+    </header>
+    <section id="xd2-p2-basic">
+      <h2>計畫規模與主要工程</h2>
+      <p class="src">第五章 PDF 第 1～3、5、7～8、17～19 頁；表 5-1</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v">2 部</div><div class="l">新燃氣 #4～#5 複循環機組</div></div>
+        <div class="kpi"><div class="v">≤280 萬瓩</div><div class="l">總裝置容量</div></div>
+        <div class="kpi"><div class="v">約 26.1 公頃</div><div class="l">既有廠區內開發用地</div></div>
+        <div class="kpi"><div class="v">約 7 年</div><div class="l">整體作業期程</div></div>
+      </div>
+      <p><b>興達電廠第二期更新改建計畫</b>位於既有興達電廠範圍內，與一期更新改建案分屬不同來源文件；目前仍在審查中。</p>
+      <p>計畫位於高雄市永安區與茄萣區交界的既有興達電廠內，主要利用露天煤場拆除後空間。天然氣由一期廠區既有輸氣系統供應，冷卻水利用既有取水灣及導流堤；簡報說明不新增輸電線路、電塔或海域工程。</p>
+      <div class="note"><b>一期與二期不可混用：</b>本案是 2 部、總容量 280 萬瓩以下的第二期計畫；既有網站的一期資料為 3 部、總容量 390 萬瓩以下，來源與限制值分開呈現。</div>
+    </section>
+
+    <section id="xd2-p2-air">
+      <h2>空氣污染物、抵換與監測</h2>
+      <p class="src">第七章 PDF 第 7、20～21 頁；表 7.1.4-4、7.1.4-14、7.1.4-15；第八章 PDF 第 1～2、5 頁</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>數值或措施</th><th>正確性質</th><th>來源</th></tr></thead>
+          <tbody>
+            <tr><td>NOx 小時濃度</td><td><b>5.0 ppm</b></td><td>文件設定限值／模式輸入；仍須以審查結論與許可確認</td><td>第七章 PDF 第 7 頁</td></tr>
+            <tr><td>SOx 小時濃度</td><td><b>2.0 ppm</b></td><td>文件設定限值／模式輸入</td><td>第七章 PDF 第 7 頁</td></tr>
+            <tr><td>TSP 小時濃度</td><td><b>2.0 mg/Nm³</b></td><td>文件設定限值／模式輸入</td><td>第七章 PDF 第 7 頁</td></tr>
+            <tr><td>年均計算前提</td><td>NOx 4 ppm、SOx 1 ppm、TSP 1 mg/Nm³；容量因數 85%</td><td><b>僅供年排放量估算，原文明載不是排放標準承諾值</b></td><td>第七章 PDF 第 20 頁</td></tr>
+            <tr><td>年排放量推估</td><td>NOx <b>998.0</b>、SOx 347.1、TSP 121.5 公噸／年</td><td>文件推估，不是已核定上限</td><td>第七章 PDF 第 20 頁</td></tr>
+            <tr><td>施工期排放推估</td><td>PM2.5 54.11、SOx 0.176、NOx 210.6 公噸</td><td>施工期間總量推估</td><td>第七章 PDF 第 7 頁</td></tr>
+            <tr><td>空污抵換</td><td>施工期確保不增量；營運期依高屏總量管制辦理增量抵減</td><td>送審對策；抵換額度及取得情形仍待主管機關核定</td><td>第七章 PDF 第 7、20～21 頁；第八章 PDF 第 2 頁</td></tr>
+            <tr><td>控制與監測</td><td>低 NOx 燃燒器、SCR；依法設置固定污染源連續自動監測設施</td><td>送審文件提出的設備及監測對策</td><td>第八章 PDF 第 5 頁</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note warn"><b>專審資料另列的數字：</b>簡報把氨 2 ppm 小時值標為採購合約廠商保證，甲醛 0.091 ppm 小時值為擬採上限；C05、C07、C08 並未把這兩項寫成已核定的環評或許可限制，故不併入上表的正式限制。</div>
+    </section>
+
+    <section id="xd2-p2-water">
+      <h2>用水、廢水與溫排水</h2>
+      <p class="src">第五章 PDF 第 3、7、10、13 頁；圖 5.2.2-2；第七章 PDF 第 36～40、44 頁；表 7.2-1、7.2-2；第八章 PDF 第 5、11 頁</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>文件內容</th><th>判讀</th></tr></thead>
+          <tbody>
+            <tr><td>自來水</td><td>再利用後 328 CMD；未考量再利用水支援的初期總用水量 506 CMD</td><td>水平衡設計值</td></tr>
+            <tr><td>製程回收率</td><td><b>87.7%</b></td><td>圖 5.2.2-2 設計值</td></tr>
+            <tr><td>正常及特殊情形放流</td><td>綜合廢水處理後最大放流量 0～41 CMD</td><td>「近零排放」是目標，不是絕對零放流禁令</td></tr>
+            <tr><td>溫排水設計</td><td>二期增加約 66 CMS、初始溫升 6°C；全廠最大 211.5 CMS</td><td>文件設計／模式條件</td></tr>
+            <tr><td>500 公尺水溫差</td><td>文件援引限值為 ≤4°C；最不利情境模擬為 2.54～<b>3.44°C</b></td><td>4°C 是文件援引的法規標準；3.44°C 是模型結果</td></tr>
+            <tr><td>歷年實測</td><td>110～114 年既有運轉溫升範圍皆低於 4°C</td><td>既有機組資料，不是二期完工後保證值</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="xd2-p2-construction">
+      <h2>施工、土方與環境監測</h2>
+      <p class="src">第五章 PDF 第 1～2、16～18 頁；第八章 PDF 第 1、3～8 頁；表 8.3-1、8.3-2</p>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>項目</th><th>送審內容</th><th>待確認界線</th></tr></thead>
+          <tbody>
+            <tr><td>土方量</td><td>挖方約 329 萬方、填方約 109 萬方、剩餘約 220 萬方（鬆方）</td><td>最終去化場址仍須完成媒合及法定程序</td></tr>
+            <tr><td>暫置空間</td><td>既有灰塘約 15 公頃、最多約 50 萬 m³；廠內空地約 3 公頃、約 13 萬 m³</td><td>灰塘填築仍須辦理既有許可或計畫內容變更，不是已核准收土</td></tr>
+            <tr><td>運輸時段</td><td>除必要連續工程外，18:00 至翌日 08:00 禁行鹽保路、興達路、永達路</td><td>必要連續工程例外依原文列舉，不宜擴張</td></tr>
+            <tr><td>豪雨防沖蝕</td><td>日雨量 &gt;200 mm 或 3 小時雨量 &gt;100 mm 時採有效防沖蝕措施</td><td>具數值觸發條件的施工對策</td></tr>
+            <tr><td>施工期監測</td><td>空品、噪音振動、交通及陸域生態每季 1 次</td><td>送審監測計畫</td></tr>
+            <tr><td>營運期監測</td><td>空品及噪音振動每季 1 次，另有固定污染源 CEMS</td><td>季度環境監測與 CEMS 是不同制度</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="xd2-p2-review">
+      <h2>專案小組初審的八大議題</h2>
+      <p class="src">環評議題歸納 PDF 第 3～73 頁；專一審簡報 PDF 第 4～30 頁；書面意見回覆對照表</p>
+      <ol>
+        <li><b>開發必要性：</b>南部用電需求推估、既有燃氣機組延役及二期商轉後調度定位。</li>
+        <li><b>土方暫置區：</b>灰塘及廠內暫置空間、外運路線、去化量與法定程序。</li>
+        <li><b>空污抵減：</b>全廠不增量基準、施工與營運抵換額度、取得來源及溫室氣體。</li>
+        <li><b>生態：</b>鄰近永安濕地、保育鳥類、臺灣蒺藜、夜間照明及施工巡查。</li>
+        <li><b>安全性：</b>一期事故後的賠償、天然氣管線防護、通報、緊急應變與演練。</li>
+        <li><b>水質、土壤及底質：</b>地下水、土壤鋅、改善證據及海岸／出流管制程序。</li>
+        <li><b>既有機組合併評估：</b>一期與二期空品、PM2.5 背景超標、全廠溫排水及累積影響。</li>
+        <li><b>整併既有監測計畫：</b>既有監測的測項、測點、頻率、期間及不得降低承諾強度。</li>
+      </ol>
+    </section>
+
+    <section id="xd2-p2-pending">
+      <h2>尚未定案、後續必須追蹤</h2>
+      <ul>
+        <li>既有 5 部燃氣機組只寫二期商轉後「適時」轉中尖載，未形成確定除役日期。</li>
+        <li>施工及營運空污抵換的基準、額度、來源與主管機關核定結果。</li>
+        <li>灰塘填築及其餘土方去化場址、土地與環評程序。</li>
+        <li>整併監測後是否保留海域水質／生態、地下水、土壤等項目，及是否確保沒有監測空窗。</li>
+        <li>PM2.5 合併濃度因背景值已超標，不能概括寫成所有污染物均符合空品標準。</li>
+        <li>681.30 萬噸 CO₂e／年是送審文件推估；CCUS 預留、商業化導入與混氫仍是待研議項目。</li>
+      </ul>
+      <div class="note warn"><b>法律效力提醒：</b>要把本頁轉成可執行的合規清單，仍須比對後續環評審查結論、承諾事項、固定污染源操作許可、CEMS 核定、空污抵換核定、水污染防治許可及當期法規。</div>
+    </section>
+
+    <section id="xd2-p2-source">
+      <h2>來源、雜湊與可追溯性</h2>
+      <ul>
+        <li>第五章：<code>C05.pdf</code>，19 頁；SHA-256 <code>810c6d96492a3fc57c85fd8871498a05ea2a2dc248f4e01143ecd241d8e8d210</code>；<a href="https://drive.google.com/file/d/1FNr3Bsp5__gy_bSnRFHMXLE380KaC4m5/view">Google Drive 原始公開連結</a>。</li>
+        <li>第七章：<code>C07.pdf</code>，93 頁；SHA-256 <code>abf467e0ef80d1ff4fbdc0490e9546477a7ce96b4e51d9f6eadfe7bcde7198f2</code>；<a href="https://drive.google.com/file/d/13v3OtDC-nY5f48KG4qDdxbGMmjB-OHoR/view">Google Drive 原始公開連結</a>。</li>
+        <li>第八章：<code>C08.pdf</code>，23 頁；SHA-256 <code>35ca3d7cf99140bee547866d3f260c7a45c36f4de1b81a60646691e4f3bfeed6</code>；<a href="https://drive.google.com/file/d/1gzJE5_MFCDKboqdB3DIx20VqVyKvEmar/view">Google Drive 原始公開連結</a>。</li>
+        <li>專一審簡報：<code>1150902-興達二期專一審簡報v6.pdf</code>，48 頁；SHA-256 <code>ef03670dd765d5d9af15e83b57bc58d23381381db25c7b22465b90529bc7df1a</code>；<a href="https://drive.google.com/file/d/1LHl3le6r8u-mlb_q3zmyP2qnMufmuSbY/view">Google Drive 原始公開連結</a>。</li>
+        <li>議題歸納：<code>興達二期環評議題歸納.pdf</code>，73 頁；SHA-256 <code>08e6e88a4fd7b1fc73aa678ddb05c2a140739c4d562752ab4c0541a2c04b53fc</code>；<a href="https://drive.google.com/file/d/1gCQjYYkoEzASxBWcTIZEFNulxECSG8MZ/view">Google Drive 原始公開連結</a>。</li>
+        <li>書面意見回覆：<code>興達二期-專1審書面意見回覆對照表V7.docx</code>；SHA-256 <code>8a6338d79f52b42c67de2d82da9a7c0c7f7a7e65d3446d6d6cec03fca93a2948</code>；<a href="https://drive.google.com/file/d/11Bh0lASZOwouhOR9UiENmnBa1vnayauL/view">Google Drive 原始公開連結</a>。</li>
+      </ul>
+      <p>C05、C07、C08、專一審簡報及議題歸納均已轉為逐頁 Markdown，保留連續 PDF 頁碼標記、公開連結、SHA-256 與台北時間轉換日期。C05 第 10 頁水平衡圖以繁體中文 OCR 後，再依 400 dpi 原圖人工校正。</p>
+      <div class="note"><b>判讀順序：</b>環評結論及許可條件 ＞ 送審文件提出的承諾／對策 ＞ 文件設定或目標 ＞ 模式與排放量推估。不同層級不得互相替代。</div>
+    </section>
+  </section>
 <section class="plant-panel" id="plant-tunghsiao" role="tabpanel" aria-labelledby="ptab-tunghsiao" hidden><header class="plant-hero">
       <div class="hero-kicker">環境影響評估重點摘要</div>
       <h1>通霄電廠第二期更新改建計畫</h1>
@@ -1951,19 +2386,22 @@
       <div class="note"><b>限制分類：</b>本摘要明確區分環評承諾、控制目標、設計或需求量、文件推估與模式結果。環說書未提供實際核發之固定污染源操作許可證數值，本頁不自行推定。</div>
     </section>
   </section>
+</section>
 </main>
 </div>
 <script>
   const root=document.documentElement, body=document.body;
-  const PLANTS=['taichung','hsiehho','dalin','hsingta','tunghsiao'];
+  const WORKSPACES=['db','emissions','fuels','eia'];
+  const PLANTS=['taichung','hsiehho','dalin','hsingta','hsingta2','tunghsiao'];
   const BRAND={
     taichung:['台中電廠燃氣計畫 · 環說書摘要','一期（2 部）╱二期（4 部）'],
     hsiehho:['協和電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
     dalin:['大林電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
-    hsingta:['興達電廠燃氣計畫 · 環說書摘要','燃氣機組更新改建計畫'],
+    hsingta:['興達電廠燃氣計畫 · 環說書摘要','一期更新改建計畫'],
+    hsingta2:['興達電廠第二期 · 環評及專審摘要','審查中 · 新燃氣 #4～#5（2 部）'],
     tunghsiao:['通霄電廠燃氣計畫 · 環說書摘要','第二期更新改建計畫']
   };
-  let curPlant='taichung', curSub='p1';
+  let curWs='db', curPlant='taichung', curSub='p1';
 
   function updateBrand(p){
     document.getElementById('brand').innerHTML=BRAND[p][0];
@@ -1977,6 +2415,9 @@
   }
   function keepPlantTabVisible(){
     if(!window.matchMedia('(max-width:880px)').matches) return;
+    const activeWs=document.getElementById('wstab-'+curWs);
+    if(activeWs) requestAnimationFrame(()=>activeWs.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'}));
+    if(curWs!=='eia') return;
     const active=document.getElementById('ptab-'+curPlant);
     if(active) requestAnimationFrame(()=>active.scrollIntoView({behavior:'auto',block:'nearest',inline:'center'}));
   }
@@ -1989,7 +2430,7 @@
     toTop.classList.toggle('show',st>400);
   }
 
-  /* ---- scroll-spy：每次切換只觀察當前可見容器 ---- */
+  /* ---- scroll-spy：僅在環評摘要模式啟用 ---- */
   let spyObs=null;
   function currentContainer(){
     return curPlant==='taichung' ? document.getElementById('panel-'+curSub)
@@ -1997,6 +2438,7 @@
   }
   function refreshSpy(){
     if(spyObs) spyObs.disconnect();
+    if(curWs!=='eia') return;
     const cont=currentContainer();
     const navBlock=document.querySelector('#sidebarNav .nav-block.on');
     if(!cont||!navBlock) return;
@@ -2011,11 +2453,44 @@
     cont.querySelectorAll('section[id]').forEach(s=>spyObs.observe(s));
   }
 
-  /* ---- 兩層分頁切換 ---- */
+  /* ---- 第一層主工作區切換 ---- */
+  function selectWorkspace(ws,opts){
+    opts=opts||{};
+    if(!WORKSPACES.includes(ws)) ws='db';
+    curWs=ws;
+    const isEia=(ws==='eia');
+    body.dataset.mode=isEia?'eia':'database';
+    body.dataset.theme=isEia?curPlant:'db';
+    document.getElementById('plantToolbarRow').hidden=!isEia;
+    WORKSPACES.forEach(w=>{
+      const btn=document.getElementById('wstab-'+w);
+      const panel=document.getElementById('ws-'+w);
+      const on=(w===ws);
+      btn.classList.toggle('on',on);
+      btn.setAttribute('aria-selected',on?'true':'false');
+      btn.tabIndex=on?0:-1;
+      panel.hidden=!on;
+    });
+    if(isEia){
+      syncNav(); refreshSpy();
+    } else if(spyObs){
+      spyObs.disconnect();
+    }
+    keepPlantTabVisible();
+    if(!opts.noHash){
+      if(isEia) writeHash();
+      else { try{history.replaceState(null,'','#'+ws)}catch(e){} }
+    }
+    if(opts.scrollTop!==false) window.scrollTo({top:0,behavior:'auto'});
+    onScroll();
+  }
+
+  /* ---- 第二層電廠分頁切換 ---- */
   function selectPlant(plant,opts){
     opts=opts||{};
     if(!PLANTS.includes(plant)) plant='taichung';
     curPlant=plant;
+    if(curWs!=='eia') selectWorkspace('eia',{noHash:true,scrollTop:false});
     body.dataset.theme=plant; body.dataset.plant=plant;
     PLANTS.forEach(p=>{
       const t=document.getElementById('ptab-'+p);
@@ -2050,9 +2525,11 @@
       onScroll();
     }
   }
-  window.selectPlant=selectPlant; window.showSubPhase=showSubPhase;
+  window.selectWorkspace=selectWorkspace;
+  window.selectPlant=selectPlant;
+  window.showSubPhase=showSubPhase;
 
-  /* ---- hash 路由 #<plant>/<sub?>/<section?> ---- */
+  /* ---- hash 路由（向下相容 #<plant>/<sub?>/<section?> 並支援 #db/#emissions/#fuels/#eia） ---- */
   function writeHash(section){
     let h='#'+curPlant;
     if(curPlant==='taichung') h+='/'+curSub;
@@ -2061,8 +2538,19 @@
   }
   function applyHash(){
     const parts=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
-    if(!parts.length){ selectPlant('taichung',{noHash:true,scrollTop:false}); return; }
-    let plant=PLANTS.includes(parts[0])?parts[0]:'taichung';
+    if(!parts.length){ selectWorkspace('db',{noHash:true,scrollTop:false}); return; }
+    const head=parts[0];
+    if(head==='db'||head==='emissions'||head==='fuels'){
+      selectWorkspace(head,{noHash:true,scrollTop:false});
+      if(head==='db' && parts[1]) selectDbTab(parts[1]);
+      return;
+    }
+    if(head==='eia'){
+      selectWorkspace('eia',{noHash:true,scrollTop:false});
+      selectPlant(curPlant,{noHash:true,scrollTop:false});
+      return;
+    }
+    let plant=PLANTS.includes(head)?head:'taichung';
     let sub='p1', sec=null;
     if(plant==='taichung'){
       if(/^p[123]$/.test(parts[1]||'')){ sub=parts[1]; sec=parts[2]||null; }
@@ -2092,11 +2580,22 @@
     });
   });
 
-  /* ---- 表格加上橫向捲動容器 ---- */
-  document.querySelectorAll('main table').forEach(t=>{
+  /* ---- 既有環評表格加上橫向捲動容器 ---- */
+  document.querySelectorAll('#ws-eia table').forEach(t=>{
     if(t.closest('.tbl-scroll')) return;
     const w=document.createElement('div'); w.className='tbl-scroll';
     t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+
+  /* ---- 主工作區鍵盤操作 ---- */
+  const wstabs=WORKSPACES.map(w=>document.getElementById('wstab-'+w));
+  document.querySelector('.workspace-tabs').addEventListener('keydown',e=>{
+    const cur=wstabs.indexOf(document.activeElement); if(cur<0) return;
+    let n=cur;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%WORKSPACES.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+WORKSPACES.length-1)%WORKSPACES.length;
+    else if(e.key==='Home') n=0; else if(e.key==='End') n=WORKSPACES.length-1; else return;
+    e.preventDefault(); selectWorkspace(WORKSPACES[n],{scrollTop:false}); wstabs[n].focus();
   });
 
   /* ---- 台中子分頁鍵盤操作 ---- */
@@ -2109,7 +2608,7 @@
     else if(e.key==='Home') n=0; else if(e.key==='End') n=2; else return;
     e.preventDefault(); showSubPhase(['p1','p2','p3'][n]); subtabs[n].focus();
   });
-  /* ---- 頂層電廠分頁鍵盤操作 ---- */
+  /* ---- 電廠分頁鍵盤操作 ---- */
   const planttabs=PLANTS.map(p=>document.getElementById('ptab-'+p));
   document.querySelector('.plant-tabs').addEventListener('keydown',e=>{
     const cur=planttabs.indexOf(document.activeElement); if(cur<0) return;
@@ -2152,6 +2651,492 @@
   window.addEventListener('resize',onScroll,{passive:true});
   window.addEventListener('resize',keepPlantTabVisible,{passive:true});
   toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+
+  /* ==== 台電業務資料庫查詢與視覺化模組 ==== */
+  const DB = JSON.parse(document.getElementById('tpcDbData').textContent);
+  const NATURE_META = {
+    eia_commitment: {label:'環評承諾', cls:'b-commit'},
+    contract_guarantee: {label:'採購保證值', cls:'b-contract'},
+    cap_limit: {label:'總量管制線', cls:'b-cap'},
+    alert_trigger: {label:'警戒條件', cls:'b-cap'},
+    proposed_limit: {label:'送審擬採', cls:'b-proposed'},
+    permit_limit: {label:'操作許可', cls:'b-permit'},
+    eia_estimate: {label:'文件推估', cls:'b-estimate'},
+    design_assumption: {label:'設計／計算假設', cls:'b-estimate'}
+  };
+  const CAT_LABELS = {
+    fuel:'燃料與規模',
+    air_criteria:'傳統空污',
+    air_special:'甲醛與氨氣',
+    ghg:'溫室氣體',
+    cap_control:'總量與警戒',
+    water:'用水與溫排水'
+  };
+  const BASIS_LABELS = {
+    cems:'CEMS 監測',
+    stack_test:'定期檢測',
+    fee_declaration:'空污費申報',
+    sustainability_report:'永續報告書',
+    eia_baseline:'環評基準實績',
+    energy_admin:'能源署統計',
+    internal_report:'內部統計'
+  };
+  const plantMap = Object.fromEntries(DB.catalog.plants.map(p=>[p.id,p]));
+  const projectMap = Object.fromEntries(DB.catalog.projects.map(p=>[p.id,p]));
+  const unitMap = Object.fromEntries(DB.catalog.units.map(u=>[u.id,u]));
+  const pollutantMap = Object.fromEntries(DB.catalog.pollutants.map(p=>[p.id,p]));
+  const fuelMap = Object.fromEntries(DB.catalog.fuels.map(f=>[f.id,f]));
+  const sourceMap = Object.fromEntries(DB.catalog.sources.map(s=>[s.id,s]));
+
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function natureBadge(code){
+    const m = NATURE_META[code] || {label:code, cls:'b-estimate'};
+    return '<span class="badge '+m.cls+'">'+esc(m.label)+'</span>';
+  }
+  function reviewBadge(status){
+    return status==='under_review' ? '<span class="badge b-review">審查中</span>' : '';
+  }
+
+  /* ---- 資料庫子分頁狀態 ---- */
+  let curDbTab = 'matrix';
+  let curEmMetric = 'emission_ton';
+  let curFuelScope = 'ALL';
+
+  function buildSearchHaystack(rec){
+    const plant = plantMap[rec.plant_id] || {};
+    const proj = projectMap[rec.project_id] || {};
+    const unit = unitMap[rec.unit_id] || {};
+    const pol = pollutantMap[rec.item_id] || {};
+    const fuel = fuelMap[rec.item_id] || {};
+    const nat = NATURE_META[rec.value_nature] || {};
+    const parts = [
+      plant.name, plant.short_name, proj.name, proj.full_name, unit.name,
+      rec.item_id, rec.item_label, rec.value_display, rec.unit, rec.conditions,
+      rec.source_ref, rec.notes, nat.label, CAT_LABELS[rec.category],
+      ...(pol.aliases || []), ...(fuel.aliases || [])
+    ];
+    return parts.filter(Boolean).join(' ').toLowerCase();
+  }
+  const EIA_INDEXED = DB.eia_records.map(r=>({rec:r, hay:buildSearchHaystack(r)}));
+
+  /* ---- 7 案跨廠矩陣 ---- */
+  const MATRIX_ROWS = [
+    {label:'裝置容量與部數', match:r=>r.item_id==='capacity'},
+    {label:'天然氣小時需求', match:r=>r.item_id==='lng' && r.metric==='fuel_rate'},
+    {label:'天然氣年需求（體積）', match:r=>r.item_id==='lng' && r.metric==='fuel_consumption' && r.unit==='m³/年'},
+    {label:'NOx 排放濃度', match:r=>r.item_id==='nox' && r.metric==='concentration'},
+    {label:'NOx 年排放量', match:r=>r.item_id==='nox' && r.metric==='annual_emission' && r.scope_level!=='plant'},
+    {label:'粒狀污染物（PM）', match:r=>r.item_id==='pm' && r.metric==='annual_emission'},
+    {label:'硫氧化物（SOx）', match:r=>r.item_id==='sox' && r.metric==='annual_emission'},
+    {label:'氨氣／溢氨（NH₃）', match:r=>r.item_id==='nh3'},
+    {label:'甲醛（HCHO）', match:r=>r.item_id==='hcho'},
+    {label:'溫室氣體（CO₂e）', match:r=>r.item_id==='co2e'},
+    {label:'用水與溫排水', match:r=>r.item_id==='water_intake'}
+  ];
+
+  function renderMatrix(){
+    const projects = DB.catalog.projects;
+    let html = '<table class="db-matrix"><thead><tr><th class="sticky-col">指標項目</th>';
+    projects.forEach(p=>{
+      const pl = plantMap[p.plant_id] || {};
+      html += '<th><span class="plant-dot" style="background:'+esc(pl.theme_color||'#2f4858')+'"></span>'
+           + esc(p.name) + reviewBadge(p.review_status)
+           + '<div style="font-size:11px;font-weight:500;opacity:.85;margin-top:3px">'
+           + '<a href="'+esc(p.eia_hash)+'" style="color:#fff;text-decoration:underline">看摘要頁</a></div></th>';
+    });
+    html += '</tr></thead><tbody>';
+    MATRIX_ROWS.forEach(row=>{
+      html += '<tr><td class="sticky-col">'+esc(row.label)+'</td>';
+      projects.forEach(p=>{
+        const hits = DB.eia_records.filter(r=>r.project_id===p.id && row.match(r));
+        if(!hits.length){
+          html += '<td><span class="m-val is-none">—</span></td>';
+          return;
+        }
+        html += '<td>';
+        hits.forEach((h,i)=>{
+          if(i>0) html += '<hr style="border:0;border-top:1px dashed #dce2e0;margin:6px 0">';
+          const isNone = (h.value_status==='not_listed'||h.value_status==='not_applicable');
+          html += '<span class="m-val'+(isNone?' is-none':'')+'">'+esc(h.value_display)+'</span>';
+          html += natureBadge(h.value_nature);
+          html += '<span class="m-meta">'+esc(h.source_ref)+'</span>';
+        });
+        html += '</td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    document.getElementById('dbMatrixContainer').innerHTML = html;
+  }
+
+  /* ---- 環評明細快查 ---- */
+  const DB_TAB_CONFIG = {
+    matrix: {title:'7 項環評計畫核心指標橫向對照', cats:null},
+    special: {title:'甲醛與氨氣（溢氨）專區', cats:['air_special']},
+    fuel: {title:'燃料需求與溫室氣體專區', cats:['fuel','ghg']},
+    air: {title:'傳統空污（NOx／PM／SOx）與總量管制', cats:['air_criteria','cap_control']},
+    water: {title:'用水、回收率與溫排水條件', cats:['water']},
+    all: {title:'全部環評結構化指標快查', cats:null}
+  };
+
+  function selectDbTab(tab){
+    if(!DB_TAB_CONFIG[tab]) tab='matrix';
+    curDbTab = tab;
+    document.querySelectorAll('#dbSubtabs button').forEach(b=>{
+      const on = b.dataset.dbtab===tab;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on?'true':'false');
+      b.tabIndex = on?0:-1;
+    });
+    const isMatrix = tab==='matrix';
+    document.getElementById('dbMatrixView').hidden = !isMatrix;
+    document.getElementById('dbListView').hidden = isMatrix;
+    if(!isMatrix){
+      document.getElementById('dbListTitle').textContent = DB_TAB_CONFIG[tab].title;
+      renderDbList();
+    }
+  }
+
+  function renderDbList(){
+    const q = document.getElementById('dbSearch').value.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    const projVal = document.getElementById('dbPlantFilter').value;
+    const natVal = document.getElementById('dbNatureFilter').value;
+    const stVal = document.getElementById('dbStatusFilter').value;
+    const allowedCats = DB_TAB_CONFIG[curDbTab].cats;
+
+    const filtered = EIA_INDEXED.filter(({rec, hay})=>{
+      if(allowedCats && !allowedCats.includes(rec.category)) return false;
+      if(projVal!=='ALL' && rec.project_id!==projVal && rec.plant_id!==projVal) return false;
+      if(natVal!=='ALL' && rec.value_nature!==natVal) return false;
+      if(stVal!=='ALL' && rec.review_status!==stVal) return false;
+      if(tokens.length && !tokens.every(t=>hay.includes(t))) return false;
+      return true;
+    });
+
+    document.getElementById('dbResultMeta').innerHTML =
+      '<span>共符合 <b>'+filtered.length+'</b> 筆紀錄（全庫共 '+DB.eia_records.length+' 筆）</span>'
+      + '<span>數值性質均依原環評文件區分，不將推估或審查中條件改稱為已核定許可值。</span>';
+
+    if(!filtered.length){
+      document.getElementById('dbListContainer').innerHTML =
+        '<div class="empty-state"><h3>查無符合條件的紀錄</h3><p>請放寬關鍵字或點選「重設篩選」。</p></div>';
+      return;
+    }
+    let html = '<table class="db-table"><thead><tr>'
+      + '<th>計畫／電廠</th><th>分類</th><th>指標項目</th><th>數值與單位</th><th>性質</th><th>條件與備註</th><th>明確來源</th>'
+      + '</tr></thead><tbody>';
+    filtered.forEach(({rec})=>{
+      const proj = projectMap[rec.project_id] || {};
+      const pl = plantMap[rec.plant_id] || {};
+      const src = sourceMap[rec.source_id] || {};
+      const isNone = (rec.value_status==='not_listed'||rec.value_status==='not_applicable');
+      const condText = [rec.conditions, rec.notes].filter(Boolean).join('；');
+      html += '<tr>'
+        + '<td><span class="plant-dot" style="background:'+esc(pl.theme_color||'#2f4858')+'"></span><b>'+esc(proj.name||rec.project_id)+'</b>'+reviewBadge(rec.review_status)
+        + '<div><button type="button" class="jump-link" data-jump-hash="'+esc(proj.eia_hash||'#eia')+'">開啟摘要頁</button></div></td>'
+        + '<td>'+esc(CAT_LABELS[rec.category]||rec.category)+'</td>'
+        + '<td><b>'+esc(rec.item_label)+'</b></td>'
+        + '<td class="'+(isNone?'muted-val':'num')+'">'+esc(rec.value_display)+'</td>'
+        + '<td>'+natureBadge(rec.value_nature)+'</td>'
+        + '<td>'+esc(condText || '—')+'</td>'
+        + '<td><div>'+esc(rec.source_ref)+'</div><div class="m-meta">'+esc(src.file_name||'')+'</div></td>'
+        + '</tr>';
+    });
+    html += '</tbody></table>';
+    document.getElementById('dbListContainer').innerHTML = html;
+  }
+
+  /* ---- 共用 SVG 趨勢折線／長條圖產生器（純原生、零外部套件） ---- */
+  function renderTrendSvg(points, unitLabel, refLine){
+    if(!points.length) return '';
+    const W = 860, H = 300, padL = 68, padR = 28, padT = 28, padB = 48;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const vals = points.map(p=>p.value).filter(v=>typeof v==='number');
+    if(refLine && typeof refLine.value==='number') vals.push(refLine.value);
+    const maxV = Math.max(...vals, 1) * 1.15;
+    const xPos = idx => points.length===1 ? padL + plotW/2 : padL + (idx/(points.length-1))*plotW;
+    const yPos = v => padT + plotH - (v/maxV)*plotH;
+
+    let svg = '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="歷年趨勢圖">';
+    // 水平格線
+    for(let i=0;i<=4;i++){
+      const v = (maxV/4)*i, y = yPos(v);
+      svg += '<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#dce2e0" stroke-width="1"/>';
+      svg += '<text x="'+(padL-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end" font-size="11" fill="#536270">'+Math.round(v).toLocaleString('en-US')+'</text>';
+    }
+    svg += '<text x="'+padL+'" y="15" font-size="11.5" font-weight="700" fill="#203440">單位：'+esc(unitLabel)+'</text>';
+
+    // 環評參考線
+    if(refLine && typeof refLine.value==='number'){
+      const ry = yPos(refLine.value);
+      svg += '<line x1="'+padL+'" y1="'+ry.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+ry.toFixed(1)+'" stroke="#c44a6a" stroke-width="2" stroke-dasharray="6,4"/>';
+      svg += '<text x="'+(W-padR)+'" y="'+(ry-6).toFixed(1)+'" text-anchor="end" font-size="11.5" font-weight="700" fill="#c44a6a">'+esc(refLine.label)+'</text>';
+    }
+
+    // 折線與資料點
+    const pathPts = points.map((p,i)=>xPos(i).toFixed(1)+','+yPos(p.value).toFixed(1)).join(' ');
+    if(points.length>1){
+      svg += '<polyline fill="none" stroke="#2f4858" stroke-width="2.5" points="'+pathPts+'"/>';
+    }
+    points.forEach((p,i)=>{
+      const cx = xPos(i), cy = yPos(p.value);
+      svg += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#2f4858" stroke="#fff" stroke-width="2"/>';
+      svg += '<text x="'+cx.toFixed(1)+'" y="'+(cy-10).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#17232d">'+esc(p.display)+'</text>';
+      svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+18)+'" text-anchor="middle" font-size="11.5" fill="#3d4d5a">'+esc(p.label)+'</text>';
+      svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+33)+'" text-anchor="middle" font-size="10.5" fill="#7a8895">'+esc(p.subLabel||'')+'</text>';
+    });
+    svg += '</svg></div>';
+    return svg;
+  }
+
+  /* ---- 歷年污染物分頁 ---- */
+  function renderEmissions(){
+    const plantId = document.getElementById('emPlantFilter').value;
+    const unitId = document.getElementById('emScopeFilter').value;
+    const polId = document.getElementById('emPollutantFilter').value;
+    const basis = document.getElementById('emBasisFilter').value;
+    const metricLabelMap = {emission_ton:'年排放量', concentration:'排放濃度', intensity:'排放強度'};
+
+    const rows = DB.historical_emissions.filter(r=>{
+      if(r.metric!==curEmMetric) return false;
+      if(plantId!=='ALL' && r.plant_id!==plantId) return false;
+      if(unitId!=='ALL' && r.unit_id!==unitId) return false;
+      if(polId!=='ALL' && r.pollutant_id!==polId) return false;
+      if(basis!=='ALL' && r.basis!==basis) return false;
+      return true;
+    }).sort((a,b)=>(a.year_ad-b.year_ad)||((a.period_value||0)-(b.period_value||0)));
+
+    // 找出該電廠／污染物的環評基準作為對照卡片或參考線
+    const eiaRefs = DB.eia_records.filter(r=>{
+      if(plantId!=='ALL' && r.plant_id!==plantId) return false;
+      if(polId!=='ALL' && r.item_id!==polId) return false;
+      if(curEmMetric==='emission_ton') return r.metric==='annual_emission' && r.value_numeric!==null;
+      if(curEmMetric==='concentration') return r.metric==='concentration' && r.value_numeric!==null;
+      return false;
+    });
+
+    const container = document.getElementById('emContent');
+    if(!rows.length){
+      let refHtml = '';
+      if(eiaRefs.length){
+        refHtml = '<div class="ref-grid">' + eiaRefs.slice(0,6).map(r=>{
+          const proj = projectMap[r.project_id]||{};
+          return '<div class="ref-box"><div class="rk">'+esc(proj.name)+' · '+esc(r.item_label)+'</div>'
+            + '<div class="rv">'+esc(r.value_display)+'</div>'
+            + '<div class="rs">'+natureBadge(r.value_nature)+' '+esc(r.source_ref)+'</div></div>';
+        }).join('') + '</div>';
+      }
+      container.innerHTML = '<div class="empty-state">'
+        + '<h3>尚未匯入符合條件的「'+esc(metricLabelMap[curEmMetric])+'」歷年實績</h3>'
+        + '<p>本頁已就緒，待你提供各電廠與機組的歷年實績資料（寫入 <code>data/historical_emissions.json</code> 並重建）後，將自動顯示年度趨勢圖、西元／民國對照表與環評上限參考線。</p>'
+        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下先列出目前篩選條件對應之環評基準供參照：</p>'+refHtml : '')
+        + '</div>';
+      return;
+    }
+
+    const numericPts = rows.filter(r=>typeof r.value_numeric==='number').map(r=>({
+      label: String(r.year_ad) + (r.period_type==='month'?'/'+String(r.period_value).padStart(2,'0'):(r.period_type==='quarter'?' Q'+r.period_value:'')),
+      subLabel: '民國 '+(r.year_ad-1911)+' 年',
+      value: r.value_numeric,
+      display: r.value_display
+    }));
+    const refCandidate = (plantId!=='ALL' && polId!=='ALL' && eiaRefs.length===1)
+      ? {value:eiaRefs[0].value_numeric, label:'環評基準：'+eiaRefs[0].value_display}
+      : null;
+
+    let html = numericPts.length ? renderTrendSvg(numericPts, rows[0].unit, refCandidate) : '';
+    html += '<div class="tbl-scroll"><table class="db-table"><thead><tr>'
+      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／粒度</th><th>污染物</th><th>數值</th><th>單位</th><th>統計口徑</th><th>條件與來源</th>'
+      + '</tr></thead><tbody>';
+    rows.forEach(r=>{
+      const pl = plantMap[r.plant_id]||{};
+      const u = r.unit_id==='ALL' ? '全廠合計' : ((unitMap[r.unit_id]||{}).name || r.unit_id);
+      const pol = pollutantMap[r.pollutant_id]||{};
+      const periodStr = r.period_type==='month' ? ('-'+String(r.period_value).padStart(2,'0')+'月')
+                      : (r.period_type==='quarter' ? (' Q'+r.period_value) : '');
+      html += '<tr>'
+        + '<td class="num">'+r.year_ad+periodStr+'（民國 '+(r.year_ad-1911)+'）</td>'
+        + '<td>'+esc(pl.short_name||r.plant_id)+'</td>'
+        + '<td>'+esc(u)+'</td>'
+        + '<td>'+esc(pol.name||r.pollutant_id)+'</td>'
+        + '<td class="num">'+esc(r.value_display)+'</td>'
+        + '<td>'+esc(r.unit)+'</td>'
+        + '<td>'+esc(BASIS_LABELS[r.basis]||r.basis)+'</td>'
+        + '<td>'+esc([r.conditions,r.source_ref,r.notes].filter(Boolean).join('；')||'—')+'</td>'
+        + '</tr>';
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+  }
+
+  /* ---- 歷年燃料量分頁 ---- */
+  function renderFuels(){
+    const plantId = document.getElementById('fuelPlantFilter').value;
+    const unitId = document.getElementById('fuelUnitFilter').value;
+    const fuelId = document.getElementById('fuelTypeFilter').value;
+    const basis = document.getElementById('fuelBasisFilter').value;
+
+    const rows = DB.historical_fuels.filter(r=>{
+      if(curFuelScope==='plant' && r.scope_level!=='plant') return false;
+      if(curFuelScope==='unit' && r.scope_level==='plant') return false;
+      if(plantId!=='ALL' && r.plant_id!==plantId) return false;
+      if(unitId!=='ALL' && r.unit_id!==unitId) return false;
+      if(fuelId!=='ALL' && r.fuel_id!==fuelId) return false;
+      if(basis!=='ALL' && r.basis!==basis) return false;
+      return true;
+    }).sort((a,b)=>(a.year_ad-b.year_ad)||((a.period_value||0)-(b.period_value||0)));
+
+    const fuelRefs = DB.eia_records.filter(r=>{
+      if(r.category!=='fuel' || r.item_id==='capacity') return false;
+      if(plantId!=='ALL' && r.plant_id!==plantId) return false;
+      if(fuelId!=='ALL' && r.item_id!==fuelId) return false;
+      return true;
+    });
+
+    const container = document.getElementById('fuelContent');
+    if(!rows.length){
+      const refHtml = fuelRefs.length ? ('<div class="ref-grid">' + fuelRefs.slice(0,8).map(r=>{
+        const proj = projectMap[r.project_id]||{};
+        return '<div class="ref-box"><div class="rk">'+esc(proj.name)+' · '+esc(r.item_label)+'</div>'
+          + '<div class="rv">'+esc(r.value_display)+'</div>'
+          + '<div class="rs">'+esc(r.conditions||'')+'（'+esc(r.source_ref)+'）</div></div>';
+      }).join('') + '</div>') : '';
+      container.innerHTML = '<div class="empty-state">'
+        + '<h3>尚未匯入符合條件的歷年燃料使用量實績</h3>'
+        + '<p>本頁已就緒，待你提供各電廠與機組歷年燃料量資料（寫入 <code>data/historical_fuels.json</code> 並重建）後，將自動顯示年度燃料趨勢圖與明細表。</p>'
+        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下為目前已建庫之各廠環評設計燃料需求量供參照：</p>'+refHtml : '')
+        + '</div>';
+      return;
+    }
+
+    const numericPts = rows.filter(r=>typeof r.value_numeric==='number').map(r=>({
+      label: String(r.year_ad) + (r.period_type==='month'?'/'+String(r.period_value).padStart(2,'0'):(r.period_type==='quarter'?' Q'+r.period_value:'')),
+      subLabel: '民國 '+(r.year_ad-1911)+' 年',
+      value: r.value_numeric,
+      display: r.value_display
+    }));
+    let html = numericPts.length ? renderTrendSvg(numericPts, rows[0].unit, null) : '';
+    html += '<div class="tbl-scroll"><table class="db-table"><thead><tr>'
+      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／粒度</th><th>燃料別</th><th>使用量</th><th>單位</th><th>發電量（MWh）</th><th>來源與備註</th>'
+      + '</tr></thead><tbody>';
+    rows.forEach(r=>{
+      const pl = plantMap[r.plant_id]||{};
+      const u = r.unit_id==='ALL' ? '全廠合計' : ((unitMap[r.unit_id]||{}).name || r.unit_id);
+      const fl = fuelMap[r.fuel_id]||{};
+      html += '<tr>'
+        + '<td class="num">'+r.year_ad+'（民國 '+(r.year_ad-1911)+'）</td>'
+        + '<td>'+esc(pl.short_name||r.plant_id)+'</td>'
+        + '<td>'+esc(u)+'</td>'
+        + '<td>'+esc(fl.name||r.fuel_id)+'</td>'
+        + '<td class="num">'+esc(r.value_display)+'</td>'
+        + '<td>'+esc(r.unit)+'</td>'
+        + '<td class="num">'+(r.generation_mwh!=null?Number(r.generation_mwh).toLocaleString('en-US'):'—')+'</td>'
+        + '<td>'+esc([BASIS_LABELS[r.basis]||r.basis, r.source_ref, r.notes].filter(Boolean).join('；'))+'</td>'
+        + '</tr>';
+    });
+    html += '</tbody></table></div>';
+    container.innerHTML = html;
+  }
+
+  /* ---- 下拉選單與事件初始化 ---- */
+  function populateDbSelects(){
+    const dbPlant = document.getElementById('dbPlantFilter');
+    dbPlant.innerHTML = '<option value="ALL">全部電廠與環評案</option>'
+      + DB.catalog.projects.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+(p.review_status==='under_review'?'（審查中）':'')+'</option>').join('');
+
+    const dbNature = document.getElementById('dbNatureFilter');
+    dbNature.innerHTML = '<option value="ALL">全部性質</option>'
+      + Object.entries(NATURE_META).map(([k,v])=>'<option value="'+k+'">'+esc(v.label)+'</option>').join('');
+
+    const plantOpts = '<option value="ALL">全部電廠</option>'
+      + DB.catalog.plants.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+    document.getElementById('emPlantFilter').innerHTML = plantOpts;
+    document.getElementById('fuelPlantFilter').innerHTML = plantOpts;
+
+    const unitOpts = '<option value="ALL">全廠／全部機組</option>'
+      + DB.catalog.units.map(u=>'<option value="'+esc(u.id)+'">'+esc((plantMap[u.plant_id]||{}).short_name+' · '+u.name)+'</option>').join('');
+    document.getElementById('emScopeFilter').innerHTML = unitOpts;
+    document.getElementById('fuelUnitFilter').innerHTML = unitOpts;
+
+    document.getElementById('emPollutantFilter').innerHTML = '<option value="ALL">全部污染物</option>'
+      + DB.catalog.pollutants.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+    document.getElementById('fuelTypeFilter').innerHTML = '<option value="ALL">全部燃料</option>'
+      + DB.catalog.fuels.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+'</option>').join('');
+  }
+
+  function bindDbEvents(){
+    document.querySelectorAll('#dbSubtabs button').forEach(b=>{
+      b.addEventListener('click',()=>selectDbTab(b.dataset.dbtab));
+    });
+    document.getElementById('dbSubtabs').addEventListener('keydown',e=>{
+      const btns = Array.from(document.querySelectorAll('#dbSubtabs button'));
+      const cur = btns.indexOf(document.activeElement); if(cur<0) return;
+      let n = cur;
+      if(e.key==='ArrowRight'||e.key==='ArrowDown') n=(cur+1)%btns.length;
+      else if(e.key==='ArrowLeft'||e.key==='ArrowUp') n=(cur+btns.length-1)%btns.length;
+      else if(e.key==='Home') n=0; else if(e.key==='End') n=btns.length-1; else return;
+      e.preventDefault(); selectDbTab(btns[n].dataset.dbtab); btns[n].focus();
+    });
+    ['dbSearch','dbPlantFilter','dbNatureFilter','dbStatusFilter'].forEach(id=>{
+      document.getElementById(id).addEventListener(id==='dbSearch'?'input':'change', renderDbList);
+    });
+    document.getElementById('dbResetBtn').addEventListener('click',()=>{
+      document.getElementById('dbSearch').value='';
+      document.getElementById('dbPlantFilter').value='ALL';
+      document.getElementById('dbNatureFilter').value='ALL';
+      document.getElementById('dbStatusFilter').value='ALL';
+      renderDbList();
+    });
+    document.querySelectorAll('.q-chip').forEach(c=>{
+      c.addEventListener('click',()=>{
+        document.getElementById('dbSearch').value = c.dataset.q;
+        if(curDbTab!=='all') selectDbTab('all');
+        else renderDbList();
+      });
+    });
+
+    document.querySelectorAll('#emMetricTabs button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        curEmMetric = b.dataset.metric;
+        document.querySelectorAll('#emMetricTabs button').forEach(x=>{
+          const on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1;
+        });
+        renderEmissions();
+      });
+    });
+    ['emPlantFilter','emScopeFilter','emPollutantFilter','emBasisFilter'].forEach(id=>{
+      document.getElementById(id).addEventListener('change', renderEmissions);
+    });
+
+    document.querySelectorAll('#fuelScopeTabs button').forEach(b=>{
+      b.addEventListener('click',()=>{
+        curFuelScope = b.dataset.scope;
+        document.querySelectorAll('#fuelScopeTabs button').forEach(x=>{
+          const on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1;
+        });
+        renderFuels();
+      });
+    });
+    ['fuelPlantFilter','fuelUnitFilter','fuelTypeFilter','fuelBasisFilter'].forEach(id=>{
+      document.getElementById(id).addEventListener('change', renderFuels);
+    });
+  }
+
+  document.getElementById('dbListContainer').addEventListener('click',e=>{
+    const btn = e.target.closest('[data-jump-hash]');
+    if(btn) location.hash = btn.dataset.jumpHash;
+  });
+
+  populateDbSelects();
+  renderMatrix();
+  bindDbEvents();
+  renderEmissions();
+  renderFuels();
+
 
   /* ---- 初始化 ---- */
   applyHash(); onScroll();

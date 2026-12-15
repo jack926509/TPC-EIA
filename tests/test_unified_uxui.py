@@ -5,13 +5,13 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = (ROOT / "index.html").read_text(encoding="utf-8")
-PLANTS = ("taichung", "hsiehho", "dalin", "hsingta", "tunghsiao")
+PLANTS = ("taichung", "hsiehho", "dalin", "hsingta", "hsingta2", "tunghsiao")
 
 
 def panel_html(slug: str) -> str:
     match = re.search(
         rf'<section class="plant-panel" id="plant-{slug}".*?>(.*?)'
-        rf'(?=<section class="plant-panel"|</main>)',
+        rf'(?=<section class="plant-panel"|</section>\s*</main>)',
         INDEX,
         re.S,
     )
@@ -22,8 +22,8 @@ def panel_html(slug: str) -> str:
 
 class UnifiedUxUiTests(unittest.TestCase):
     def test_every_plant_has_one_shared_hero_and_four_stats(self):
-        self.assertEqual(INDEX.count('class="plant-hero"'), 5)
-        self.assertEqual(INDEX.count('class="hero-stat"'), 20)
+        self.assertEqual(INDEX.count('class="plant-hero"'), 6)
+        self.assertEqual(INDEX.count('class="hero-stat"'), 24)
         for slug in PLANTS:
             with self.subTest(slug=slug):
                 panel = panel_html(slug)
