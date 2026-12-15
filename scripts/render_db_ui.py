@@ -171,36 +171,36 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
     return f'''<section class="ws-panel" id="ws-db" role="tabpanel" aria-labelledby="wstab-db">
   <header class="db-hero">
     <div class="hero-kicker">台電公司環保與發電業務資料庫</div>
-    <h1>環評指標快查與 7 案跨廠對照</h1>
-    <p class="hero-subtitle">整合台中（一、二期）、協和、大林、興達（一、二期）與通霄二期之燃料需求、傳統空污、甲醛、氨氣（溢氨）、溫室氣體與水資源數據；每筆皆保留性質標示與 PDF 頁碼來源。</p>
+    <h1>各電廠環評條件查詢與對照</h1>
+    <p class="hero-subtitle">彙整台中（一期、二期）、協和、大林、興達（一期、二期）及通霄二期環說書中之燃料需求、空氣污染物、甲醛、氨氣（溢氨）、溫室氣體、用水及溫排水資料；各項數值均標註文件性質及原始 PDF 頁碼。</p>
     <div class="db-kpis">
       <div class="db-kpi"><div class="v">{counts["projects"]} 案</div><div class="l">涵蓋 5 座電廠、7 項環評計畫（含興達二期）</div></div>
-      <div class="db-kpi"><div class="v">{counts["eia"]} 筆</div><div class="l">已核對可追溯環評結構化指標</div></div>
-      <div class="db-kpi"><div class="v">{counts["hist_em"]} 筆</div><div class="l">歷年污染物實績（持續擴充中）</div></div>
-      <div class="db-kpi"><div class="v">{counts["hist_fuel"]} 筆</div><div class="l">歷年燃料量實績（持續擴充中）</div></div>
+      <div class="db-kpi"><div class="v">{counts["eia"]} 筆</div><div class="l">已核對可追溯環評條件項目</div></div>
+      <div class="db-kpi"><div class="v">{counts["hist_em"]} 筆</div><div class="l">歷年空氣污染物實際排放資料</div></div>
+      <div class="db-kpi"><div class="v">{counts["hist_fuel"]} 筆</div><div class="l">歷年燃料使用量實際資料</div></div>
     </div>
   </header>
 
   <div class="subtab-bar" id="dbSubtabs" role="tablist" aria-label="環評資料庫分類分頁">
-    <button id="dbtab-matrix" class="on" role="tab" aria-selected="true" tabindex="0" data-dbtab="matrix">跨廠對照矩陣</button>
-    <button id="dbtab-special" role="tab" aria-selected="false" tabindex="-1" data-dbtab="special">甲醛與氨氣專區</button>
+    <button id="dbtab-matrix" class="on" role="tab" aria-selected="true" tabindex="0" data-dbtab="matrix">各廠環評對照表</button>
+    <button id="dbtab-special" role="tab" aria-selected="false" tabindex="-1" data-dbtab="special">甲醛與氨氣（溢氨）</button>
     <button id="dbtab-fuel" role="tab" aria-selected="false" tabindex="-1" data-dbtab="fuel">燃料與溫室氣體</button>
-    <button id="dbtab-air" role="tab" aria-selected="false" tabindex="-1" data-dbtab="air">傳統空污與總量</button>
+    <button id="dbtab-air" role="tab" aria-selected="false" tabindex="-1" data-dbtab="air">傳統空污與總量管制</button>
     <button id="dbtab-water" role="tab" aria-selected="false" tabindex="-1" data-dbtab="water">用水與溫排水</button>
-    <button id="dbtab-all" role="tab" aria-selected="false" tabindex="-1" data-dbtab="all">全部指標快查</button>
+    <button id="dbtab-all" role="tab" aria-selected="false" tabindex="-1" data-dbtab="all">全部項目查詢</button>
   </div>
 
   <div id="dbMatrixView" class="db-card">
-    <h2>7 項環評計畫核心指標橫向對照</h2>
-    <p class="db-card-sub">一眼比較各廠裝置容量、天然氣需求、NOx／PM／SOx、氨氣（溢氨）、甲醛、溫室氣體與用水條件；「審查中」與「文件推估」均分開標註，不與已核定承諾混稱。</p>
+    <h2>各電廠環評計畫主要條件對照表</h2>
+    <p class="db-card-sub">並列各廠裝置容量、天然氣需求量、NOx／粒狀物／SOx、氨氣（溢氨）、甲醛、溫室氣體及用水條件；「審查中」與「文件推估」均分開標註，不與已核定承諾混稱。</p>
     <div class="tbl-scroll" id="dbMatrixContainer"></div>
   </div>
 
   <div id="dbListView" class="db-card" hidden>
-    <h2 id="dbListTitle">環評指標明細查詢</h2>
+    <h2 id="dbListTitle">環評條件明細查詢</h2>
     <div class="filter-bar">
       <div class="f-field">
-        <label for="dbSearch">關鍵字快查（支援別名：甲醛、NH3、溢氨、天然氣、CO2e…）</label>
+        <label for="dbSearch">關鍵字查詢（可輸入甲醛、NH3、溢氨、天然氣、CO2e 等）</label>
         <input id="dbSearch" type="search" placeholder="輸入關鍵字，例如：甲醛、溢氨、5 ppm、大林、興達二期">
       </div>
       <div class="f-field">
@@ -219,10 +219,10 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
           <option value="under_review">審查中（送審／專審）</option>
         </select>
       </div>
-      <button type="button" class="btn-reset" id="dbResetBtn">重設篩選</button>
+      <button type="button" class="btn-reset" id="dbResetBtn">重設條件</button>
     </div>
-    <div class="quick-chips" aria-label="常用快查詞">
-      <span>快速查找：</span>
+    <div class="quick-chips" aria-label="常用查詢項目">
+      <span>常用項目：</span>
       <button type="button" class="q-chip" data-q="甲醛">甲醛</button>
       <button type="button" class="q-chip" data-q="溢氨">氨氣／溢氨</button>
       <button type="button" class="q-chip" data-q="天然氣">天然氣需求量</button>
@@ -237,12 +237,12 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
 
 <section class="ws-panel" id="ws-emissions" role="tabpanel" aria-labelledby="wstab-emissions" hidden>
   <header class="db-hero">
-    <div class="hero-kicker">歷年營運實績資料庫</div>
-    <h1>歷年污染物排放量・濃度・排放強度</h1>
-    <p class="hero-subtitle">支援「各電廠全廠」與「單一機組」雙層粒度查詢；已入庫實績將自動繪製年度趨勢圖，並疊加對應電廠之環評上限作為對照參考線。</p>
+    <div class="hero-kicker">歷年實際排放資料</div>
+    <h1>歷年空氣污染物排放量、濃度及排放強度</h1>
+    <p class="hero-subtitle">支援「全廠合計」與「個別機組」兩層統計查詢；資料入庫後將呈現歷年變化圖，並對照該電廠環評承諾或總量管制上限。</p>
   </header>
 
-  <div class="subtab-bar" id="emMetricTabs" role="tablist" aria-label="歷年污染物指標分頁">
+  <div class="subtab-bar" id="emMetricTabs" role="tablist" aria-label="歷年空氣污染物項目分頁">
     <button id="emtab-emission_ton" class="on" role="tab" aria-selected="true" tabindex="0" data-metric="emission_ton">年排放量</button>
     <button id="emtab-concentration" role="tab" aria-selected="false" tabindex="-1" data-metric="concentration">排放濃度</button>
     <button id="emtab-intensity" role="tab" aria-selected="false" tabindex="-1" data-metric="intensity">排放強度</button>
@@ -255,7 +255,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         <select id="emPlantFilter"></select>
       </div>
       <div class="f-field">
-        <label for="emScopeFilter">統計粒度（全廠／機組）</label>
+        <label for="emScopeFilter">統計層級（全廠／機組）</label>
         <select id="emScopeFilter"></select>
       </div>
       <div class="f-field">
@@ -263,10 +263,10 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         <select id="emPollutantFilter"></select>
       </div>
       <div class="f-field">
-        <label for="emBasisFilter">統計口徑</label>
+        <label for="emBasisFilter">統計方式</label>
         <select id="emBasisFilter">
-          <option value="ALL">全部口徑</option>
-          <option value="cems">CEMS 連續監測</option>
+          <option value="ALL">全部來源</option>
+          <option value="cems">CEMS 連續自動監測</option>
           <option value="stack_test">定期檢測</option>
           <option value="fee_declaration">空污費申報</option>
           <option value="sustainability_report">永續報告書</option>
@@ -280,15 +280,15 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
 
 <section class="ws-panel" id="ws-fuels" role="tabpanel" aria-labelledby="wstab-fuels" hidden>
   <header class="db-hero">
-    <div class="hero-kicker">歷年燃料消耗資料庫</div>
-    <h1>歷年燃料使用量（各電廠與機組）</h1>
-    <p class="hero-subtitle">依電廠、機組與燃料別（天然氣、燃煤、重油、輕油、混氫）查詢歷年燃料使用量，並並列對應電廠之環評規劃需求量以供對照。</p>
+    <div class="hero-kicker">歷年燃料使用資料</div>
+    <h1>歷年燃料使用量（各電廠及機組）</h1>
+    <p class="hero-subtitle">依電廠、機組及燃料種類（天然氣、燃煤、重油、輕油、混燒氫氣）查詢歷年燃料使用量，並並列環說書之燃料需求量以供對照。</p>
   </header>
 
-  <div class="subtab-bar" id="fuelScopeTabs" role="tablist" aria-label="歷年燃料粒度分頁">
-    <button id="fueltab-ALL" class="on" role="tab" aria-selected="true" tabindex="0" data-scope="ALL">全部粒度</button>
-    <button id="fueltab-plant" role="tab" aria-selected="false" tabindex="-1" data-scope="plant">各電廠全廠</button>
-    <button id="fueltab-unit" role="tab" aria-selected="false" tabindex="-1" data-scope="unit">單一機組／機組群</button>
+  <div class="subtab-bar" id="fuelScopeTabs" role="tablist" aria-label="歷年燃料統計層級分頁">
+    <button id="fueltab-ALL" class="on" role="tab" aria-selected="true" tabindex="0" data-scope="ALL">全部層級</button>
+    <button id="fueltab-plant" role="tab" aria-selected="false" tabindex="-1" data-scope="plant">全廠合計</button>
+    <button id="fueltab-unit" role="tab" aria-selected="false" tabindex="-1" data-scope="unit">個別機組</button>
   </div>
 
   <div class="db-card">
@@ -306,9 +306,9 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         <select id="fuelTypeFilter"></select>
       </div>
       <div class="f-field">
-        <label for="fuelBasisFilter">資料來源口徑</label>
+        <label for="fuelBasisFilter">資料來源類型</label>
         <select id="fuelBasisFilter">
-          <option value="ALL">全部口徑</option>
+          <option value="ALL">全部來源</option>
           <option value="internal_report">內部統計報表</option>
           <option value="sustainability_report">永續報告書</option>
           <option value="energy_admin">能源署公開統計</option>
@@ -441,14 +441,14 @@ DB_SCRIPT = """
     document.getElementById('dbMatrixContainer').innerHTML = html;
   }
 
-  /* ---- 環評明細快查 ---- */
+  /* ---- 環評明細查詢 ---- */
   const DB_TAB_CONFIG = {
-    matrix: {title:'7 項環評計畫核心指標橫向對照', cats:null},
-    special: {title:'甲醛與氨氣（溢氨）專區', cats:['air_special']},
-    fuel: {title:'燃料需求與溫室氣體專區', cats:['fuel','ghg']},
-    air: {title:'傳統空污（NOx／PM／SOx）與總量管制', cats:['air_criteria','cap_control']},
-    water: {title:'用水、回收率與溫排水條件', cats:['water']},
-    all: {title:'全部環評結構化指標快查', cats:null}
+    matrix: {title:'各電廠環評計畫主要條件對照表', cats:null},
+    special: {title:'甲醛與氨氣（溢氨）條件彙整', cats:['air_special']},
+    fuel: {title:'燃料需求與溫室氣體推估', cats:['fuel','ghg']},
+    air: {title:'傳統空氣污染物（NOx／粒狀物／SOx）與總量管制', cats:['air_criteria','cap_control']},
+    water: {title:'用水量、回收率與溫排水條件', cats:['water']},
+    all: {title:'全部環評條件項目查詢', cats:null}
   };
 
   function selectDbTab(tab){
@@ -530,7 +530,7 @@ DB_SCRIPT = """
     const xPos = idx => points.length===1 ? padL + plotW/2 : padL + (idx/(points.length-1))*plotW;
     const yPos = v => padT + plotH - (v/maxV)*plotH;
 
-    let svg = '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="歷年趨勢圖">';
+    let svg = '<div class="chart-wrap"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="歷年變化圖">';
     // 水平格線
     for(let i=0;i<=4;i++){
       const v = (maxV/4)*i, y = yPos(v);
@@ -600,9 +600,9 @@ DB_SCRIPT = """
         }).join('') + '</div>';
       }
       container.innerHTML = '<div class="empty-state">'
-        + '<h3>尚未匯入符合條件的「'+esc(metricLabelMap[curEmMetric])+'」歷年實績</h3>'
-        + '<p>本頁已就緒，待你提供各電廠與機組的歷年實績資料（寫入 <code>data/historical_emissions.json</code> 並重建）後，將自動顯示年度趨勢圖、西元／民國對照表與環評上限參考線。</p>'
-        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下先列出目前篩選條件對應之環評基準供參照：</p>'+refHtml : '')
+        + '<h3>尚未匯入符合條件之「'+esc(metricLabelMap[curEmMetric])+'」實際排放資料</h3>'
+        + '<p>匯入各電廠及機組之歷年實際資料（<code>data/historical_emissions.json</code>）並重新建置後，將顯示歷年變化圖、西元與民國年度明細表及環評上限參考線。</p>'
+        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下為目前篩選條件對應之環評基準，供先行對照：</p>'+refHtml : '')
         + '</div>';
       return;
     }
@@ -619,7 +619,7 @@ DB_SCRIPT = """
 
     let html = numericPts.length ? renderTrendSvg(numericPts, rows[0].unit, refCandidate) : '';
     html += '<div class="tbl-scroll"><table class="db-table"><thead><tr>'
-      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／粒度</th><th>污染物</th><th>數值</th><th>單位</th><th>統計口徑</th><th>條件與來源</th>'
+      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／層級</th><th>污染物</th><th>數值</th><th>單位</th><th>統計方式</th><th>條件與來源</th>'
       + '</tr></thead><tbody>';
     rows.forEach(r=>{
       const pl = plantMap[r.plant_id]||{};
@@ -675,9 +675,9 @@ DB_SCRIPT = """
           + '<div class="rs">'+esc(r.conditions||'')+'（'+esc(r.source_ref)+'）</div></div>';
       }).join('') + '</div>') : '';
       container.innerHTML = '<div class="empty-state">'
-        + '<h3>尚未匯入符合條件的歷年燃料使用量實績</h3>'
-        + '<p>本頁已就緒，待你提供各電廠與機組歷年燃料量資料（寫入 <code>data/historical_fuels.json</code> 並重建）後，將自動顯示年度燃料趨勢圖與明細表。</p>'
-        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下為目前已建庫之各廠環評設計燃料需求量供參照：</p>'+refHtml : '')
+        + '<h3>尚未匯入符合條件之歷年燃料使用量資料</h3>'
+        + '<p>匯入各電廠及機組之歷年燃料使用資料（<code>data/historical_fuels.json</code>）並重新建置後，將顯示歷年燃料變化圖與明細表。</p>'
+        + (refHtml ? '<p style="margin-top:12px;font-weight:700;color:#203440">以下為各廠環說書所載之設計燃料需求量，供先行對照：</p>'+refHtml : '')
         + '</div>';
       return;
     }
@@ -690,7 +690,7 @@ DB_SCRIPT = """
     }));
     let html = numericPts.length ? renderTrendSvg(numericPts, rows[0].unit, null) : '';
     html += '<div class="tbl-scroll"><table class="db-table"><thead><tr>'
-      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／粒度</th><th>燃料別</th><th>使用量</th><th>單位</th><th>發電量（MWh）</th><th>來源與備註</th>'
+      + '<th>年度（西元／民國）</th><th>電廠</th><th>機組／層級</th><th>燃料別</th><th>使用量</th><th>單位</th><th>發電量（MWh）</th><th>來源與備註</th>'
       + '</tr></thead><tbody>';
     rows.forEach(r=>{
       const pl = plantMap[r.plant_id]||{};

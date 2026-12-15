@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""產生「機組更迭與排量」互動式工作區（台中一期→二期機組盤面、堆疊柱狀/折線連動圖與對照表）。"""
+"""產生台中環評「機組更替」分頁之機組運轉配置、排放量及用煤量推估圖表與對照表。"""
 
 from __future__ import annotations
 
 TRANSITIONS_CSS = """
-  /* ===== 機組更迭與排量互動工作區 ===== */
+  /* ===== 機組運轉配置與排放推估 ===== */
   .tr-node-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
   .tr-node-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center;padding:6px 8px;
     background:#f2f5f4;border:1px solid var(--line);border-radius:10px}
@@ -19,7 +19,7 @@ TRANSITIONS_CSS = """
     background:#fff;color:#203440;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .tr-step-btn:hover{background:#eaf0f3}
 
-  /* 16 部機組視覺狀態盤面 */
+  /* 16 部機組運轉配置 */
   .tr-stage-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
   .unit-board{background:#f8faf9;border:1px solid var(--line);border-radius:12px;padding:16px}
   .unit-row-lbl{font-size:12px;font-weight:800;color:#3d4d5a;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
@@ -52,7 +52,7 @@ TRANSITIONS_CSS = """
   .sm-box .d{font-size:11px;font-weight:700;color:#0f6e54;margin-top:2px;font-variant-numeric:tabular-nums}
   .stage-src{margin-top:10px;font-size:11.5px;color:var(--ink-soft)}
 
-  /* 圖表控制列與互動 Tooltip */
+  /* 圖表切換與數值說明列 */
   .tr-ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
   .seg-group{display:inline-flex;gap:4px;padding:4px;background:#e8eeed;border-radius:10px;border:1px solid var(--line);flex-wrap:wrap}
   .seg-group button{min-height:40px;padding:6px 12px;border-radius:7px;border:0;background:transparent;
@@ -90,17 +90,17 @@ TRANSITIONS_CSS = """
 """
 
 
-TRANSITIONS_TOC_HTML = '''<div class="grp">互動儀表板 · 機組與排量</div>
-<a href="#tc-tr-board">16 部機組互動盤面</a>
-<a href="#tc-tr-chart">互動趨勢圖（空污／用煤）</a>
-<a href="#tc-tr-tables">一二期逐年與階段明細表</a>'''
+TRANSITIONS_TOC_HTML = '''<div class="grp">機組配置與排放推估</div>
+<a href="#tc-tr-board">各階段機組運轉配置</a>
+<a href="#tc-tr-chart">排放量與用煤量推估圖</a>
+<a href="#tc-tr-tables">一二期推估明細表</a>'''
 
 
 def render_transitions_panel() -> str:
-    """輸出嵌入台中環評『機組更替』分頁（#panel-p3）的互動式機組更迭與排量章節。"""
+    """輸出嵌入台中環評「機組更替」分頁（#panel-p3）的機組運轉配置、排放量及用煤量推估章節。"""
     return '''<section id="tc-tr-board">
-  <div class="sec-h"><span class="num">互動</span><h2>全廠 16 部機組更迭互動盤面（一期 107–114 → 二期 6 氣終期）</h2></div>
-  <p class="db-card-sub">整合一期第七章（7-24～7-38 頁，表 7.1.2-11～14）與二期第七章（7-17～7-26 頁，表 7.1.2-10～11、圖 7.1.2-5、表 7.1.3-3）。點選任一年度／階段或下方圖表長條即可聯動檢視全廠 10 煤 + 6 氣狀態、過渡期最大機組數、用煤量與空污推估。</p>
+  <div class="sec-h"><span class="num">配置</span><h2>台中發電廠全廠機組運轉配置（107 年至二期終期）</h2></div>
+  <p class="db-card-sub">彙整一期環說書第七章（7-24～7-38 頁，表 7.1.2-11～14）及二期環說書第七章（7-17～7-26 頁，表 7.1.2-10～11、圖 7.1.2-5、表 7.1.3-3）。點選各年度或商轉階段，可檢視既有燃煤機組除役、轉為備用或緊急備用電力設施之配置、過渡期間運轉上限及排放推估。</p>
   <div class="tr-node-bar" id="trNodeBar"></div>
   <div class="tr-stage-grid">
     <div class="unit-board" id="trUnitBoard"></div>
@@ -109,51 +109,51 @@ def render_transitions_panel() -> str:
 </section>
 
 <section id="tc-tr-chart">
-  <div class="sec-h"><span class="num">圖表</span><h2>互動式趨勢圖（空污排放・用煤量・機組數・溫室氣體）</h2></div>
-  <div class="subtab-bar" id="trChartModeTabs" role="tablist" aria-label="圖表主題分頁">
-    <button id="trmode-emissions" class="on" role="tab" aria-selected="true" tabindex="0" data-mode="emissions">空污排放＋機組數連動</button>
-    <button id="trmode-coal" role="tab" aria-selected="false" tabindex="-1" data-mode="coal">用煤量＋空污總量連動</button>
-    <button id="trmode-co2e" role="tab" aria-selected="false" tabindex="-1" data-mode="co2e">溫室氣體（CO₂e）演變</button>
+  <div class="sec-h"><span class="num">推估</span><h2>全廠空氣污染物排放量、用煤量及溫室氣體推估</h2></div>
+  <div class="subtab-bar" id="trChartModeTabs" role="tablist" aria-label="推估項目分頁">
+    <button id="trmode-emissions" class="on" role="tab" aria-selected="true" tabindex="0" data-mode="emissions">空氣污染物排放量</button>
+    <button id="trmode-coal" role="tab" aria-selected="false" tabindex="-1" data-mode="coal">用煤量與排放總量</button>
+    <button id="trmode-co2e" role="tab" aria-selected="false" tabindex="-1" data-mode="co2e">溫室氣體排放量（CO₂e）</button>
   </div>
 
   <div class="tr-ctrl-row" id="trChartCtrls">
-    <div class="seg-group" id="trPollutantSeg" role="group" aria-label="選擇污染物">
-      <button type="button" class="on" data-pol="total">三項合計</button>
-      <button type="button" data-pol="pm">粒狀物 PM</button>
-      <button type="button" data-pol="sox">硫氧化物 SOx</button>
-      <button type="button" data-pol="nox">氮氧化物 NOx</button>
+    <div class="seg-group" id="trPollutantSeg" role="group" aria-label="選擇空氣污染物">
+      <button type="button" class="on" data-pol="total">總排放量</button>
+      <button type="button" data-pol="pm">粒狀污染物</button>
+      <button type="button" data-pol="sox">硫氧化物（SOx）</button>
+      <button type="button" data-pol="nox">氮氧化物（NOx）</button>
     </div>
-    <div class="seg-group" id="trScenarioSeg" role="group" aria-label="一期情境切換">
+    <div class="seg-group" id="trScenarioSeg" role="group" aria-label="一期推估情境">
       <button type="button" class="on" data-scen="worst">一期：最劣情境（表 7.1.2-13）</button>
-      <button type="button" data-scen="normal">一期：常態情境（表 7.1.2-14，銜接二期）</button>
+      <button type="button" data-scen="normal">一期：常態情境（表 7.1.2-14）</button>
     </div>
-    <div class="seg-group" id="trChartTypeSeg" role="group" aria-label="圖表類型">
-      <button type="button" class="on" data-ctype="bar">柱狀圖</button>
+    <div class="seg-group" id="trChartTypeSeg" role="group" aria-label="圖表樣式">
+      <button type="button" class="on" data-ctype="bar">長條圖</button>
       <button type="button" data-ctype="line">折線圖</button>
     </div>
     <label class="tr-check" id="trOverlayWrap">
-      <input type="checkbox" id="trOverlayUnits" checked> 疊加燃煤／燃氣機組數折線
+      <input type="checkbox" id="trOverlayUnits" checked> 併列燃煤及燃氣運轉機組數
     </label>
   </div>
 
-  <div class="tr-hover-bar" id="trHoverBar">移動滑鼠至圖表欄位查看詳細數據，點擊欄位可立即切換上方機組盤面。</div>
+  <div class="tr-hover-bar" id="trHoverBar">移至各年度或商轉階段可查閱數值，點選可對照上方機組運轉配置。</div>
   <div class="tr-chart-stage" id="trChartStage"></div>
   <div class="chart-legend" id="trChartLegend"></div>
 </section>
 
 <section id="tc-tr-tables">
-  <div class="sec-h"><span class="num">明細</span><h2 id="trP1TableTitle">台中一期全廠逐年空污排放量及減量效益推估（107～114 年）</h2></div>
-  <p class="db-card-sub" id="trP1TableSub">對應一期第七章表 7.1.2-13（最劣情境）／表 7.1.2-14（常態情境）；保留原表「-」不填 0。點擊任一列可連動上方機組盤面。</p>
+  <div class="sec-h"><span class="num">明細</span><h2 id="trP1TableTitle">台中發電廠全廠逐年空污排放量及減量效益推估（107～114 年）</h2></div>
+  <p class="db-card-sub" id="trP1TableSub">摘錄自一期環說書第七章表 7.1.2-13（最劣情境）及表 7.1.2-14（常態情境）；保留原表「-」不改填為 0。點選各列可對照上方機組運轉配置。</p>
   <div class="tbl-scroll" id="trP1TableWrap"></div>
 
-  <h3 style="margin-top:26px">台中二期各商轉階段機組更迭、空污、用煤量與溫室氣體總表</h3>
-  <p class="db-card-sub">對應二期第七章表 7.1.2-10、表 7.1.2-11（註 2：銜接自一期常態終期 8,423 噸）、圖 7.1.2-5 與表 7.1.3-3；點擊任一列可連動上方機組盤面。</p>
+  <h3 style="margin-top:26px">台中電廠第二期各階段機組運作、空氣污染物、用煤量及溫室氣體推估</h3>
+  <p class="db-card-sub">摘錄自二期環說書第七章表 7.1.2-10、表 7.1.2-11（註 2：銜接自一期常態終期預估值 8,423 噸）、圖 7.1.2-5 及表 7.1.3-3；點選各列可對照上方機組運轉配置。</p>
   <div class="tbl-scroll" id="trP2TableWrap"></div>
 </section>'''
 
 
 TRANSITIONS_SCRIPT = """
-  /* ==== 機組更迭與排量互動模組 ==== */
+  /* ==== 台中電廠機組運轉配置與排放推估模組 ==== */
   (function initTransitions(){
     const trList = DB.unit_transitions || [];
     if(!trList.length) return;
@@ -171,8 +171,8 @@ TRANSITIONS_SCRIPT = """
 
     const COAL_LABELS = {
       active:['運轉','u-coal-active'],
-      standby_seasonal:['空品季停','u-coal-seasonal'],
-      standby:['一期備用','u-coal-standby'],
+      standby_seasonal:['空品季停機','u-coal-seasonal'],
+      standby:['備用機組','u-coal-standby'],
       emergency:['緊急備用','u-coal-emergency'],
       decommissioned:['除役拆除','u-coal-decomm']
     };
@@ -180,7 +180,7 @@ TRANSITIONS_SCRIPT = """
       active:['商轉運轉','u-gas-active'],
       unbuilt:['尚未商轉','u-gas-unbuilt']
     };
-    const POL_NAMES = {total:'三項合計（PM+SOx+NOx）', pm:'粒狀污染物（PM）', sox:'硫氧化物（SOx）', nox:'氮氧化物（NOx）'};
+    const POL_NAMES = {total:'空氣污染物總排放量（粒狀物＋SOx＋NOx）', pm:'粒狀污染物', sox:'硫氧化物（SOx）', nox:'氮氧化物（NOx）'};
 
     function fmtNum(v){ return v==null ? '—' : Number(v).toLocaleString('en-US'); }
     function fmtDash(v){ return v==null ? '-' : Number(v).toLocaleString('en-US'); }
@@ -288,9 +288,9 @@ TRANSITIONS_SCRIPT = """
         + '<div class="sm-box"><div class="k">粒狀污染物 (PM)</div><div class="v">'+fmtNum(pmV)+' 噸</div><div class="d">較 107 年 '+pctVsBase(pmV,trData.baseline_107.pm)+'</div></div>'
         + '<div class="sm-box"><div class="k">硫氧化物 (SOx)</div><div class="v">'+fmtNum(soxV)+' 噸</div><div class="d">較 107 年 '+pctVsBase(soxV,trData.baseline_107.sox)+'</div></div>'
         + '<div class="sm-box"><div class="k">氮氧化物 (NOx)</div><div class="v">'+fmtNum(noxV)+' 噸</div><div class="d">較 107 年 '+pctVsBase(noxV,trData.baseline_107.nox)+'</div></div>'
-        + '<div class="sm-box"><div class="k">三項空污合計</div><div class="v">'+fmtNum(totV)+' 噸</div><div class="d">較 107 年 '+pctVsBase(totV,trData.baseline_107.total)+'</div></div>'
-        + '<div class="sm-box"><div class="k">常態用煤量</div><div class="v" style="font-size:14px">'+esc(coalV)+'</div></div>'
-        + '<div class="sm-box"><div class="k">全廠溫室氣體</div><div class="v" style="font-size:14px">'+esc(co2V)+'</div></div>'
+        + '<div class="sm-box"><div class="k">空氣污染物總排放量</div><div class="v">'+fmtNum(totV)+' 噸</div><div class="d">較 107 年 '+pctVsBase(totV,trData.baseline_107.total)+'</div></div>'
+        + '<div class="sm-box"><div class="k">常態運轉用煤量</div><div class="v" style="font-size:14px">'+esc(coalV)+'</div></div>'
+        + '<div class="sm-box"><div class="k">全廠溫室氣體排放量</div><div class="v" style="font-size:14px">'+esc(co2V)+'</div></div>'
         + '</div>'
         + '<div class="stage-src">明確來源：'+esc(d.source_ref)+'</div>';
     }
@@ -343,7 +343,7 @@ TRANSITIONS_SCRIPT = """
       const yVal = v => padT + plotH - (v / maxV) * plotH;
       const yUnit = u => padT + plotH - (u / 10) * plotH;
 
-      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中電廠全廠空污排放與機組數連動圖">';
+      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中發電廠全廠空氣污染物排放量與機組數推估圖">';
       // Y 軸網格
       for(let i=0;i<=4;i++){
         const v = (maxV/4)*i, y = yVal(v);
@@ -367,7 +367,7 @@ TRANSITIONS_SCRIPT = """
       svg += '<text x="'+(splitX-8).toFixed(1)+'" y="'+(padT+10)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="#536270">← 一期逐年（煤+氣拆分）</text>';
       svg += '<text x="'+(splitX+8).toFixed(1)+'" y="'+(padT+10)+'" text-anchor="start" font-size="10.5" font-weight="700" fill="#0c5c52">二期商轉階段（全廠合計）→</text>';
 
-      // 柱狀或折線
+      // 長條圖或折線圖
       const barW = Math.min(36, colW * 0.54);
       if(chartType==='bar'){
         pts.forEach((p,i)=>{
@@ -457,7 +457,7 @@ TRANSITIONS_SCRIPT = """
       const yCoal = v => padT + plotH - (v/maxCoal)*plotH;
       const yEm = v => padT + plotH - (v/maxEm)*plotH;
 
-      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中電廠用煤量與空污總量連動圖">';
+      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中發電廠各階段用煤量與空氣污染物總排放量推估圖">';
       for(let i=0;i<=4;i++){
         const v = (maxCoal/4)*i, y = yCoal(v);
         svg += '<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#e2e7e6" stroke-width="1"/>';
@@ -465,13 +465,13 @@ TRANSITIONS_SCRIPT = """
         const ev = (maxEm/4)*i;
         svg += '<text x="'+(W-padR+8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="start" font-size="10.5" fill="#0f7a6e">'+Math.round(ev).toLocaleString('en-US')+'</text>';
       }
-      svg += '<text x="'+padL+'" y="18" font-size="11.5" font-weight="800" fill="#203440">常態燃煤用量（萬噸/年）</text>';
-      svg += '<text x="'+(W-padR)+'" y="18" text-anchor="end" font-size="11" font-weight="700" fill="#0f7a6e">全廠空污三項合計（噸/年）</text>';
+      svg += '<text x="'+padL+'" y="18" font-size="11.5" font-weight="800" fill="#203440">用煤量（萬噸/年）</text>';
+      svg += '<text x="'+(W-padR)+'" y="18" text-anchor="end" font-size="11" font-weight="700" fill="#0f7a6e">全廠空氣污染物總排放量（噸/年）</text>';
 
       // 緊急備用 10 萬噸上限提示線
       const yCap = yCoal(10);
       svg += '<line x1="'+padL+'" y1="'+yCap.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+yCap.toFixed(1)+'" stroke="#c44a6a" stroke-width="1.4" stroke-dasharray="4,3"/>';
-      svg += '<text x="'+(W-padR-4)+'" y="'+(yCap-5).toFixed(1)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="#c44a6a">緊急備用測試用煤上限：10 萬噸/年</text>';
+      svg += '<text x="'+(W-padR-4)+'" y="'+(yCap-5).toFixed(1)+'" text-anchor="end" font-size="10.5" font-weight="700" fill="#c44a6a">緊急備用電力設施測試運轉用煤上限：10 萬噸/年</text>';
 
       const barW = Math.min(48, colW * 0.5);
       if(chartType==='bar'){
@@ -482,7 +482,7 @@ TRANSITIONS_SCRIPT = """
           if(p.coal>0){
             svg += '<rect x="'+bx.toFixed(1)+'" y="'+yc.toFixed(1)+'" width="'+barW.toFixed(1)+'" height="'+hc.toFixed(1)+'" fill="'+(i<2?'#5c6f7e':'#374957')+'" rx="3"/>';
           }
-          svg += '<text x="'+cx.toFixed(1)+'" y="'+(yc-7).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#17232d">'+(p.coal===0?'0（無煤化）':p.coal.toLocaleString('en-US'))+'</text>';
+          svg += '<text x="'+cx.toFixed(1)+'" y="'+(yc-7).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#17232d">'+(p.coal===0?'0（發電無煤化）':p.coal.toLocaleString('en-US'))+'</text>';
           svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+18)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#203440">'+esc(p.label)+'</text>';
           svg += '</g>';
         });
@@ -493,13 +493,13 @@ TRANSITIONS_SCRIPT = """
           svg += '<g class="tr-svg-col'+(p.idx===selIdx?' is-sel':'')+'" data-cidx="'+i+'">';
           svg += '<rect class="col-bg" x="'+(padL+colW*i+2).toFixed(1)+'" y="'+padT+'" width="'+(colW-4).toFixed(1)+'" height="'+plotH+'" fill="transparent" rx="4"/>';
           svg += '<circle cx="'+cx.toFixed(1)+'" cy="'+yc.toFixed(1)+'" r="5.5" fill="#374957" stroke="#fff" stroke-width="2"/>';
-          svg += '<text x="'+cx.toFixed(1)+'" y="'+(yc-10).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#17232d">'+(p.coal===0?'0（無煤化）':p.coal.toLocaleString('en-US'))+'</text>';
+          svg += '<text x="'+cx.toFixed(1)+'" y="'+(yc-10).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#17232d">'+(p.coal===0?'0（發電無煤化）':p.coal.toLocaleString('en-US'))+'</text>';
           svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+18)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#203440">'+esc(p.label)+'</text>';
           svg += '</g>';
         });
       }
 
-      // 疊加空污三項合計折線（有數值之點）
+      // 併列空氣污染物總排放量折線（有數值之階段）
       const emPts = coalPts.map((p,i)=>({...p, ci:i})).filter(p=>p.em!=null);
       svg += '<polyline fill="none" stroke="#0f7a6e" stroke-width="2.5" pointer-events="none" points="'+emPts.map(p=>xCenter(p.ci).toFixed(1)+','+yEm(p.em).toFixed(1)).join(' ')+'"/>';
       emPts.forEach(p=>{
@@ -511,15 +511,15 @@ TRANSITIONS_SCRIPT = """
       stage.innerHTML = svg;
       stage.querySelectorAll('.tr-svg-col').forEach(g=>{
         const p = coalPts[Number(g.dataset.cidx)];
-        const info = '<b>'+esc(p.label)+'</b>｜常態用煤 <b>'+fmtNum(p.coal)+'</b> 萬噸/年'+(p.em!=null?'｜全廠空污合計 <b>'+fmtNum(p.em)+'</b> 噸/年':'')+'｜'+esc(p.note);
+        const info = '<b>'+esc(p.label)+'</b>｜常態用煤 <b>'+fmtNum(p.coal)+'</b> 萬噸/年'+(p.em!=null?'｜空氣污染物總排放量 <b>'+fmtNum(p.em)+'</b> 噸/年':'')+'｜'+esc(p.note);
         g.addEventListener('mouseenter',()=>updateHoverBar(info));
         g.addEventListener('click',()=>selectNode(p.idx));
       });
-      updateHoverBar('用煤量由 107 年實際 <b>1,597.16 萬噸</b> → 一期施工上限 <b>1,260 萬噸</b> → 二期逐步減至終期 <b>0 萬噸（發電無煤化）</b>，緊急備用測試上限 <b>10 萬噸/年</b>。');
+      updateHoverBar('用煤量由 107 年生煤實際用量 <b>1,597.16 萬噸</b> → 一期施工最大用煤量 <b>1,260 萬噸</b> → 二期終期常態用煤 <b>0 萬噸（發電無煤化）</b>，緊急備用電力設施測試運轉用煤上限 <b>10 萬噸/年</b>。');
       document.getElementById('trChartLegend').innerHTML =
-        '<span><i style="background:#374957;height:10px;border-radius:2px"></i>常態燃煤用量（左軸，萬噸/年）</span>'
-        + '<span><i style="background:#0f7a6e"></i>全廠空污三項合計（右軸，噸/年）</span>'
-        + '<span><i style="background:#c44a6a;border-top:2px dashed #c44a6a;height:0"></i>緊急備用測試用煤上限（10 萬噸/年）</span>';
+        '<span><i style="background:#374957;height:10px;border-radius:2px"></i>常態運轉用煤量（左軸，萬噸/年）</span>'
+        + '<span><i style="background:#0f7a6e"></i>全廠空氣污染物總排放量（右軸，噸/年）</span>'
+        + '<span><i style="background:#c44a6a;border-top:2px dashed #c44a6a;height:0"></i>緊急備用電力設施測試運轉用煤上限（10 萬噸/年）</span>';
     }
 
     function renderCo2eChart(){
@@ -540,7 +540,7 @@ TRANSITIONS_SCRIPT = """
       const maxV = 3800;
       const yV = v => padT + plotH - (v/maxV)*plotH;
 
-      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中電廠全廠溫室氣體演變圖">';
+      let svg = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="台中發電廠全廠溫室氣體排放量推估圖">';
       for(let i=0;i<=4;i++){
         const v = (maxV/4)*i, y = yV(v);
         svg += '<line x1="'+padL+'" y1="'+y.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+y.toFixed(1)+'" stroke="#e2e7e6" stroke-width="1"/>';
@@ -593,7 +593,7 @@ TRANSITIONS_SCRIPT = """
 
     function renderTables(){
       const scenTitle = p1Scen==='worst' ? '表 7.1.2-13（最劣情境）' : '表 7.1.2-14（常態情境）';
-      document.getElementById('trP1TableTitle').textContent = '台中一期全廠逐年空污排放量及減量效益推估｜' + scenTitle;
+      document.getElementById('trP1TableTitle').textContent = '台中發電廠全廠逐年空污排放量及減量效益推估｜' + scenTitle;
 
       const groups = [
         ['pm','粒狀污染物'],

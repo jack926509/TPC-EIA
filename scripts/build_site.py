@@ -380,7 +380,7 @@ def main():
   <div class="phase-tabs" role="tablist" aria-label="台中計畫分頁">
     <button id="tab-p1" class="on" role="tab" aria-selected="true" tabindex="0" onclick="showSubPhase('p1')">一期<small>2 部燃氣 · 109 年</small></button>
     <button id="tab-p2" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p2')">二期<small>4 部燃氣 · 114 年</small></button>
-    <button id="tab-p3" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p3')">機組更替<small>互動盤面・排放・用煤</small></button>
+    <button id="tab-p3" role="tab" aria-selected="false" tabindex="-1" onclick="showSubPhase('p3')">機組更替<small>全程整合 · 排放與用煤</small></button>
   </div>
   <div id="panel-p1" class="phase-panel on" role="tabpanel" aria-labelledby="tab-p1">{tc_p1}</div>
   <div id="panel-p2" class="phase-panel" role="tabpanel" aria-labelledby="tab-p2">{tc_p2}</div>
@@ -681,10 +681,10 @@ def main():
   <div class="toolbar-row">
     <div class="site-brand-pill">台電業務資料庫</div>
     <div class="workspace-tabs" role="tablist" aria-label="主功能分頁">
-      <button id="wstab-db" class="on" role="tab" aria-selected="true" aria-controls="ws-db" tabindex="0" onclick="selectWorkspace('db')">環評資料庫<small>快查・7 案對照</small></button>
-      <button id="wstab-emissions" role="tab" aria-selected="false" aria-controls="ws-emissions" tabindex="-1" onclick="selectWorkspace('emissions')">歷年污染物<small>排放量・濃度・強度</small></button>
-      <button id="wstab-fuels" role="tab" aria-selected="false" aria-controls="ws-fuels" tabindex="-1" onclick="selectWorkspace('fuels')">歷年燃料量<small>各電廠與機組</small></button>
-      <button id="wstab-eia" role="tab" aria-selected="false" aria-controls="ws-eia" tabindex="-1" onclick="selectWorkspace('eia')">各廠環評摘要<small>6 廠全文整理</small></button>
+      <button id="wstab-db" class="on" role="tab" aria-selected="true" aria-controls="ws-db" tabindex="0" onclick="selectWorkspace('db')">環評資料庫<small>各廠查詢與對照</small></button>
+      <button id="wstab-emissions" role="tab" aria-selected="false" aria-controls="ws-emissions" tabindex="-1" onclick="selectWorkspace('emissions')">歷年空氣污染物<small>排放量、濃度、強度</small></button>
+      <button id="wstab-fuels" role="tab" aria-selected="false" aria-controls="ws-fuels" tabindex="-1" onclick="selectWorkspace('fuels')">歷年燃料使用量<small>各電廠及機組</small></button>
+      <button id="wstab-eia" role="tab" aria-selected="false" aria-controls="ws-eia" tabindex="-1" onclick="selectWorkspace('eia')">各廠環評摘要<small>六廠重點整理</small></button>
     </div>
   </div>
   <div class="toolbar-row toolbar-row-plants" id="plantToolbarRow" hidden>
