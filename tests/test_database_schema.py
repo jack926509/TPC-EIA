@@ -17,8 +17,11 @@ class DatabaseSchemaTests(unittest.TestCase):
         self.assertEqual(report.counts["plants"], 5)
         self.assertEqual(report.counts["projects"], 7)
         self.assertGreaterEqual(report.counts["eia_records"], 70)
+        self.assertEqual(report.counts["transition_plants"], 1)
         self.assertIsInstance(bundle["historical_emissions"], list)
         self.assertIsInstance(bundle["historical_fuels"], list)
+        self.assertEqual(len(bundle["unit_transitions"][0]["phase1_yearly"]), 8)
+        self.assertEqual(len(bundle["unit_transitions"][0]["phase2_stages"]), 5)
 
     def test_all_seven_projects_have_fuel_air_nh3_and_hcho_records(self):
         bundle = load_and_validate_db(DATA_DIR)
@@ -48,7 +51,7 @@ class DatabaseSchemaTests(unittest.TestCase):
     def test_validator_rejects_zero_for_not_listed_values(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
-            for name in ("catalog.json", "eia_records.json", "historical_emissions.json", "historical_fuels.json"):
+            for name in ("catalog.json", "eia_records.json", "historical_emissions.json", "historical_fuels.json", "unit_transitions.json"):
                 (tmp_dir / name).write_text((DATA_DIR / name).read_text(encoding="utf-8"), encoding="utf-8")
 
             bad_eia = json.loads((tmp_dir / "eia_records.json").read_text(encoding="utf-8"))
@@ -65,7 +68,7 @@ class DatabaseSchemaTests(unittest.TestCase):
     def test_validator_validates_historical_emissions_and_fuels_when_populated(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
-            for name in ("catalog.json", "eia_records.json"):
+            for name in ("catalog.json", "eia_records.json", "unit_transitions.json"):
                 (tmp_dir / name).write_text((DATA_DIR / name).read_text(encoding="utf-8"), encoding="utf-8")
 
             (tmp_dir / "historical_emissions.json").write_text(

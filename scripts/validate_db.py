@@ -135,6 +135,7 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
     eia_doc = _load_json(data_dir / "eia_records.json", errors)
     em_doc = _load_json(data_dir / "historical_emissions.json", errors)
     fuel_doc = _load_json(data_dir / "historical_fuels.json", errors)
+    trans_doc = _load_json(data_dir / "unit_transitions.json", errors)
 
     plants = _collect_ids(catalog.get("plants"), "plants", errors)
     projects = _collect_ids(catalog.get("projects"), "projects", errors)
@@ -288,6 +289,35 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
         if rec.get("source_id") not in sources:
             errors.append(f"{prefix}: source_id 不存在 ({rec.get('source_id')})")
 
+    trans_plants = trans_doc.get("plants", [])
+    if not isinstance(trans_plants, list):
+        errors.append("unit_transitions.json 的 plants 須為陣列")
+        trans_plants = []
+    for idx, tp in enumerate(trans_plants):
+        pid = tp.get("plant_id") if isinstance(tp, dict) else None
+        prefix = f"unit_transitions[{pid or idx}]"
+        if not isinstance(tp, dict) or pid not in plants:
+            errors.append(f"{prefix}: plant_id 不存在 ({pid})")
+            continue
+        for p1_idx, yr in enumerate(tp.get("phase1_yearly", [])):
+            yprefix = f"{prefix}.phase1_yearly[{yr.get('id', p1_idx)}]"
+            if yr.get("source_id") not in sources:
+                errors.append(f"{yprefix}: source_id 不存在")
+            for scen in ("worst", "normal"):
+                sc = yr.get(scen, {})
+                for pol_key in ("pm", "sox", "nox"):
+                    entry = sc.get(pol_key, {})
+                    coal_v = entry.get("coal") or 0
+                    gas_v = entry.get("gas") or 0
+                    if coal_v + gas_v != entry.get("total"):
+                        errors.append(f"{yprefix}.{scen}.{pol_key}: coal+gas ({coal_v+gas_v}) != total ({entry.get('total')})")
+        for p2_idx, st in enumerate(tp.get("phase2_stages", [])):
+            sprefix = f"{prefix}.phase2_stages[{st.get('id', p2_idx)}]"
+            if st.get("source_id") not in sources:
+                errors.append(f"{sprefix}: source_id 不存在")
+            if st.get("pm", 0) + st.get("sox", 0) + st.get("nox", 0) != st.get("total"):
+                errors.append(f"{sprefix}: pm+sox+nox != total")
+
     counts = {
         "plants": len(plants),
         "projects": len(projects),
@@ -298,6 +328,7 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
         "eia_records": len(eia_records),
         "historical_emissions": len(em_records),
         "historical_fuels": len(fuel_records),
+        "transition_plants": len(trans_plants),
     }
     report = ValidationReport(ok=not errors, errors=tuple(errors), counts=counts)
     bundle = {
@@ -305,6 +336,7 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
         "eia_records": eia_records,
         "historical_emissions": em_records,
         "historical_fuels": fuel_records,
+        "unit_transitions": trans_plants,
     }
     return report, bundle
 

@@ -10,6 +10,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from render_db_ui import DB_CSS, DB_SCRIPT, render_db_panels  # noqa: E402
+from render_transitions_ui import TRANSITIONS_CSS, TRANSITIONS_SCRIPT, render_transitions_panel  # noqa: E402
 from validate_db import load_and_validate_db  # noqa: E402
 
 BASE = os.environ.get("TPC_EIA_SOURCE_DIR", str(SCRIPT_DIR.parents[1]))
@@ -357,6 +358,7 @@ def main():
   }}
   @media (prefers-reduced-motion: reduce){{ .plant-panel:not([hidden]){{animation:none}} }}
 {DB_CSS}
+{TRANSITIONS_CSS}
 </style>
 </head>"""
 
@@ -392,11 +394,12 @@ def main():
     TN_PANEL = f'<section class="plant-panel" id="plant-tunghsiao" role="tabpanel" aria-labelledby="ptab-tunghsiao" hidden>{render_plant_hero("tunghsiao")}{tn_main}</section>'
 
     DB_PANELS = render_db_panels(db_bundle)
+    TRANSITIONS_PANEL = render_transitions_panel()
 
     SCRIPT = f"""
 <script>
   const root=document.documentElement, body=document.body;
-  const WORKSPACES=['db','emissions','fuels','eia'];
+  const WORKSPACES=['db','transitions','emissions','fuels','eia'];
   const PLANTS=['taichung','hsiehho','dalin','hsingta','hsingta2','tunghsiao'];
   const BRAND={{
     taichung:['台中電廠燃氣計畫 · 環說書摘要','一期（2 部）╱二期（4 部）'],
@@ -545,7 +548,7 @@ def main():
     const parts=decodeURIComponent(location.hash.slice(1)).split('/').filter(Boolean);
     if(!parts.length){{ selectWorkspace('db',{{noHash:true,scrollTop:false}}); return; }}
     const head=parts[0];
-    if(head==='db'||head==='emissions'||head==='fuels'){{
+    if(head==='db'||head==='transitions'||head==='emissions'||head==='fuels'){{
       selectWorkspace(head,{{noHash:true,scrollTop:false}});
       if(head==='db' && parts[1]) selectDbTab(parts[1]);
       return;
@@ -658,6 +661,7 @@ def main():
   toTop.onclick=()=>window.scrollTo({{top:0,behavior:'smooth'}});
 
 {DB_SCRIPT}
+{TRANSITIONS_SCRIPT}
 
   /* ---- 初始化 ---- */
   applyHash(); onScroll();
@@ -673,6 +677,7 @@ def main():
     <div class="site-brand-pill">台電業務資料庫</div>
     <div class="workspace-tabs" role="tablist" aria-label="主功能分頁">
       <button id="wstab-db" class="on" role="tab" aria-selected="true" aria-controls="ws-db" tabindex="0" onclick="selectWorkspace('db')">環評資料庫<small>快查・7 案對照</small></button>
+      <button id="wstab-transitions" role="tab" aria-selected="false" aria-controls="ws-transitions" tabindex="-1" onclick="selectWorkspace('transitions')">機組更迭與排量<small>機組數・空污・用煤</small></button>
       <button id="wstab-emissions" role="tab" aria-selected="false" aria-controls="ws-emissions" tabindex="-1" onclick="selectWorkspace('emissions')">歷年污染物<small>排放量・濃度・強度</small></button>
       <button id="wstab-fuels" role="tab" aria-selected="false" aria-controls="ws-fuels" tabindex="-1" onclick="selectWorkspace('fuels')">歷年燃料量<small>各電廠與機組</small></button>
       <button id="wstab-eia" role="tab" aria-selected="false" aria-controls="ws-eia" tabindex="-1" onclick="selectWorkspace('eia')">各廠環評摘要<small>6 廠全文整理</small></button>
@@ -700,6 +705,7 @@ def main():
 </aside>
 <main id="mainContent" tabindex="-1">
 {DB_PANELS}
+{TRANSITIONS_PANEL}
 <section class="ws-panel" id="ws-eia" role="tabpanel" aria-labelledby="wstab-eia" hidden>
 {TC_PANEL}
 {HH_PANEL}

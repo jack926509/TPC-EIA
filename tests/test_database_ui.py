@@ -29,7 +29,7 @@ class DatabaseUiTests(unittest.TestCase):
         cls.parser.feed(INDEX)
 
     def test_four_primary_workspace_tabs_and_panels_are_bound(self):
-        for ws in ("db", "emissions", "fuels", "eia"):
+        for ws in ("db", "transitions", "emissions", "fuels", "eia"):
             with self.subTest(workspace=ws):
                 tab = self.parser.by_id[f"wstab-{ws}"]
                 panel = self.parser.by_id[f"ws-{ws}"]
@@ -37,6 +37,23 @@ class DatabaseUiTests(unittest.TestCase):
                 self.assertEqual(tab["aria-controls"], f"ws-{ws}")
                 self.assertEqual(panel["role"], "tabpanel")
                 self.assertEqual(panel["aria-labelledby"], f"wstab-{ws}")
+
+    def test_transitions_workspace_has_interactive_chart_and_unit_controls(self):
+        for elem_id in (
+            "trNodeBar",
+            "trUnitBoard",
+            "trStageDetail",
+            "trChartModeTabs",
+            "trPollutantSeg",
+            "trScenarioSeg",
+            "trChartTypeSeg",
+            "trOverlayUnits",
+            "trChartStage",
+            "trP1TableWrap",
+            "trP2TableWrap",
+        ):
+            with self.subTest(elem_id=elem_id):
+                self.assertIn(elem_id, self.parser.by_id)
 
     def test_database_subtabs_are_organized_by_domain_topics(self):
         for dbtab in ("matrix", "special", "fuel", "air", "water", "all"):
