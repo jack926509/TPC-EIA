@@ -50,7 +50,7 @@ class DatabaseSchemaTests(unittest.TestCase):
         for project_id in expected_projects:
             items = {r["item_id"] for r in records if r["project_id"] == project_id}
             with self.subTest(project_id=project_id):
-                for req in ("lng", "nox", "nh3", "hcho", "co2e"):
+                for req in ("lng", "nox", "nh3", "hcho", "co2e", "stack_height"):
                     self.assertIn(req, items)
 
     def test_validator_rejects_zero_for_not_listed_values(self):
