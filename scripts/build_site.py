@@ -774,8 +774,9 @@ def main():
 </div>{SCRIPT}"""
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    rendered_index = head + "\n" + BODY
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(head + "\n" + BODY)
+        f.write(rendered_index)
 
     for target_path, content in (
         (XD_OUT, xd),
@@ -789,6 +790,19 @@ def main():
         with open(target_path, "w", encoding="utf-8") as f:
             f.write(content)
         print("WROTE", target_path, os.path.getsize(target_path), "bytes")
+
+    # 同步白名單靜態產物至 .cf-dist/ 供 Cloudflare Workers 部署（不含 .env、data/、scripts/）
+    cf_dist = os.path.join(OUT_DIR, ".cf-dist")
+    for rel_path, content in (
+        ("index.html", rendered_index),
+        ("hsingta/index.html", xd),
+        ("hsingta2/index.html", xd2),
+        ("tunghsiao/index.html", tn),
+    ):
+        cf_target = os.path.join(cf_dist, rel_path)
+        os.makedirs(os.path.dirname(cf_target), exist_ok=True)
+        with open(cf_target, "w", encoding="utf-8") as f:
+            f.write(content)
 
     print("WROTE", OUT, os.path.getsize(OUT), "bytes")
 

@@ -124,7 +124,13 @@ python3 -m unittest discover -s tests -v
 
 # 5. 本機預覽（或直接雙擊 index.html 離線開啟）
 python3 -m http.server 8000
+
+# 6. 部署至 Cloudflare Workers（正式網址：https://tpc.xiehnet.com）
+npx wrangler deploy
 ```
+
+> [!TIP]
+> Cloudflare 部署由 `wrangler.jsonc` 控制，僅上傳 `build_site.py` 自動同步至 `.cf-dist/` 的 4 份 HTML 白名單檔案（不暴露 `.env*`、`data/`、`scripts/` 或 `tests/`），並已綁定自訂網域 **`https://tpc.xiehnet.com`**。
 
 <details>
 <summary>環境安裝與 PDF 轉檔備註（點此展開）</summary>
