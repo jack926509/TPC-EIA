@@ -78,6 +78,17 @@ class DatabaseUiTests(unittest.TestCase):
         self.assertNotIn("linear-gradient", INDEX)
         self.assertNotIn("radial-gradient", INDEX)
 
+    def test_stage_cf_dist_only_copies_allowlisted_html_files(self):
+        import tempfile
+        from scripts.stage_cf_dist import ALLOWLIST, stage_cf_dist
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / ".cf-dist"
+            staged = stage_cf_dist(ROOT, dist)
+            rel_files = sorted(str(p.relative_to(dist)) for p in dist.rglob("*") if p.is_file())
+            self.assertEqual(len(staged), 4)
+            self.assertEqual(rel_files, sorted(ALLOWLIST))
+
 
 if __name__ == "__main__":
     unittest.main()
