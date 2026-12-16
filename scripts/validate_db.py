@@ -27,6 +27,7 @@ EIA_METRICS = frozenset({
     "cap_limit",
     "water_volume",
     "temperature",
+    "height",
     "other",
 })
 EIA_VALUE_STATUSES = frozenset({"exact", "approx", "range", "lt_dl", "not_listed", "not_applicable"})
@@ -57,7 +58,7 @@ FUEL_BASES = frozenset({
     "energy_admin",
     "internal_report",
 })
-EXTRA_EIA_ITEMS = frozenset({"capacity", "water_intake", "thermal_discharge"})
+EXTRA_EIA_ITEMS = frozenset({"capacity", "stack_height", "water_intake", "thermal_discharge"})
 
 
 class DatabaseValidationError(ValueError):

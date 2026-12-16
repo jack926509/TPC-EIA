@@ -234,7 +234,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
   <header class="db-hero">
     <div class="hero-kicker">環評資料 · 各電廠計畫總覽</div>
     <h1>各電廠環評條件查詢與對照</h1>
-    <p class="hero-subtitle">依各廠環境影響說明書與專審原文整理，涵蓋台中（一期、二期）、協和、大林、興達（一期、二期）及通霄二期之燃料需求、空氣污染物、甲醛、氨氣（溢氨）、溫室氣體、用水及溫排水條件；各項數值均標註原文件性質及 PDF 頁碼。</p>
+    <p class="hero-subtitle">依各廠環境影響說明書與專審原文整理，涵蓋台中（一期、二期）、協和、大林、興達（一期、二期）及通霄二期之煙囪高度、燃料需求、空氣污染物、甲醛、氨氣（溢氨）、溫室氣體、用水及溫排水條件；各項數值均標註原文件性質及 PDF 頁碼。</p>
     <div class="db-kpis">
       <div class="db-kpi"><div class="v">{eia_counts["plants"]} 廠 / {eia_counts["projects"]} 案</div><div class="l">台中一二期、協和、大林、興達一二期、通霄二期</div></div>
       <div class="db-kpi"><div class="v">{eia_counts["records"]} 筆</div><div class="l">依環評原文核對之結構化條件項目</div></div>
@@ -254,7 +254,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
 
   <div id="dbMatrixView" class="db-card">
     <h2>各電廠環評計畫主要條件對照表</h2>
-    <p class="db-card-sub">並列七項環評案之裝置容量、天然氣需求量、NOx／粒狀物／SOx、氨氣（溢氨）、甲醛、溫室氣體及用水條件；「審查中」與「文件推估」均分開標註，不與已核定承諾混稱。</p>
+    <p class="db-card-sub">並列七項環評案之裝置容量、煙囪高度、天然氣需求量、NOx／粒狀物／SOx、氨氣（溢氨）、甲醛、溫室氣體及用水條件；「審查中」與「文件推估」均分開標註，不與已核定承諾混稱。</p>
     <div class="tbl-scroll" id="dbMatrixContainer"></div>
   </div>
 
@@ -262,8 +262,8 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
     <h2 id="dbListTitle">環評條件明細查詢</h2>
     <div class="filter-bar">
       <div class="f-field">
-        <label for="dbSearch">關鍵字查詢（可輸入甲醛、NH3、溢氨、天然氣、CO2e 等）</label>
-        <input id="dbSearch" type="search" placeholder="輸入關鍵字，例如：甲醛、溢氨、5 ppm、大林、興達二期">
+        <label for="dbSearch">關鍵字查詢（可輸入煙囪、甲醛、NH3、溢氨、天然氣、CO2e 等）</label>
+        <input id="dbSearch" type="search" placeholder="輸入關鍵字，例如：煙囪、甲醛、溢氨、5 ppm、大林、興達二期">
       </div>
       <div class="f-field">
         <label for="dbPlantFilter">電廠／計畫</label>
@@ -285,6 +285,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
     </div>
     <div class="quick-chips" aria-label="常用查詢項目">
       <span>常用項目：</span>
+      <button type="button" class="q-chip" data-q="煙囪">煙囪高度</button>
       <button type="button" class="q-chip" data-q="甲醛">甲醛</button>
       <button type="button" class="q-chip" data-q="溢氨">氨氣／溢氨</button>
       <button type="button" class="q-chip" data-q="天然氣">天然氣需求量</button>
@@ -485,6 +486,7 @@ DB_SCRIPT = """
 
   const MATRIX_ROWS = [
     {label:'裝置容量與部數', match:r=>r.item_id==='capacity'},
+    {label:'煙囪高度', match:r=>r.item_id==='stack_height'},
     {label:'天然氣小時需求', match:r=>r.item_id==='lng' && r.metric==='fuel_rate'},
     {label:'天然氣年需求（體積）', match:r=>r.item_id==='lng' && r.metric==='fuel_consumption' && r.unit==='m³/年'},
     {label:'NOx 排放濃度', match:r=>r.item_id==='nox' && r.metric==='concentration'},

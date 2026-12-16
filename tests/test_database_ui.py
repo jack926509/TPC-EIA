@@ -41,6 +41,7 @@ class DatabaseUiTests(unittest.TestCase):
             with self.subTest(dbtab=dbtab):
                 self.assertIn(f"dbtab-{dbtab}", self.parser.by_id)
                 self.assertEqual(self.parser.by_id[f"dbtab-{dbtab}"]["role"], "tab")
+        self.assertIn("{label:'煙囪高度', match:r=>r.item_id==='stack_height'}", INDEX)
 
     def test_embedded_json_is_valid_and_matches_data_files(self):
         match = re.search(r'<script id="tpcDbData" type="application/json">(.*?)</script>', INDEX, re.S)
