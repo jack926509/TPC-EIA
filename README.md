@@ -79,6 +79,7 @@ TPC-EIA/
 │   └── historical_fuels.json       # 歷年各電廠與機組燃料使用量（預留發電量欄位）
 ├── scripts/
 │   ├── validate_db.py              # 驗證環評與歷年雙主檔 Schema、外鍵及加總規則
+│   ├── import_history.py           # 歷年排放／燃料 Excel 萃取（NOx 採未乘 0.69 版本，並與發電處總表交叉核對）
 │   ├── render_db_ui.py             # 環評總覽與歷年查詢介面渲染模組
 │   ├── render_transitions_ui.py    # 台中 C07 機組運轉配置與長條／折線推估圖模組
 │   ├── build_site.py               # 總建置腳本（驗證資料 → 產出 index.html 與各廠子頁）
@@ -111,6 +112,9 @@ TPC-EIA/
 ```bash
 # 1. 驗證環評與歷年資料 JSON 結構、外鍵與加總規則
 python3 scripts/validate_db.py
+
+# 1-1. 匯入歷年資料（排放年報表、用煤量、天然氣用量 Excel 置於同一資料夾；會覆寫 data/history_catalog.json 與 historical_*.json）
+python3 scripts/import_history.py --source-dir <歷年 Excel 資料夾> --report 歷年萃取報告.md
 
 # 2. 重建自包含 index.html 與各廠獨立頁
 python3 scripts/build_site.py

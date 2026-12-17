@@ -46,7 +46,16 @@ class DatabaseUiTests(unittest.TestCase):
         match = re.search(r'<script id="tpcDbData" type="application/json">(.*?)</script>', INDEX, re.S)
         self.assertIsNotNone(match, "index.html 缺少內嵌資料庫 JSON")
         embedded = json.loads(match.group(1).replace("<\\/", "</"))
+        # 歷年紀錄以欄式（cols/rows）內嵌：還原後須與資料檔逐欄一致（內嵌時省略未用之 id）
+        for key in ("emissions", "fuels"):
+            table = embedded["history"][key]
+            embedded["history"][key] = [dict(zip(table["cols"], row)) for row in table["rows"]]
         source = load_and_validate_db(ROOT / "data")
+        for key in ("emissions", "fuels"):
+            cols = [r.keys() for r in embedded["history"][key][:1]]
+            keep = set(cols[0]) if cols else set()
+            source["history"][key] = [{c: rec.get(c) for c in keep} for rec in source["history"][key]]
+            embedded["history"][key] = [{c: rec.get(c) for c in keep} for rec in embedded["history"][key]]
         self.assertEqual(embedded, source)
 
     def test_taichung_original_p3_untouched_and_projection_lives_in_p4(self):

@@ -77,7 +77,7 @@ class DatabaseSchemaTests(unittest.TestCase):
                 (tmp_dir / name).write_text((DATA_DIR / name).read_text(encoding="utf-8"), encoding="utf-8")
 
             hist_cat = json.loads((tmp_dir / "history_catalog.json").read_text(encoding="utf-8"))
-            hist_cat["units"].append({"id": "linkou-u1", "plant_id": "linkou", "name": "林口新1號機"})
+            hist_cat["units"].append({"id": "linkou-fixture-u1", "plant_id": "linkou", "name": "林口新1號機"})
             hist_cat["sources"].append({"id": "hist-2024", "title": "113年歷年排放與燃料統計"})
             (tmp_dir / "history_catalog.json").write_text(json.dumps(hist_cat, ensure_ascii=False), encoding="utf-8")
 
@@ -87,12 +87,12 @@ class DatabaseSchemaTests(unittest.TestCase):
                         "schema_version": "1.0",
                         "records": [
                             {
-                                "id": "em-2024-linkou-u1-nox",
+                                "id": "em-2024-linkou-fixture-u1-nox",
                                 "year_ad": 2024,
                                 "period_type": "year",
                                 "period_value": None,
                                 "plant_id": "linkou",
-                                "unit_id": "linkou-u1",
+                                "unit_id": "linkou-fixture-u1",
                                 "scope_level": "unit",
                                 "pollutant_id": "nox",
                                 "metric": "emission_ton",

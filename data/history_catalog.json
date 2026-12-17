@@ -1,34 +1,1689 @@
 {
-  "schema_version": "1.0",
-  "description": "台電公司歷年實際排放與燃料使用量專用電廠及機組主檔（與環評資料完全獨立，可持續新增全台各電廠及個別機組）",
-  "plants": [
-    {"id": "linkou", "name": "林口發電廠", "short_name": "林口", "region": "北部", "fuel_primary": "coal"},
-    {"id": "datan", "name": "大潭發電廠", "short_name": "大潭", "region": "北部", "fuel_primary": "lng"},
-    {"id": "hsiehho", "name": "協和發電廠", "short_name": "協和", "region": "北部", "fuel_primary": "heavy_oil"},
-    {"id": "tunghsiao", "name": "通霄發電廠", "short_name": "通霄", "region": "中部", "fuel_primary": "lng"},
-    {"id": "taichung", "name": "台中發電廠", "short_name": "台中", "region": "中部", "fuel_primary": "coal"},
-    {"id": "hsingta", "name": "興達發電廠", "short_name": "興達", "region": "南部", "fuel_primary": "mixed"},
-    {"id": "nanpu", "name": "南部發電廠", "short_name": "南部", "region": "南部", "fuel_primary": "lng"},
-    {"id": "dalin", "name": "大林發電廠", "short_name": "大林", "region": "南部", "fuel_primary": "mixed"},
-    {"id": "chienshan", "name": "尖山發電廠", "short_name": "尖山", "region": "離島", "fuel_primary": "heavy_oil"},
-    {"id": "tashan", "name": "塔山發電廠", "short_name": "塔山", "region": "離島", "fuel_primary": "heavy_oil"}
-  ],
-  "units": [],
-  "pollutants": [
-    {"id": "pm", "name": "粒狀污染物（PM／TSP）", "formula": "PM"},
-    {"id": "pm25", "name": "細懸浮微粒（PM2.5）", "formula": "PM2.5"},
-    {"id": "sox", "name": "硫氧化物（SOx）", "formula": "SOx"},
-    {"id": "nox", "name": "氮氧化物（NOx）", "formula": "NOx"},
-    {"id": "co2e", "name": "溫室氣體（CO₂e）", "formula": "CO₂e"},
-    {"id": "nh3", "name": "氨氣（NH₃）", "formula": "NH₃"},
-    {"id": "hcho", "name": "甲醛（HCHO）", "formula": "HCHO"}
-  ],
-  "fuels": [
-    {"id": "coal", "name": "燃煤"},
-    {"id": "lng", "name": "天然氣（LNG）"},
-    {"id": "heavy_oil", "name": "重油"},
-    {"id": "diesel", "name": "輕油／柴油"},
-    {"id": "hydrogen", "name": "混燒氫氣"}
-  ],
-  "sources": []
+ "schema_version": "1.0",
+ "description": "台電公司歷年實際排放與燃料使用量專用電廠及機組主檔（與環評資料完全獨立，可持續新增全台各電廠及個別機組）",
+ "plants": [
+  {
+   "id": "linkou",
+   "name": "林口發電廠",
+   "short_name": "林口",
+   "region": "北部",
+   "fuel_primary": "coal"
+  },
+  {
+   "id": "datan",
+   "name": "大潭發電廠",
+   "short_name": "大潭",
+   "region": "北部",
+   "fuel_primary": "lng"
+  },
+  {
+   "id": "hsiehho",
+   "name": "協和發電廠",
+   "short_name": "協和",
+   "region": "北部",
+   "fuel_primary": "heavy_oil"
+  },
+  {
+   "id": "kuosheng",
+   "name": "第二核能發電廠（備用燃氣渦輪機組）",
+   "short_name": "核二",
+   "region": "北部",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "tunghsiao",
+   "name": "通霄發電廠",
+   "short_name": "通霄",
+   "region": "中部",
+   "fuel_primary": "lng"
+  },
+  {
+   "id": "taichung",
+   "name": "台中發電廠",
+   "short_name": "台中",
+   "region": "中部",
+   "fuel_primary": "coal"
+  },
+  {
+   "id": "hsingta",
+   "name": "興達發電廠",
+   "short_name": "興達",
+   "region": "南部",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "nanpu",
+   "name": "南部發電廠",
+   "short_name": "南部",
+   "region": "南部",
+   "fuel_primary": "lng"
+  },
+  {
+   "id": "dalin",
+   "name": "大林發電廠",
+   "short_name": "大林",
+   "region": "南部",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "maanshan",
+   "name": "第三核能發電廠（備用燃氣渦輪機組）",
+   "short_name": "核三",
+   "region": "南部",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "chienshan",
+   "name": "尖山發電廠",
+   "short_name": "尖山",
+   "region": "離島",
+   "fuel_primary": "heavy_oil"
+  },
+  {
+   "id": "tashan",
+   "name": "塔山發電廠",
+   "short_name": "塔山",
+   "region": "離島",
+   "fuel_primary": "heavy_oil"
+  },
+  {
+   "id": "zhushan",
+   "name": "珠山發電廠",
+   "short_name": "珠山",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "xiaxing",
+   "name": "夏興發電廠",
+   "short_name": "夏興",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "qilin",
+   "name": "麒麟發電廠",
+   "short_name": "麒麟",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "dongyin",
+   "name": "東引發電廠",
+   "short_name": "東引",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "juguang",
+   "name": "莒光發電廠",
+   "short_name": "莒光",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "hujing",
+   "name": "虎井發電廠",
+   "short_name": "虎井",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "wangan",
+   "name": "望安發電廠",
+   "short_name": "望安",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "qimei",
+   "name": "七美發電廠",
+   "short_name": "七美",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "lyudao",
+   "name": "綠島發電廠",
+   "short_name": "綠島",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  },
+  {
+   "id": "lanyu",
+   "name": "蘭嶼發電廠",
+   "short_name": "蘭嶼",
+   "region": "離島",
+   "fuel_primary": "mixed"
+  }
+ ],
+ "units": [
+  {
+   "id": "datan-u1",
+   "plant_id": "datan",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "datan-u2",
+   "plant_id": "datan",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "datan-u3",
+   "plant_id": "datan",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "datan-u4",
+   "plant_id": "datan",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "datan-u5",
+   "plant_id": "datan",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "datan-u6",
+   "plant_id": "datan",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "hsiehho-u1",
+   "plant_id": "hsiehho",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2019"
+  },
+  {
+   "id": "hsiehho-u2",
+   "plant_id": "hsiehho",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2019"
+  },
+  {
+   "id": "hsiehho-u3",
+   "plant_id": "hsiehho",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsiehho-u4",
+   "plant_id": "hsiehho",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "linkou-u1",
+   "plant_id": "linkou",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "linkou-u2",
+   "plant_id": "linkou",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "linkou-u7",
+   "plant_id": "linkou",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2009"
+  },
+  {
+   "id": "linkou-u8",
+   "plant_id": "linkou",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2009"
+  },
+  {
+   "id": "tunghsiao-u1",
+   "plant_id": "tunghsiao",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tunghsiao-u2",
+   "plant_id": "tunghsiao",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tunghsiao-u3",
+   "plant_id": "tunghsiao",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tunghsiao-u4",
+   "plant_id": "tunghsiao",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tunghsiao-u5",
+   "plant_id": "tunghsiao",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tunghsiao-u6",
+   "plant_id": "tunghsiao",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "taichung-u1",
+   "plant_id": "taichung",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u2",
+   "plant_id": "taichung",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u3",
+   "plant_id": "taichung",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u4",
+   "plant_id": "taichung",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u5",
+   "plant_id": "taichung",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u6",
+   "plant_id": "taichung",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u7",
+   "plant_id": "taichung",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u8",
+   "plant_id": "taichung",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u9",
+   "plant_id": "taichung",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "taichung-u10",
+   "plant_id": "taichung",
+   "name": "#10",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u1",
+   "plant_id": "hsingta",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u2",
+   "plant_id": "hsingta",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u3",
+   "plant_id": "hsingta",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u4",
+   "plant_id": "hsingta",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u1c",
+   "plant_id": "hsingta",
+   "name": "#1C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u2c",
+   "plant_id": "hsingta",
+   "name": "#2C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u3c",
+   "plant_id": "hsingta",
+   "name": "#3C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u4c",
+   "plant_id": "hsingta",
+   "name": "#4C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-u5c",
+   "plant_id": "hsingta",
+   "name": "#5C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-grp-coal",
+   "plant_id": "hsingta",
+   "name": "燃煤機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "hsingta-grp-gas",
+   "plant_id": "hsingta",
+   "name": "燃氣機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-u1",
+   "plant_id": "dalin",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-u2",
+   "plant_id": "dalin",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-u3",
+   "plant_id": "dalin",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2009–2017"
+  },
+  {
+   "id": "dalin-u4",
+   "plant_id": "dalin",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2009–2017"
+  },
+  {
+   "id": "dalin-u5c",
+   "plant_id": "dalin",
+   "name": "#5C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-u6c",
+   "plant_id": "dalin",
+   "name": "#6C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-grp-coal",
+   "plant_id": "dalin",
+   "name": "燃煤機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "dalin-grp-oil",
+   "plant_id": "dalin",
+   "name": "燃油機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2017"
+  },
+  {
+   "id": "dalin-grp-gas",
+   "plant_id": "dalin",
+   "name": "燃氣機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "nanpu-u1c",
+   "plant_id": "nanpu",
+   "name": "#1C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "nanpu-u2c",
+   "plant_id": "nanpu",
+   "name": "#2C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "nanpu-u3c",
+   "plant_id": "nanpu",
+   "name": "#3C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "nanpu-u4c",
+   "plant_id": "nanpu",
+   "name": "#4C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "chienshan-u1-4",
+   "plant_id": "chienshan",
+   "name": "#1~#4",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "chienshan-u5-8",
+   "plant_id": "chienshan",
+   "name": "#5~#8",
+   "scope_level": "unit_group",
+   "fuel": "oil",
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "chienshan-u9-12",
+   "plant_id": "chienshan",
+   "name": "#9~#12",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tashan-u1-4",
+   "plant_id": "tashan",
+   "name": "#1~#4",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2022"
+  },
+  {
+   "id": "tashan-u5",
+   "plant_id": "tashan",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2009–2026"
+  },
+  {
+   "id": "tashan-u6-8",
+   "plant_id": "tashan",
+   "name": "#6~#8",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2009–2019"
+  },
+  {
+   "id": "zhushan-u1",
+   "plant_id": "zhushan",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u2",
+   "plant_id": "zhushan",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u3",
+   "plant_id": "zhushan",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u4",
+   "plant_id": "zhushan",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u8",
+   "plant_id": "zhushan",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u9",
+   "plant_id": "zhushan",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u10",
+   "plant_id": "zhushan",
+   "name": "#10",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u11",
+   "plant_id": "zhushan",
+   "name": "#11",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u12",
+   "plant_id": "zhushan",
+   "name": "#12",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "zhushan-u13",
+   "plant_id": "zhushan",
+   "name": "#13",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2016–2026"
+  },
+  {
+   "id": "datan-u7",
+   "plant_id": "datan",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": null,
+   "years_reported": "2018–2022"
+  },
+  {
+   "id": "linkou-u3",
+   "plant_id": "linkou",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "coal",
+   "years_reported": "2019–2026"
+  },
+  {
+   "id": "tashan-u6-7",
+   "plant_id": "tashan",
+   "name": "#6~#7",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2020–2022"
+  },
+  {
+   "id": "tashan-u8",
+   "plant_id": "tashan",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2020–2026"
+  },
+  {
+   "id": "tashan-u9",
+   "plant_id": "tashan",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2020–2026"
+  },
+  {
+   "id": "tashan-u10",
+   "plant_id": "tashan",
+   "name": "#10",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2020–2026"
+  },
+  {
+   "id": "datan-u1c",
+   "plant_id": "datan",
+   "name": "#1C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u2c",
+   "plant_id": "datan",
+   "name": "#2C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u3c",
+   "plant_id": "datan",
+   "name": "#3C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u4c",
+   "plant_id": "datan",
+   "name": "#4C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u5c",
+   "plant_id": "datan",
+   "name": "#5C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u6c",
+   "plant_id": "datan",
+   "name": "#6C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u7c",
+   "plant_id": "datan",
+   "name": "#7C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tunghsiao-u1c",
+   "plant_id": "tunghsiao",
+   "name": "#1C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tunghsiao-u2c",
+   "plant_id": "tunghsiao",
+   "name": "#2C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tunghsiao-u3c",
+   "plant_id": "tunghsiao",
+   "name": "#3C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tunghsiao-u4c",
+   "plant_id": "tunghsiao",
+   "name": "#4C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2025"
+  },
+  {
+   "id": "tunghsiao-u5c",
+   "plant_id": "tunghsiao",
+   "name": "#5C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2025"
+  },
+  {
+   "id": "tunghsiao-u6c",
+   "plant_id": "tunghsiao",
+   "name": "#6C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tunghsiao-u9c",
+   "plant_id": "tunghsiao",
+   "name": "#9C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u1",
+   "plant_id": "chienshan",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u2",
+   "plant_id": "chienshan",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u3",
+   "plant_id": "chienshan",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u4",
+   "plant_id": "chienshan",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u5",
+   "plant_id": "chienshan",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u6",
+   "plant_id": "chienshan",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u7",
+   "plant_id": "chienshan",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u8",
+   "plant_id": "chienshan",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u9",
+   "plant_id": "chienshan",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u10",
+   "plant_id": "chienshan",
+   "name": "#10",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u11",
+   "plant_id": "chienshan",
+   "name": "#11",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "chienshan-u12",
+   "plant_id": "chienshan",
+   "name": "#12",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u1",
+   "plant_id": "tashan",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u2",
+   "plant_id": "tashan",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u3",
+   "plant_id": "tashan",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u4",
+   "plant_id": "tashan",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u6",
+   "plant_id": "tashan",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "tashan-u7",
+   "plant_id": "tashan",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2023–2026"
+  },
+  {
+   "id": "datan-u8c",
+   "plant_id": "datan",
+   "name": "#8C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2024–2026"
+  },
+  {
+   "id": "datan-u9c",
+   "plant_id": "datan",
+   "name": "#9C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2024–2026"
+  },
+  {
+   "id": "taichung-gt1",
+   "plant_id": "taichung",
+   "name": "GT#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-gt2",
+   "plant_id": "taichung",
+   "name": "GT#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-gt3",
+   "plant_id": "taichung",
+   "name": "GT#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-gt4",
+   "plant_id": "taichung",
+   "name": "GT#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-cc1",
+   "plant_id": "taichung",
+   "name": "複循環#1",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-grp-coal",
+   "plant_id": "taichung",
+   "name": "燃煤機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-grp-oil",
+   "plant_id": "taichung",
+   "name": "燃油機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-grp-gas",
+   "plant_id": "taichung",
+   "name": "燃氣機組合計",
+   "scope_level": "unit_group",
+   "fuel": null,
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-grp-excl-oil",
+   "plant_id": "taichung",
+   "name": "合計（不含燃油機組）",
+   "scope_level": "unit_group",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "hsingta-new1c",
+   "plant_id": "hsingta",
+   "name": "新#1C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u1",
+   "plant_id": "xiaxing",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u2",
+   "plant_id": "xiaxing",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u3",
+   "plant_id": "xiaxing",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u4",
+   "plant_id": "xiaxing",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u5",
+   "plant_id": "xiaxing",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "xiaxing-u6",
+   "plant_id": "xiaxing",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u5",
+   "plant_id": "qilin",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u6",
+   "plant_id": "qilin",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u7",
+   "plant_id": "qilin",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u8",
+   "plant_id": "qilin",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u9",
+   "plant_id": "qilin",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qilin-u10",
+   "plant_id": "qilin",
+   "name": "#10",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u1",
+   "plant_id": "dongyin",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u2",
+   "plant_id": "dongyin",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u3",
+   "plant_id": "dongyin",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u5",
+   "plant_id": "dongyin",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u6",
+   "plant_id": "dongyin",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "dongyin-u7",
+   "plant_id": "dongyin",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "juguang-u10-lease",
+   "plant_id": "juguang",
+   "name": "#10（租賃）",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "juguang-u11-lease",
+   "plant_id": "juguang",
+   "name": "#11（租賃）",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "juguang-u5",
+   "plant_id": "juguang",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "juguang-u6",
+   "plant_id": "juguang",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "juguang-u7",
+   "plant_id": "juguang",
+   "name": "#7",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "hujing-u1",
+   "plant_id": "hujing",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "hujing-u2",
+   "plant_id": "hujing",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "wangan-u1",
+   "plant_id": "wangan",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "wangan-u2",
+   "plant_id": "wangan",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "wangan-u3",
+   "plant_id": "wangan",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "wangan-u4",
+   "plant_id": "wangan",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qimei-u1",
+   "plant_id": "qimei",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qimei-u2",
+   "plant_id": "qimei",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qimei-u3",
+   "plant_id": "qimei",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "qimei-u4",
+   "plant_id": "qimei",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u1",
+   "plant_id": "lyudao",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u2",
+   "plant_id": "lyudao",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u5",
+   "plant_id": "lyudao",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u6",
+   "plant_id": "lyudao",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u8",
+   "plant_id": "lyudao",
+   "name": "#8",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lyudao-u9",
+   "plant_id": "lyudao",
+   "name": "#9",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u1",
+   "plant_id": "lanyu",
+   "name": "#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u2",
+   "plant_id": "lanyu",
+   "name": "#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u3",
+   "plant_id": "lanyu",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u4",
+   "plant_id": "lanyu",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u5",
+   "plant_id": "lanyu",
+   "name": "#5",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "lanyu-u6",
+   "plant_id": "lanyu",
+   "name": "#6",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "kuosheng-gas1",
+   "plant_id": "kuosheng",
+   "name": "GAS#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "kuosheng-gas2",
+   "plant_id": "kuosheng",
+   "name": "GAS#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "maanshan-gt1",
+   "plant_id": "maanshan",
+   "name": "GT#1",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "maanshan-gt2",
+   "plant_id": "maanshan",
+   "name": "GT#2",
+   "scope_level": "unit",
+   "fuel": "oil",
+   "years_reported": "2025–2026"
+  },
+  {
+   "id": "taichung-cc2",
+   "plant_id": "taichung",
+   "name": "複循環#2",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2026–2026"
+  },
+  {
+   "id": "hsingta-new2c",
+   "plant_id": "hsingta",
+   "name": "新#2C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2026–2026"
+  },
+  {
+   "id": "hsingta-new3c",
+   "plant_id": "hsingta",
+   "name": "新#3C",
+   "scope_level": "unit",
+   "fuel": "lng",
+   "years_reported": "2026–2026"
+  },
+  {
+   "id": "lyudao-u3",
+   "plant_id": "lyudao",
+   "name": "#3",
+   "scope_level": "unit",
+   "fuel": "diesel",
+   "years_reported": "2026–2026"
+  },
+  {
+   "id": "lyudao-u4",
+   "plant_id": "lyudao",
+   "name": "#4",
+   "scope_level": "unit",
+   "fuel": "diesel",
+   "years_reported": "2026–2026"
+  }
+ ],
+ "pollutants": [
+  {
+   "id": "pm",
+   "name": "粒狀污染物（PM／TSP）",
+   "formula": "PM"
+  },
+  {
+   "id": "pm25",
+   "name": "細懸浮微粒（PM2.5）",
+   "formula": "PM2.5"
+  },
+  {
+   "id": "sox",
+   "name": "硫氧化物（SOx）",
+   "formula": "SOx"
+  },
+  {
+   "id": "nox",
+   "name": "氮氧化物（NOx）",
+   "formula": "NOx"
+  },
+  {
+   "id": "co2e",
+   "name": "溫室氣體（CO₂e）",
+   "formula": "CO₂e"
+  },
+  {
+   "id": "nh3",
+   "name": "氨氣（NH₃）",
+   "formula": "NH₃"
+  },
+  {
+   "id": "hcho",
+   "name": "甲醛（HCHO）",
+   "formula": "HCHO"
+  }
+ ],
+ "fuels": [
+  {
+   "id": "coal",
+   "name": "燃煤"
+  },
+  {
+   "id": "lng",
+   "name": "天然氣（LNG）"
+  },
+  {
+   "id": "oil",
+   "name": "燃油（原表未區分重油／柴油）"
+  },
+  {
+   "id": "heavy_oil",
+   "name": "重油"
+  },
+  {
+   "id": "diesel",
+   "name": "輕油／柴油"
+  },
+  {
+   "id": "hydrogen",
+   "name": "混燒氫氣"
+  }
+ ],
+ "sources": [
+  {
+   "id": "src-emis-98-113",
+   "title": "98–113 年空氣污染物排放濃度與排放量",
+   "file_name": "98-113年 排放濃度與排放量.xlsx",
+   "sha256": "f782de8616886b86295f48b99c0d69d3d259fafc8fa5c3fa36fd1b779bc3fcc1",
+   "sheets_used": [
+    "98全實 (2)",
+    "99全實 (2)",
+    "100全實 (2)",
+    "101全實 (2)",
+    "102全實 (2)",
+    "103全實 (2)",
+    "104全實 (2)",
+    "105全實 (2)",
+    "106全實 (2)",
+    "107全實 (2)",
+    "108全實 (2)",
+    "109全實 (2)",
+    "110全實 (2)",
+    "111全實 (2)",
+    "112全實 (2)",
+    "113全實 (2)"
+   ],
+   "provider": "台電公司內部統計報表",
+   "note": "採各年「全實 (2)」工作表（NOx 排放量與強度未乘 0.69）"
+  },
+  {
+   "id": "src-emis-114",
+   "title": "114 年空氣污染物排放濃度及總排放量年報表（V1150226）",
+   "file_name": "114年 排放濃度與排放量.xlsx",
+   "sha256": "12bcef78401334b3461e44add7b9d40e04963e364da11155d9084355024940a9",
+   "sheets_used": [
+    "114全實"
+   ],
+   "provider": "台電公司內部統計報表",
+   "note": ""
+  },
+  {
+   "id": "src-emis-115q3",
+   "title": "115 年第 3 季空氣污染物排放濃度及總排放量報表（累計，V1151104）",
+   "file_name": "115年空氣污染物排放濃度及總排放量第3季報表(累計).xlsx",
+   "sha256": "f25bb7bc8c3755e49ecf6a0dfe2b5fa087dd757b2513322931775e48d77f2f23",
+   "sheets_used": [
+    "115全實"
+   ],
+   "provider": "台電公司內部統計報表",
+   "note": ""
+  },
+  {
+   "id": "src-coal-104-115",
+   "title": "104~115 年用煤量資料（發-燃）",
+   "file_name": "104~115年用煤量資料(發-燃)更新預估用量1151019.xlsx",
+   "sha256": "8182bafcd4c913efef47967c18439b4339ffcd3254e5f27c5025f9267ef36c61",
+   "sheets_used": [
+    "104-115用煤量(發)"
+   ],
+   "provider": "台電公司內部統計報表",
+   "note": "各廠依地方政府申報基準（到達基／乾基／氣乾基），與公司固濕基不同；原表註明僅供內參"
+  },
+  {
+   "id": "src-gas-104-115",
+   "title": "104~115 年天然氣用量資料（發-燃）",
+   "file_name": "104~115年天然氣用量資料(發-燃)更新預估用量1151019.xlsx",
+   "sha256": "da6ea99f862f0bb3111097a43a36e2cae6770ab3553d33e101032816546f884f",
+   "sheets_used": [
+    "104-115用氣量"
+   ],
+   "provider": "台電公司內部統計報表",
+   "note": ""
+  }
+ ]
 }
