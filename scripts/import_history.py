@@ -52,13 +52,13 @@ PLANTS = {
     "南部": ("nanpu", "南部發電廠", "南部"),
     "大林": ("dalin", "大林發電廠", "南部"),
     "核三": ("maanshan", "第三核能發電廠（備用燃氣渦輪機組）", "南部"),
-    "尖山": ("chienshan", "尖山發電廠", "離島"),
     "塔山": ("tashan", "塔山發電廠", "離島"),
-    "珠山": ("zhushan", "珠山發電廠", "離島"),
     "夏興": ("xiaxing", "夏興發電廠", "離島"),
-    "麒麟": ("qilin", "麒麟發電廠", "離島"),
+    "麒麟": ("qilin", "塔山發電廠麒麟分廠", "離島"),
+    "珠山": ("zhushan", "珠山發電廠", "離島"),
     "東引": ("dongyin", "東引發電廠", "離島"),
     "莒光": ("juguang", "莒光發電廠", "離島"),
+    "尖山": ("chienshan", "尖山發電廠", "離島"),
     "虎井": ("hujing", "虎井發電廠", "離島"),
     "望安": ("wangan", "望安發電廠", "離島"),
     "七美": ("qimei", "七美發電廠", "離島"),
@@ -66,6 +66,33 @@ PLANTS = {
     "蘭嶼": ("lanyu", "蘭嶼發電廠", "離島"),
 }
 PLANT_ORDER = list(PLANTS)
+
+# 離島電廠所在地區（本島電廠沿用北／中／南部）
+AREAS = {
+    "塔山": "金門", "夏興": "金門", "麒麟": "金門",
+    "珠山": "馬祖", "東引": "馬祖", "莒光": "馬祖",
+    "尖山": "澎湖", "虎井": "澎湖", "望安": "澎湖", "七美": "澎湖",
+    "綠島": "臺東", "蘭嶼": "臺東",
+}
+
+# 電廠層級判讀說明（顯示於「收錄電廠」頁）
+PLANT_NOTES = {
+    "林口": "報表以相同編號（#1、#2）記載更新改建前後之機組，跨年度比較時請留意；98 年另列 #7、#8。",
+    "大潭": "111 年以前報表記為 #1～#7，112 年起改記 #1C～#9C；新舊編號是否為同一機組尚待確認，目前分列。",
+    "通霄": "111 年以前報表記為 #1～#6，112 年起改記 #1C～#9C（#4C、#5C 已除役）；新舊編號對應尚待確認，目前分列。",
+    "台中": "114 年起另列燃油 GT#1～#4 與燃氣複循環機組；全廠合計含燃油機組，另有「合計（不含燃油機組）」群組。",
+    "興達": "114 年報表之新#1C（試運轉）整列空白，故 114 年全廠合計未含新機組試運轉期間排放。",
+    "大林": "#3、#4 為燃油機組，資料至 106 年。",
+    "核二": "僅收錄備用燃氣渦輪機組（GAS#1、#2），自 114 年報表起列載。",
+    "核三": "僅收錄備用燃氣渦輪機組（GT#1、#2），自 114 年報表起列載。",
+    "尖山": "111 年以前以機組群組（#1～#4、#5～#8、#9～#12）列報，112 年起改為個別機組。",
+    "塔山": "98–99 年原表註明「原負責人員退休無資料」，以缺值呈現；部分年度以機組群組列報。",
+    "麒麟": "塔山發電廠麒麟分廠。",
+}
+
+# 原表未標燃料別、但可由同廠群組判定者
+UNIT_FUEL_OVERRIDES = {("大林", "#3"): "oil", ("大林", "#4"): "oil"}
+OIL_FAMILY = {"oil", "heavy_oil", "diesel"}
 
 # 同一實體機組在不同年度的寫法差異
 UNIT_ALIASES = {
@@ -604,27 +631,53 @@ def main():
     # ---- catalog
     cat_path = DATA_DIR / "history_catalog.json"
     cat = json.loads(cat_path.read_text(encoding="utf-8"))
-    old = {p["id"]: p for p in cat["plants"]}
     used_plants = {e["plant_id"] for e in b.emissions} | {f["plant_id"] for f in b.fuels}
+    short_of = {v[0]: k for k, v in PLANTS.items()}
+
+    # 機組燃料別：原表有標示者取最常見值；未標示者依覆寫表或同廠單一燃料系推定
+    unit_fuel = {}
+    inferred = set()
+    for uid, u in b.units.items():
+        fk = b.unit_fuels[uid].most_common(1)
+        unit_fuel[uid] = fk[0][0] if fk else None
+    for uid, u in b.units.items():
+        short = short_of[u["plant_id"]]
+        label = uid.split("-", 1)[1]
+        for (pl, lab), fuel in UNIT_FUEL_OVERRIDES.items():
+            if pl == short and unit_slug(lab) == label:
+                unit_fuel[uid] = fuel
+        if unit_fuel[uid] is None and u["scope_level"] == "unit":
+            known = {unit_fuel[x] for x, v in b.units.items() if v["plant_id"] == u["plant_id"] and unit_fuel[x]}
+            fams = {"oil" if k in OIL_FAMILY else k for k in known}
+            if len(fams) == 1:
+                unit_fuel[uid] = known.pop() if len(known) == 1 else "oil"
+                inferred.add(uid)
+
     plants = []
     for short in PLANT_ORDER:
         pid, name, region = PLANTS[short]
         if pid not in used_plants:
             continue
-        unit_fuels = collections.Counter()
-        for uid, c in b.unit_fuels.items():
-            if b.units[uid]["plant_id"] == pid:
-                unit_fuels.update(c)
-        kinds = {k for k in unit_fuels}
-        primary = old.get(pid, {}).get("fuel_primary") or (
-            "mixed" if len(kinds) > 1 else (next(iter(kinds)) if kinds else None))
-        plants.append({"id": pid, "name": old.get(pid, {}).get("name", name), "short_name": short,
-                       "region": region, "fuel_primary": primary})
+        kinds = {unit_fuel[u] for u in b.units if b.units[u]["plant_id"] == pid and unit_fuel[u]}
+        kinds |= {f["fuel_id"] for f in b.fuels if f["plant_id"] == pid}
+        fams = {"oil" if k in OIL_FAMILY else k for k in kinds}
+        if len(fams) > 1:
+            primary = "mixed"
+        elif fams == {"oil"}:
+            specific = kinds - {"oil"}
+            primary = specific.pop() if len(specific) == 1 else "oil"
+        else:
+            primary = next(iter(fams)) if fams else None
+        order = ["coal", "lng", "heavy_oil", "oil", "diesel"]
+        plants.append({"id": pid, "name": name, "short_name": short, "region": region,
+                       "area": AREAS.get(short, region), "fuel_primary": primary,
+                       "fuels": [k for k in order if k in kinds],
+                       **({"note": PLANT_NOTES[short]} if short in PLANT_NOTES else {})})
     units = []
     for uid, u in b.units.items():
         ys = sorted(b.unit_years[uid])
-        fk = b.unit_fuels[uid].most_common(1)
-        units.append({**u, "fuel": fk[0][0] if fk else None,
+        units.append({**u, "fuel": unit_fuel[uid],
+                      **({"fuel_inferred": True} if uid in inferred else {}),
                       "years_reported": f"{ys[0]}–{ys[-1]}" if ys else None})
     fuel_ids = {f["id"] for f in cat["fuels"]}
     if "oil" not in fuel_ids:

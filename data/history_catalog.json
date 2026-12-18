@@ -7,154 +7,275 @@
    "name": "林口發電廠",
    "short_name": "林口",
    "region": "北部",
-   "fuel_primary": "coal"
+   "area": "北部",
+   "fuel_primary": "coal",
+   "fuels": [
+    "coal"
+   ],
+   "note": "報表以相同編號（#1、#2）記載更新改建前後之機組，跨年度比較時請留意；98 年另列 #7、#8。"
   },
   {
    "id": "datan",
    "name": "大潭發電廠",
    "short_name": "大潭",
    "region": "北部",
-   "fuel_primary": "lng"
+   "area": "北部",
+   "fuel_primary": "lng",
+   "fuels": [
+    "lng"
+   ],
+   "note": "111 年以前報表記為 #1～#7，112 年起改記 #1C～#9C；新舊編號是否為同一機組尚待確認，目前分列。"
   },
   {
    "id": "hsiehho",
    "name": "協和發電廠",
    "short_name": "協和",
    "region": "北部",
-   "fuel_primary": "heavy_oil"
+   "area": "北部",
+   "fuel_primary": "heavy_oil",
+   "fuels": [
+    "heavy_oil",
+    "oil"
+   ]
   },
   {
    "id": "kuosheng",
    "name": "第二核能發電廠（備用燃氣渦輪機組）",
    "short_name": "核二",
    "region": "北部",
-   "fuel_primary": "mixed"
+   "area": "北部",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ],
+   "note": "僅收錄備用燃氣渦輪機組（GAS#1、#2），自 114 年報表起列載。"
   },
   {
    "id": "tunghsiao",
    "name": "通霄發電廠",
    "short_name": "通霄",
    "region": "中部",
-   "fuel_primary": "lng"
+   "area": "中部",
+   "fuel_primary": "lng",
+   "fuels": [
+    "lng"
+   ],
+   "note": "111 年以前報表記為 #1～#6，112 年起改記 #1C～#9C（#4C、#5C 已除役）；新舊編號對應尚待確認，目前分列。"
   },
   {
    "id": "taichung",
    "name": "台中發電廠",
    "short_name": "台中",
    "region": "中部",
-   "fuel_primary": "coal"
+   "area": "中部",
+   "fuel_primary": "mixed",
+   "fuels": [
+    "coal",
+    "lng",
+    "oil",
+    "diesel"
+   ],
+   "note": "114 年起另列燃油 GT#1～#4 與燃氣複循環機組；全廠合計含燃油機組，另有「合計（不含燃油機組）」群組。"
   },
   {
    "id": "hsingta",
    "name": "興達發電廠",
    "short_name": "興達",
    "region": "南部",
-   "fuel_primary": "mixed"
+   "area": "南部",
+   "fuel_primary": "mixed",
+   "fuels": [
+    "coal",
+    "lng"
+   ],
+   "note": "114 年報表之新#1C（試運轉）整列空白，故 114 年全廠合計未含新機組試運轉期間排放。"
   },
   {
    "id": "nanpu",
    "name": "南部發電廠",
    "short_name": "南部",
    "region": "南部",
-   "fuel_primary": "lng"
+   "area": "南部",
+   "fuel_primary": "lng",
+   "fuels": [
+    "lng"
+   ]
   },
   {
    "id": "dalin",
    "name": "大林發電廠",
    "short_name": "大林",
    "region": "南部",
-   "fuel_primary": "mixed"
+   "area": "南部",
+   "fuel_primary": "mixed",
+   "fuels": [
+    "coal",
+    "lng",
+    "oil"
+   ],
+   "note": "#3、#4 為燃油機組，資料至 106 年。"
   },
   {
    "id": "maanshan",
    "name": "第三核能發電廠（備用燃氣渦輪機組）",
    "short_name": "核三",
    "region": "南部",
-   "fuel_primary": "mixed"
-  },
-  {
-   "id": "chienshan",
-   "name": "尖山發電廠",
-   "short_name": "尖山",
-   "region": "離島",
-   "fuel_primary": "heavy_oil"
+   "area": "南部",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ],
+   "note": "僅收錄備用燃氣渦輪機組（GT#1、#2），自 114 年報表起列載。"
   },
   {
    "id": "tashan",
    "name": "塔山發電廠",
    "short_name": "塔山",
    "region": "離島",
-   "fuel_primary": "heavy_oil"
-  },
-  {
-   "id": "zhushan",
-   "name": "珠山發電廠",
-   "short_name": "珠山",
-   "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "金門",
+   "fuel_primary": "heavy_oil",
+   "fuels": [
+    "heavy_oil",
+    "oil"
+   ],
+   "note": "98–99 年原表註明「原負責人員退休無資料」，以缺值呈現；部分年度以機組群組列報。"
   },
   {
    "id": "xiaxing",
    "name": "夏興發電廠",
    "short_name": "夏興",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "金門",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "qilin",
-   "name": "麒麟發電廠",
+   "name": "塔山發電廠麒麟分廠",
    "short_name": "麒麟",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "金門",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ],
+   "note": "塔山發電廠麒麟分廠。"
+  },
+  {
+   "id": "zhushan",
+   "name": "珠山發電廠",
+   "short_name": "珠山",
+   "region": "離島",
+   "area": "馬祖",
+   "fuel_primary": "oil",
+   "fuels": [
+    "heavy_oil",
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "dongyin",
    "name": "東引發電廠",
    "short_name": "東引",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "馬祖",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "juguang",
    "name": "莒光發電廠",
    "short_name": "莒光",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "馬祖",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
+  },
+  {
+   "id": "chienshan",
+   "name": "尖山發電廠",
+   "short_name": "尖山",
+   "region": "離島",
+   "area": "澎湖",
+   "fuel_primary": "heavy_oil",
+   "fuels": [
+    "heavy_oil",
+    "oil"
+   ],
+   "note": "111 年以前以機組群組（#1～#4、#5～#8、#9～#12）列報，112 年起改為個別機組。"
   },
   {
    "id": "hujing",
    "name": "虎井發電廠",
    "short_name": "虎井",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "澎湖",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "wangan",
    "name": "望安發電廠",
    "short_name": "望安",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "澎湖",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "qimei",
    "name": "七美發電廠",
    "short_name": "七美",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "澎湖",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "lyudao",
    "name": "綠島發電廠",
    "short_name": "綠島",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "臺東",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   },
   {
    "id": "lanyu",
    "name": "蘭嶼發電廠",
    "short_name": "蘭嶼",
    "region": "離島",
-   "fuel_primary": "mixed"
+   "area": "臺東",
+   "fuel_primary": "diesel",
+   "fuels": [
+    "oil",
+    "diesel"
+   ]
   }
  ],
  "units": [
@@ -163,7 +284,8 @@
    "plant_id": "datan",
    "name": "#1",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -171,7 +293,8 @@
    "plant_id": "datan",
    "name": "#2",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -179,7 +302,8 @@
    "plant_id": "datan",
    "name": "#3",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -195,7 +319,8 @@
    "plant_id": "datan",
    "name": "#5",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -203,7 +328,8 @@
    "plant_id": "datan",
    "name": "#6",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -211,7 +337,8 @@
    "plant_id": "hsiehho",
    "name": "#1",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "oil",
+   "fuel_inferred": true,
    "years_reported": "2009–2019"
   },
   {
@@ -219,7 +346,8 @@
    "plant_id": "hsiehho",
    "name": "#2",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "oil",
+   "fuel_inferred": true,
    "years_reported": "2009–2019"
   },
   {
@@ -259,7 +387,8 @@
    "plant_id": "linkou",
    "name": "#7",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "coal",
+   "fuel_inferred": true,
    "years_reported": "2009–2009"
   },
   {
@@ -267,7 +396,8 @@
    "plant_id": "linkou",
    "name": "#8",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "coal",
+   "fuel_inferred": true,
    "years_reported": "2009–2009"
   },
   {
@@ -275,7 +405,8 @@
    "plant_id": "tunghsiao",
    "name": "#1",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -283,7 +414,8 @@
    "plant_id": "tunghsiao",
    "name": "#2",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -291,7 +423,8 @@
    "plant_id": "tunghsiao",
    "name": "#3",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -307,7 +440,8 @@
    "plant_id": "tunghsiao",
    "name": "#5",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -315,7 +449,8 @@
    "plant_id": "tunghsiao",
    "name": "#6",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2009–2022"
   },
   {
@@ -515,7 +650,7 @@
    "plant_id": "dalin",
    "name": "#4",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "oil",
    "years_reported": "2009–2017"
   },
   {
@@ -723,7 +858,8 @@
    "plant_id": "datan",
    "name": "#7",
    "scope_level": "unit",
-   "fuel": null,
+   "fuel": "lng",
+   "fuel_inferred": true,
    "years_reported": "2018–2022"
   },
   {

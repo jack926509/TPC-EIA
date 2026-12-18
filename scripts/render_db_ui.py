@@ -160,9 +160,52 @@ DB_CSS = """
   .db-table th{background:#293c49;color:#fff;padding:11px 12px;text-align:left;font-weight:700;white-space:nowrap}
   body[data-theme="history"] .db-table th{background:#1e3a5f}
   body[data-theme="history"] #mainContent{width:100%;min-width:0}
-  #ws-history-emissions,#ws-history-fuels,#ws-history-emissions .db-card,#ws-history-fuels .db-card,#emContent,#fuelContent{min-width:0;max-width:100%}
+  #ws-history-emissions,#ws-history-fuels,#ws-history-plants,#ws-history-emissions .db-card,#ws-history-fuels .db-card,#emContent,#fuelContent{min-width:0;max-width:100%}
   #emContent .tbl-scroll,#fuelContent .tbl-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .db-table.pivot th{color:#fff}
+  .pivot-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px;color:var(--ink-soft);font-size:12.5px}
+  .pivot-legend b{display:inline-block;min-width:22px;padding:0 4px;margin-right:4px;border-radius:4px;background:#eef2f6;color:#1e3a5f;text-align:center}
+  .pivot-legend b.lg-partial{background:#fff4d6;color:#7a5a00}
+  .pivot-legend b.lg-note{text-decoration:underline dotted #8a9aab;text-underline-offset:3px;background:transparent}
+  .pivot-legend .lg-tip{margin-left:auto;font-weight:600;color:#1e3a5f}
+  .db-table.pivot td.partial{background:#fffaf0}
+  .db-table.pivot th.partial{background:#7a5a00}
+  .db-table.pivot tr.row-first td{border-top:2px solid #cfd8e3}
+  .area-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .area-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+  .area-chip span{font-size:12px;color:var(--ink-soft);font-weight:700}
+  .area-chip.on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+  .area-chip.on span{color:#cfdcec}
+  .inv-area{display:flex;align-items:baseline;gap:8px;margin:22px 0 10px;font-size:17px;color:#1e3a5f}
+  .inv-area small{font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .inv-card{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .inv-card header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .inv-card h4{margin:0;font-size:16px;color:var(--ink)}
+  .fuel-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+  .fuel-tag{padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#eef2f6;color:#1e3a5f;white-space:nowrap}
+  .fuel-tag.f-coal{background:#ece8e3;color:#4a3f35}
+  .fuel-tag.f-lng{background:#e3f0f4;color:#1f5866}
+  .fuel-tag.f-heavy_oil,.fuel-tag.f-oil,.fuel-tag.f-diesel{background:#f5ecdf;color:#7a4f16}
+  .inv-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+  .inv-meta div{padding:8px;border-radius:8px;background:#f5f7f9}
+  .inv-meta dt{font-size:11.5px;color:var(--ink-soft)}
+  .inv-meta dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px}
+  .inv-units summary{cursor:pointer;font-size:13px;font-weight:700;color:#1e3a5f}
+  .inv-units table{width:100%;margin-top:6px;border-collapse:collapse;font-size:12.5px}
+  .inv-units th,.inv-units td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+  .inv-units td.num{font-variant-numeric:tabular-nums}
+  .inv-units small{margin-left:4px;padding:0 4px;border-radius:4px;background:#fff4d6;color:#7a5a00;font-size:10.5px}
+  .inv-note{margin:0;padding:8px 10px;border-left:3px solid #c9a227;background:#fffaf0;font-size:12.5px;line-height:1.6;color:#4d4325}
+  .inv-actions{display:flex;gap:8px;margin-top:auto}
+  .inv-actions button{flex:1;min-height:38px;border:1px solid #1e3a5f;border-radius:8px;background:#fff;color:#1e3a5f;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .inv-actions button:hover{background:#1e3a5f;color:#fff}
+  .inv-meta dd{white-space:nowrap}
+  @media (max-width:640px){
+    .pivot-legend .lg-tip{margin-left:0} .inv-grid{grid-template-columns:1fr}
+    #ws-history-emissions .db-kpis,#ws-history-fuels .db-kpis,#ws-history-plants .db-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #ws-history-emissions .db-kpi .v,#ws-history-fuels .db-kpi .v,#ws-history-plants .db-kpi .v{font-size:18px}
+  }
   .pivot-hint{margin:4px 0 12px;color:var(--ink-soft);font-size:13px}
   .pivot-title{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font-size:16px;color:#1e3a5f}
   .pivot-title span{font-size:12.5px;font-weight:600;color:var(--ink-soft)}
@@ -261,6 +304,20 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         "emissions": len(hist["emissions"]),
         "fuels": len(hist["fuels"]),
     }
+    _plants = hist["catalog"]["plants"]
+    _units = [u for u in hist["catalog"]["units"] if u.get("scope_level") == "unit"]
+    _em_years = sorted({r["year_ad"] for r in hist["emissions"]}) or [0]
+    _fu_years = sorted({r["year_ad"] for r in hist["fuels"]}) or [0]
+    _partial = sorted({r["year_ad"] for r in hist["emissions"] + hist["fuels"] if r.get("period_type") != "year"})
+    hist_info = {
+        "main": sum(1 for p in _plants if p.get("region") != "離島"),
+        "island": sum(1 for p in _plants if p.get("region") == "離島"),
+        "units": len(_units),
+        "em_range": f"{_em_years[0] - 1911}–{_em_years[-1] - 1911}",
+        "fu_range": f"{_fu_years[0] - 1911}–{_fu_years[-1] - 1911}",
+        "partial": "、".join(f"{y - 1911} 年" for y in _partial) or "無",
+        "fuel_kinds": len({r["fuel_id"] for r in hist["fuels"]}),
+    }
     embedded_json = serialize_db_json(_compact_history(bundle))
 
     return f'''<section class="ws-panel" id="ws-eia-overview" role="tabpanel" aria-labelledby="ptab-overview">
@@ -332,14 +389,14 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
 
 <section class="ws-panel" id="ws-history-emissions" role="tabpanel" aria-labelledby="htab-emissions" hidden>
   <header class="db-hero">
-    <div class="hero-kicker">歷年資料（獨立於環評 · 涵蓋全公司各電廠）</div>
+    <div class="hero-kicker">歷年資料 · 內部空氣污染物年報表</div>
     <h1>歷年空氣污染物排放量、濃度及排放強度</h1>
-    <p class="hero-subtitle">本區採獨立電廠與機組主檔（<code>data/history_catalog.json</code>），與環評資料完全分開管理；可自由擴充全台各電廠及個別機組之歷年排放量、平均濃度與排放強度。</p>
+    <p class="hero-subtitle">彙整各電廠與機組之粒狀污染物、硫氧化物、氮氧化物實際排放，民國 {hist_info["em_range"]} 年（{hist_info["partial"]}為 1–9 月累計）。NOx 採未乘 0.69 之數值；與環評資料分開管理、互不混用。</p>
     <div class="db-kpis">
-      <div class="db-kpi"><div class="v">{hist_counts["plants"]} 座</div><div class="l">已登錄歷年電廠主檔（可隨時擴充）</div></div>
-      <div class="db-kpi"><div class="v">{hist_counts["units"]} 部</div><div class="l">已登錄個別機組（隨匯入自動新增）</div></div>
-      <div class="db-kpi"><div class="v">{hist_counts["emissions"]} 筆</div><div class="l">已匯入歷年空氣污染物紀錄</div></div>
-      <div class="db-kpi"><div class="v">3 類指標</div><div class="l">排放量、排放濃度、排放強度</div></div>
+      <div class="db-kpi"><div class="v">{hist_counts["plants"]} 座</div><div class="l">電廠（本島 {hist_info["main"]}、離島 {hist_info["island"]}）</div></div>
+      <div class="db-kpi"><div class="v">{hist_info["units"]} 部</div><div class="l">個別機組（另含機組群組合計）</div></div>
+      <div class="db-kpi"><div class="v">民國 {hist_info["em_range"]}</div><div class="l">涵蓋年度</div></div>
+      <div class="db-kpi"><div class="v">{hist_counts["emissions"]:,} 筆</div><div class="l">排放量、濃度、排放強度紀錄</div></div>
     </div>
   </header>
 
@@ -368,14 +425,11 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         <select id="emPollutantFilter"></select>
       </div>
       <div class="f-field">
-        <label for="emBasisFilter">統計方式</label>
-        <select id="emBasisFilter">
-          <option value="ALL">全部來源</option>
-          <option value="cems">CEMS 連續自動監測</option>
-          <option value="stack_test">定期檢測</option>
-          <option value="fee_declaration">空污費申報</option>
-          <option value="sustainability_report">永續報告書</option>
-          <option value="internal_report">內部統計報表</option>
+        <label for="emRangeFilter">年度範圍</label>
+        <select id="emRangeFilter">
+          <option value="ALL">全部年度</option>
+          <option value="10">近 10 年</option>
+          <option value="5">近 5 年</option>
         </select>
       </div>
     </div>
@@ -385,14 +439,14 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
 
 <section class="ws-panel" id="ws-history-fuels" role="tabpanel" aria-labelledby="htab-fuels" hidden>
   <header class="db-hero">
-    <div class="hero-kicker">歷年資料（獨立於環評 · 涵蓋全公司各電廠）</div>
+    <div class="hero-kicker">歷年資料 · 用煤量、天然氣用量與機組燃料統計</div>
     <h1>歷年燃料使用量（各電廠及機組）</h1>
-    <p class="hero-subtitle">本區採獨立電廠與機組主檔（<code>data/history_catalog.json</code>），與環評資料完全分開管理；依區域、電廠、個別機組及燃料種類查詢歷年燃煤、天然氣、重油、輕油等實際用量。</p>
+    <p class="hero-subtitle">全廠燃煤與天然氣用量自民國 104 年起；個別機組燃料使用量自 114 年報表起。各廠燃煤依向地方政府申報之基準（到達基、乾基、氣乾基）呈現，原表註明僅供內參，跨廠加總前請先確認基準。</p>
     <div class="db-kpis">
-      <div class="db-kpi"><div class="v">{hist_counts["plants"]} 座</div><div class="l">已登錄歷年電廠主檔（可隨時擴充）</div></div>
-      <div class="db-kpi"><div class="v">{hist_counts["units"]} 部</div><div class="l">已登錄個別機組</div></div>
-      <div class="db-kpi"><div class="v">{hist_counts["fuels"]} 筆</div><div class="l">已匯入歷年燃料使用量紀錄</div></div>
-      <div class="db-kpi"><div class="v">5 類燃料</div><div class="l">燃煤、天然氣、重油、輕油、混燒氫氣</div></div>
+      <div class="db-kpi"><div class="v">{hist_counts["plants"]} 座</div><div class="l">電廠（本島 {hist_info["main"]}、離島 {hist_info["island"]}）</div></div>
+      <div class="db-kpi"><div class="v">{hist_info["fuel_kinds"]} 類</div><div class="l">燃料別（燃煤、天然氣、重油、柴油等）</div></div>
+      <div class="db-kpi"><div class="v">民國 {hist_info["fu_range"]}</div><div class="l">涵蓋年度</div></div>
+      <div class="db-kpi"><div class="v">{hist_counts["fuels"]:,} 筆</div><div class="l">燃料使用量紀錄</div></div>
     </div>
   </header>
 
@@ -421,16 +475,32 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         <select id="fuelTypeFilter"></select>
       </div>
       <div class="f-field">
-        <label for="fuelBasisFilter">資料來源類型</label>
-        <select id="fuelBasisFilter">
-          <option value="ALL">全部來源</option>
-          <option value="internal_report">內部統計報表</option>
-          <option value="sustainability_report">永續報告書</option>
-          <option value="energy_admin">能源署公開統計</option>
+        <label for="fuelRangeFilter">年度範圍</label>
+        <select id="fuelRangeFilter">
+          <option value="ALL">全部年度</option>
+          <option value="10">近 10 年</option>
+          <option value="5">近 5 年</option>
         </select>
       </div>
     </div>
     <div id="fuelContent"></div>
+  </div>
+</section>
+<section class="ws-panel" id="ws-history-plants" role="tabpanel" aria-labelledby="htab-plants" hidden>
+  <header class="db-hero">
+    <div class="hero-kicker">歷年資料 · 收錄範圍</div>
+    <h1>收錄電廠與機組</h1>
+    <p class="hero-subtitle">列出歷年資料已收錄之電廠、機組、燃料別與資料年度，以及各廠之判讀注意事項。點選「看排放」或「看燃料」可直接帶入該廠查詢。</p>
+    <div class="db-kpis">
+      <div class="db-kpi"><div class="v">{hist_info["main"]} 座</div><div class="l">本島電廠（北、中、南部）</div></div>
+      <div class="db-kpi"><div class="v">{hist_info["island"]} 座</div><div class="l">離島電廠（金門、馬祖、澎湖、臺東）</div></div>
+      <div class="db-kpi"><div class="v">{hist_info["units"]} 部</div><div class="l">個別機組</div></div>
+      <div class="db-kpi"><div class="v">民國 {hist_info["em_range"]}</div><div class="l">排放資料年度</div></div>
+    </div>
+  </header>
+  <div class="db-card">
+    <div class="area-chips" id="plantAreaChips" role="group" aria-label="依地區篩選電廠"></div>
+    <div id="plantInventory"></div>
   </div>
 </section>
 <script id="tpcDbData" type="application/json">{embedded_json}</script>'''
@@ -665,12 +735,15 @@ DB_SCRIPT = """
     }
     svg += '<text x="'+padL+'" y="15" font-size="11.5" font-weight="700" fill="#1e3a5f">單位：'+esc(unitLabel)+'</text>';
 
-    if(points.length>1){
-      svg += '<polyline fill="none" stroke="#1e3a5f" stroke-width="2.5" points="'+points.map((p,i)=>xPos(i).toFixed(1)+','+yPos(p.value).toFixed(1)).join(' ')+'"/>';
+    const full = points.map((p,i)=>[p,i]).filter(([p])=>!p.partial);
+    if(full.length>1){
+      svg += '<polyline fill="none" stroke="#1e3a5f" stroke-width="2.5" points="'+full.map(([p,i])=>xPos(i).toFixed(1)+','+yPos(p.value).toFixed(1)).join(' ')+'"/>';
     }
     points.forEach((p,i)=>{
       const cx = xPos(i), cy = yPos(p.value);
-      svg += '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#1e3a5f" stroke="#fff" stroke-width="2"/>';
+      svg += p.partial
+        ? '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#fff" stroke="#1e3a5f" stroke-width="2" stroke-dasharray="2 2"><title>部分年度累計，未與全年數值相連</title></circle>'
+        : '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#1e3a5f" stroke="#fff" stroke-width="2"/>';
       svg += '<text x="'+cx.toFixed(1)+'" y="'+(cy-10).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#15222c">'+esc(p.display)+'</text>';
       svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+18)+'" text-anchor="middle" font-size="11.5" fill="#3d4d5a">'+esc(p.label)+'</text>';
       svg += '<text x="'+cx.toFixed(1)+'" y="'+(H-padB+33)+'" text-anchor="middle" font-size="10.5" fill="#7a8895">'+esc(p.subLabel||'')+'</text>';
@@ -735,26 +808,38 @@ DB_SCRIPT = """
       });
       html += '<h3 class="pivot-title">'+esc(itemLabelFn(list[0]))+'<span>單位：'+esc(list[0].unit)+'</span></h3>';
       html += '<div class="tbl-scroll"><table class="db-table pivot"><thead><tr><th class="sticky">電廠</th><th class="sticky2">機組／層級</th>';
-      cols.forEach(c=>{ const h=periodHead(periods.get(c)); html += '<th class="num" title="西元 '+h.sub+'">'+h.top+'</th>'; });
+      cols.forEach(c=>{ const pr=periods.get(c), h=periodHead(pr); html += '<th class="num'+(pr.period_type!=='year'?' partial':'')+'" title="西元 '+h.sub+(pr.period_type!=='year'?'（部分年度累計）':'')+'">'+h.top+'</th>'; });
       html += '</tr></thead><tbody>';
+      let prevPlant = null;
+      const perPlant = {};
+      keys.forEach(k=>{ const pid=k.split('|')[0]; perPlant[pid]=(perPlant[pid]||0)+1; });
       keys.forEach(k=>{
         const rs = series.get(k);
         const byP = Object.fromEntries(rs.map(r=>[periodKey(r), r]));
         const pl = histPlantMap[rs[0].plant_id]||{};
-        html += '<tr'+(rs[0].unit_id==='ALL'?' class="row-total"':'')+'><td class="sticky">'+esc(pl.short_name||rs[0].plant_id)+'</td><td class="sticky2">'+esc(histUnitLabel(rs[0]))+'</td>'
-          + cols.map(c=>cellHtml(byP[c])).join('') + '</tr>';
+        const first = rs[0].plant_id!==prevPlant; prevPlant = rs[0].plant_id;
+        const cls = [rs[0].unit_id==='ALL'?'row-total':'', (first && perPlant[rs[0].plant_id]>1)?'row-first':''].filter(Boolean).join(' ');
+        html += '<tr'+(cls?' class="'+cls+'"':'')+'><td class="sticky">'+(first?esc(pl.short_name||rs[0].plant_id):'')+'</td><td class="sticky2">'+esc(histUnitLabel(rs[0]))+'</td>'
+          + cols.map(c=>{ const pr=periods.get(c); return cellHtml(byP[c]).replace('<td class="', pr.period_type!=='year'?'<td class="partial ':'<td class="'); }).join('') + '</tr>';
       });
       html += '</tbody></table></div>';
     });
-    return '<p class="pivot-hint">欄位為民國年（滑鼠停留可看西元年、備註與來源工作表）；「·」表示該年度原表未列。選擇單一電廠、機組與項目即可顯示趨勢圖。</p>' + html;
+    return '<div class="pivot-legend"><span><b>98</b> 欄位為民國年</span><span><b class="lg-partial">115</b> 部分年度累計</span><span><b>·</b> 原表未列</span><span><b>≈</b> 估算值</span><span><b class="lg-note">12.3</b> 有備註（滑鼠停留或長按查看）</span><span class="lg-tip">選擇單一電廠、機組與項目即顯示趨勢圖</span></div>' + html;
   }
   function seriesPoints(rows){
     return rows.filter(r=>typeof r.value_numeric==='number').sort((a,b)=>periodKey(a)-periodKey(b)).map(r=>({
       label: String(r.year_ad-1911) + (r.period_type==='quarter'?'(1–'+(r.period_value*3)+'月)':''),
       subLabel: String(r.year_ad),
       value: r.value_numeric,
-      display: r.value_display
+      display: r.value_display,
+      partial: r.period_type!=='year'
     }));
+  }
+  /* 年度範圍篩選：以資料最新年度往回推 N 年 */
+  function inRange(rows, val){
+    if(val==='ALL' || !rows.length) return rows;
+    const maxY = Math.max(...rows.map(r=>r.year_ad));
+    return rows.filter(r=>r.year_ad > maxY - Number(val));
   }
   function emptyState(title, body, regionVal){
     return '<div class="empty-state"><h3>'+esc(title)+'</h3><p>'+body+'</p>'
@@ -768,10 +853,10 @@ DB_SCRIPT = """
     const plantId = document.getElementById('emPlantFilter').value;
     const unitId = document.getElementById('emScopeFilter').value;
     const polId = document.getElementById('emPollutantFilter').value;
-    const basis = document.getElementById('emBasisFilter').value;
+    const range = document.getElementById('emRangeFilter').value;
     const metricLabelMap = {emission_ton:'年排放量', concentration:'平均排放濃度', intensity:'單位排放量（排放強度）'};
 
-    const rows = HIST_DB.emissions.filter(r=>{
+    let rows = HIST_DB.emissions.filter(r=>{
       if(r.metric!==curEmMetric) return false;
       const pl = histPlantMap[r.plant_id] || {};
       if(regionVal!=='ALL' && pl.region!==regionVal) return false;
@@ -780,9 +865,9 @@ DB_SCRIPT = """
       else if(unitId==='UNITS'){ if(r.unit_id==='ALL') return false; }
       else if(r.unit_id!==unitId) return false;
       if(polId!=='ALL' && r.pollutant_id!==polId) return false;
-      if(basis!=='ALL' && r.basis!==basis) return false;
       return true;
     });
+    rows = inRange(rows, range);
 
     const container = document.getElementById('emContent');
     if(!rows.length){
@@ -826,9 +911,9 @@ DB_SCRIPT = """
     const plantId = document.getElementById('fuelPlantFilter').value;
     const unitId = document.getElementById('fuelUnitFilter').value;
     const fuelId = document.getElementById('fuelTypeFilter').value;
-    const basis = document.getElementById('fuelBasisFilter').value;
+    const range = document.getElementById('fuelRangeFilter').value;
 
-    const rows = HIST_DB.fuels.filter(r=>{
+    let rows = HIST_DB.fuels.filter(r=>{
       if(curFuelScope==='plant' && r.scope_level!=='plant') return false;
       if(curFuelScope==='unit' && r.scope_level==='plant') return false;
       const pl = histPlantMap[r.plant_id] || {};
@@ -836,9 +921,9 @@ DB_SCRIPT = """
       if(plantId!=='ALL' && r.plant_id!==plantId) return false;
       if(unitId!=='ALL' && r.unit_id!==unitId) return false;
       if(fuelId!=='ALL' && r.fuel_id!==fuelId) return false;
-      if(basis!=='ALL' && r.basis!==basis) return false;
       return true;
     });
+    rows = inRange(rows, range);
 
     const container = document.getElementById('fuelContent');
     if(!rows.length){
@@ -874,6 +959,70 @@ DB_SCRIPT = """
     });
     html += '</tbody></table></div>';
     container.innerHTML = html;
+  }
+
+  /* ---- 收錄電廠與機組 ---- */
+  const FUEL_SHORT = {coal:'燃煤', lng:'天然氣', heavy_oil:'重油', oil:'燃油', diesel:'柴油', hydrogen:'氫氣', mixed:'混燒'};
+  const AREA_ORDER = ['北部','中部','南部','金門','馬祖','澎湖','臺東'];
+  let curPlantArea = 'ALL';
+  function rocRange(years){
+    if(!years.length) return '—';
+    const a = Math.min(...years)-1911, b = Math.max(...years)-1911;
+    return a===b ? String(a) : a+'–'+b;
+  }
+  function plantCoverage(){
+    const cov = {};
+    const add = (r,k)=>{ (cov[r.plant_id] = cov[r.plant_id] || {em:new Set(), fu:new Set(), uem:new Map()}); cov[r.plant_id][k].add(r.year_ad); };
+    HIST_DB.emissions.forEach(r=>{
+      add(r,'em');
+      if(r.unit_id!=='ALL'){ const m=cov[r.plant_id].uem; if(!m.has(r.unit_id)) m.set(r.unit_id,new Set()); m.get(r.unit_id).add(r.year_ad); }
+    });
+    HIST_DB.fuels.forEach(r=>add(r,'fu'));
+    return cov;
+  }
+  let PLANT_COV = null;
+  function renderPlantInventory(){
+    PLANT_COV = PLANT_COV || plantCoverage();
+    const plants = HIST_DB.catalog.plants;
+    const areas = AREA_ORDER.filter(a=>plants.some(p=>(p.area||p.region)===a));
+    document.getElementById('plantAreaChips').innerHTML =
+      ['ALL'].concat(areas).map(a=>{
+        const n = a==='ALL' ? plants.length : plants.filter(p=>(p.area||p.region)===a).length;
+        return '<button type="button" class="area-chip'+(a===curPlantArea?' on':'')+'" data-area="'+esc(a)+'" aria-pressed="'+(a===curPlantArea)+'">'+(a==='ALL'?'全部':esc(a))+'<span>'+n+'</span></button>';
+      }).join('');
+    let html = '';
+    areas.filter(a=>curPlantArea==='ALL'||a===curPlantArea).forEach(a=>{
+      const list = plants.filter(p=>(p.area||p.region)===a);
+      html += '<h3 class="inv-area">'+esc(a)+(['金門','馬祖','澎湖','臺東'].includes(a)?'<small>離島</small>':'')+'</h3><div class="inv-grid">';
+      list.forEach(p=>{
+        const c = PLANT_COV[p.id] || {em:new Set(), fu:new Set(), uem:new Map()};
+        const units = HIST_DB.catalog.units.filter(u=>u.plant_id===p.id && u.scope_level==='unit');
+        const fuels = (p.fuels||[]).map(f=>'<span class="fuel-tag f-'+esc(f)+'">'+esc(FUEL_SHORT[f]||f)+'</span>').join('');
+        html += '<article class="inv-card">'
+          + '<header><h4>'+esc(p.name)+'</h4><div class="fuel-tags">'+fuels+'</div></header>'
+          + '<dl class="inv-meta"><div><dt>排放（民國年）</dt><dd>'+rocRange([...c.em])+'</dd></div>'
+          + '<div><dt>燃料（民國年）</dt><dd>'+(c.fu.size?rocRange([...c.fu]):'—')+'</dd></div>'
+          + '<div><dt>機組</dt><dd>'+units.length+' 部</dd></div></dl>'
+          + '<details class="inv-units"><summary>機組清單</summary><table><thead><tr><th>機組</th><th>燃料</th><th>資料年度</th></tr></thead><tbody>'
+          + units.map(u=>'<tr><td>'+esc(u.name)+'</td><td>'+esc(FUEL_SHORT[u.fuel]||'—')+(u.fuel_inferred?'<small title="原表未標示，依同廠機組推定">推定</small>':'')+'</td><td class="num">'+rocRange([...(c.uem.get(u.id)||[])])+'</td></tr>').join('')
+          + '</tbody></table></details>'
+          + (p.note?'<p class="inv-note">'+esc(p.note)+'</p>':'')
+          + '<div class="inv-actions"><button type="button" data-goto="emissions" data-plant="'+esc(p.id)+'">看排放</button>'
+          + (c.fu.size?'<button type="button" data-goto="fuels" data-plant="'+esc(p.id)+'">看燃料</button>':'')+'</div>'
+          + '</article>';
+      });
+      html += '</div>';
+    });
+    document.getElementById('plantInventory').innerHTML = html;
+  }
+  function gotoPlant(view, plantId){
+    if(typeof selectHistoryView==='function') selectHistoryView(view);
+    const pre = view==='fuels' ? 'fuel' : 'em';
+    document.getElementById(pre+'RegionFilter').value = 'ALL';
+    populateHistPlantSelect(pre+'RegionFilter', pre+'PlantFilter', view==='fuels'?'fuelUnitFilter':'emScopeFilter');
+    document.getElementById(pre+'PlantFilter').value = plantId;
+    populateHistUnitSelect(pre+'PlantFilter', view==='fuels'?'fuelUnitFilter':'emScopeFilter');
+    if(view==='fuels') renderFuels(); else renderEmissions();
   }
 
   /* ---- 篩選器初始化 ---- */
@@ -963,7 +1112,7 @@ DB_SCRIPT = """
       populateHistUnitSelect('emPlantFilter','emScopeFilter');
       renderEmissions();
     });
-    ['emScopeFilter','emPollutantFilter','emBasisFilter'].forEach(id=>{
+    ['emScopeFilter','emPollutantFilter','emRangeFilter'].forEach(id=>{
       document.getElementById(id).addEventListener('change', renderEmissions);
     });
 
@@ -984,10 +1133,18 @@ DB_SCRIPT = """
       populateHistUnitSelect('fuelPlantFilter','fuelUnitFilter');
       renderFuels();
     });
-    ['fuelUnitFilter','fuelTypeFilter','fuelBasisFilter'].forEach(id=>{
+    ['fuelUnitFilter','fuelTypeFilter','fuelRangeFilter'].forEach(id=>{
       document.getElementById(id).addEventListener('change', renderFuels);
     });
 
+    document.getElementById('plantAreaChips').addEventListener('click',e=>{
+      const b = e.target.closest('[data-area]'); if(!b) return;
+      curPlantArea = b.dataset.area; renderPlantInventory();
+    });
+    document.getElementById('plantInventory').addEventListener('click',e=>{
+      const b = e.target.closest('[data-goto]'); if(!b) return;
+      gotoPlant(b.dataset.goto, b.dataset.plant);
+    });
     document.getElementById('dbListContainer').addEventListener('click',e=>{
       const btn = e.target.closest('[data-jump-hash]');
       if(btn) location.hash = btn.dataset.jumpHash;
@@ -999,4 +1156,5 @@ DB_SCRIPT = """
   bindDbEvents();
   renderEmissions();
   renderFuels();
+  renderPlantInventory();
 """
