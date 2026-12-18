@@ -162,6 +162,14 @@ DB_CSS = """
   body[data-theme="history"] .db-table th{background:#1e3a5f}
   body[data-theme="history"] #mainContent{width:100%;min-width:0}
   /* 新複循環機組專頁 */
+  .nu-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 12px;padding:10px 14px;border-left:4px solid #9a3412;border-radius:8px;background:#fdf3ef;color:#5c2410;font-size:13px;line-height:1.65}
+  .nu-banner p{flex:1 1 360px;margin:0}
+  .nu-go{min-height:36px;padding:6px 12px;border:1px solid #9a3412;border-radius:8px;background:#fff;color:#9a3412;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .nu-go:hover{background:#9a3412;color:#fff}
+  td.nu-flag{background:#fdf3ef}
+  .db-table.pivot td.nu-flag.partial{background:#fdf3ef}
+  .nu-mark{margin-left:3px;color:#9a3412;font-weight:800;text-decoration:none}
+  .nu-mark:hover{text-decoration:underline}
   #ws-history-newunits{min-width:0;max-width:100%}
   #ws-history-newunits .db-card h3{margin:14px 0 6px;font-size:14.5px;color:#1e3a5f}
   .nu-callout{margin:0 0 16px;padding:12px 14px;border-left:4px solid #c9a227;border-radius:8px;background:#fffaf0;color:#4d4325;font-size:13.5px;line-height:1.7}
@@ -204,6 +212,7 @@ DB_CSS = """
   .db-table.pivot th{color:#fff}
   .pivot-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 6px;color:var(--ink-soft);font-size:12.5px}
   .pivot-legend b{display:inline-block;min-width:22px;padding:0 4px;margin-right:4px;border-radius:4px;background:#eef2f6;color:#1e3a5f;text-align:center}
+  .pivot-legend b.lg-nu{background:#fdf3ef;color:#9a3412}
   .pivot-legend b.lg-partial{background:#fff4d6;color:#7a5a00}
   .pivot-legend b.lg-note{text-decoration:underline dotted #8a9aab;text-underline-offset:3px;background:transparent}
   .pivot-legend .lg-tip{margin-left:auto;font-weight:600;color:#1e3a5f}
@@ -821,6 +830,43 @@ DB_SCRIPT = """
 
   /* 歷年專用字典（獨立於環評） */
   const histPlantMap = Object.fromEntries(HIST_DB.catalog.plants.map(p=>[p.id,p]));
+  /* 新複循環機組：取得操作許可前以公告係數申報之「機組×年度」，於歷年排放量／排放強度加註並連到專頁 */
+  const NU_FLAG = {};
+  const NU_PLANT_YEARS = {};
+  ((HIST_DB.new_units||{}).records||[]).forEach(r=>{
+    if(r.is_forecast || r.declared_basis==='monitored') return;
+    const u = ((HIST_DB.new_units.units)||[]).find(x=>x.key===r.unit_key);
+    if(!u) return;
+    const k = u.unit_id+'|'+r.year_ad;
+    if(!NU_FLAG[k]) NU_FLAG[k] = {label:u.label, plant_id:u.plant_id, dec:0, mon:0};
+    NU_FLAG[k].dec += r.declared_nox_t||0; NU_FLAG[k].mon += r.monitored_nox_t||0;
+    NU_PLANT_YEARS[u.plant_id+'|'+r.year_ad] = true;
+  });
+  const NU_METRICS = {emission_ton:true, intensity:true};
+  const NU_POLS = {pm:true, nox:true};  /* 原表僅就粒狀物、NOx 以公告係數申報；SOx 申報為 0 */
+  function nuFlag(r){
+    if(!r || !NU_METRICS[r.metric] || !NU_POLS[r.pollutant_id] || r.unit_id==='ALL' || r.scope_level!=='unit') return null;
+    const f = NU_FLAG[r.unit_id+'|'+r.year_ad];
+    return (f && f.dec>0) ? f : null;
+  }
+  function nuNote(f){
+    return '新機組取得操作許可前以公告係數申報，高於實際排放；同期 NOx 以監(檢)測係數估算約 '
+      + f.mon.toLocaleString('zh-TW',{maximumFractionDigits:1})+' 公噸（申報 '+f.dec.toLocaleString('zh-TW',{maximumFractionDigits:1})+' 公噸），詳見「新複循環機組」頁';
+  }
+  const NU_LINK = '<a href="#history/newunits" class="nu-mark" title="前往「新複循環機組」頁" onclick="selectHistoryView(\\'newunits\\');return false">※</a>';
+  function nuBanner(rows){
+    const flagged = rows.filter(nuFlag);
+    const aggs = rows.filter(r=>NU_METRICS[r.metric] && NU_POLS[r.pollutant_id] && (r.unit_id==='ALL' || r.scope_level!=='unit') && NU_PLANT_YEARS[r.plant_id+'|'+r.year_ad]);
+    if(!flagged.length && !aggs.length) return '';
+    const names = Array.from(new Set(flagged.map(r=>NU_FLAG[r.unit_id+'|'+r.year_ad].label+'（'+(r.year_ad-1911)+' 年）')));
+    const byPlant = {};
+    aggs.forEach(r=>{ (byPlant[r.plant_id] = byPlant[r.plant_id] || new Set()).add(r.year_ad-1911); });
+    const plants = Object.keys(byPlant).map(pid=>(histPlantMap[pid]||{}).short_name+'（'+Array.from(byPlant[pid]).sort().join('、')+' 年）');
+    let msg = '<b>※ 新機組以公告係數申報：</b>';
+    if(names.length) msg += '標示 ※ 之粒狀物與 NOx 數值（'+esc(names.join('、'))+'）為取得操作許可前以公告係數申報之量，明顯高於實際排放。';
+    if(plants.length) msg += esc(plants.join('、'))+'的全廠及燃氣機組合計，也含有這些申報量。';
+    return '<div class="nu-banner"><p>'+msg+'</p><button type="button" class="nu-go" onclick="selectHistoryView(\\'newunits\\')">看申報與監測係數估算對照 →</button></div>';
+  }
   const histUnitMap = Object.fromEntries(HIST_DB.catalog.units.map(u=>[u.id,u]));
   const histPollutantMap = Object.fromEntries(HIST_DB.catalog.pollutants.map(p=>[p.id,p]));
   const histFuelMap = Object.fromEntries(HIST_DB.catalog.fuels.map(f=>[f.id,f]));
@@ -1045,6 +1091,8 @@ DB_SCRIPT = """
     const tip = [r.notes, r.source_ref].filter(Boolean).join('；');
     if(r.value_numeric==null) return '<td class="muted-val" title="'+esc(tip)+'">'+esc(r.value_display||'—')+'</td>';
     const mark = r.value_status==='approx' ? '≈' : '';
+    const f = nuFlag(r);
+    if(f) return '<td class="num nu-flag" title="'+esc([nuNote(f), tip].filter(Boolean).join('；'))+'">'+mark+esc(r.value_display)+NU_LINK+'</td>';
     return '<td class="num'+(r.notes?' has-note':'')+'" title="'+esc(tip)+'">'+mark+esc(r.value_display)+'</td>';
   }
   /* 依序列（電廠×機組×項目×單位）分組 */
@@ -1091,7 +1139,7 @@ DB_SCRIPT = """
       });
       html += '</tbody></table></div>';
     });
-    return '<div class="pivot-legend"><span><b>98</b> 欄位為民國年</span><span><b class="lg-partial">115</b> 部分年度累計</span><span><b>·</b> 原表未列</span><span><b>≈</b> 估算值</span><span><b class="lg-note">12.3</b> 有備註（滑鼠停留或長按查看）</span><span class="lg-tip">選擇單一電廠、機組與項目即顯示趨勢圖</span></div>' + html;
+    return '<div class="pivot-legend"><span><b>98</b> 欄位為民國年</span><span><b class="lg-partial">115</b> 部分年度累計</span><span><b>·</b> 原表未列</span><span><b>≈</b> 估算值</span><span><b class="lg-nu">※</b> 新機組以公告係數申報（點選看對照）</span><span><b class="lg-note">12.3</b> 有備註（滑鼠停留或長按查看）</span><span class="lg-tip">選擇單一電廠、機組與項目即顯示趨勢圖</span></div>' + html;
   }
   function seriesPoints(rows){
     return rows.filter(r=>typeof r.value_numeric==='number').sort((a,b)=>periodKey(a)-periodKey(b)).map(r=>({
@@ -1144,12 +1192,12 @@ DB_SCRIPT = """
     }
     const series = groupSeries(rows, 'pollutant_id');
     if(series.size>1){
-      container.innerHTML = renderPivot(rows, 'pollutant_id', r=>(histPollutantMap[r.pollutant_id]||{}).name || r.pollutant_id);
+      container.innerHTML = nuBanner(rows) + renderPivot(rows, 'pollutant_id', r=>(histPollutantMap[r.pollutant_id]||{}).name || r.pollutant_id);
       return;
     }
     const sorted = rows.slice().sort((a,b)=>periodKey(a)-periodKey(b));
     const pts = seriesPoints(sorted);
-    let html = pts.length ? renderHistorySvg(pts, sorted[0].unit) : '';
+    let html = nuBanner(sorted) + (pts.length ? renderHistorySvg(pts, sorted[0].unit) : '');
     html += '<div class="tbl-scroll"><table class="db-table"><thead><tr>'
       + '<th>年度（民國／西元）</th><th>電廠</th><th>機組／層級</th><th>污染物</th><th>數值</th><th>單位</th><th>統計方式</th><th>來源與備註</th>'
       + '</tr></thead><tbody>';
@@ -1162,10 +1210,10 @@ DB_SCRIPT = """
         + '<td>'+esc(pl.short_name||r.plant_id)+'</td>'
         + '<td>'+esc(histUnitLabel(r))+'</td>'
         + '<td>'+esc(pol.name||r.pollutant_id)+'</td>'
-        + (r.value_numeric==null ? '<td class="muted-val">'+esc(r.value_display)+'</td>' : '<td class="num">'+esc(r.value_display)+'</td>')
+        + (r.value_numeric==null ? '<td class="muted-val">'+esc(r.value_display)+'</td>' : '<td class="num'+(nuFlag(r)?' nu-flag':'')+'">'+esc(r.value_display)+(nuFlag(r)?NU_LINK:'')+'</td>')
         + '<td>'+esc(r.unit)+'</td>'
         + '<td>'+esc(BASIS_LABELS[r.basis]||r.basis)+'</td>'
-        + '<td>'+esc([r.conditions,r.source_ref,r.notes].filter(Boolean).join('；')||'—')+'</td>'
+        + '<td>'+esc([nuFlag(r)?nuNote(nuFlag(r)):'', r.conditions,r.source_ref,r.notes].filter(Boolean).join('；')||'—')+'</td>'
         + '</tr>';
     });
     html += '</tbody></table></div>';
