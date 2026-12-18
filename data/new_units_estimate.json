@@ -1,0 +1,550 @@
+{
+ "schema_version": "1.0",
+ "description": "興達、台中新燃氣複循環機組季別排放量：申報量與以監(檢)測係數估算量；含 115 年第 4 季預估值，不屬歷年實績。",
+ "source": {
+  "id": "src-newcc-est-115",
+  "title": "115 年預估排放量－興達&台中新複循環機組",
+  "file_name": "2026-12-11 115年預估排放量-興達&台中新複循環機組.xlsx",
+  "prepared_on": "2026-12-11",
+  "sha256": "50b8911e307bfecbd2e6d0979dc404a47e0d43b5ae9d7b4541ca8cd50bf5cd4d"
+ },
+ "basis_labels": {
+  "default": "公告係數",
+  "monitored": "實際監(檢)測係數",
+  "mixed": "公告係數（9/18 前）＋CEMS（9/19 起）"
+ },
+ "coefficients": {
+  "default": {
+   "pm": 0.247,
+   "nox": 7.401,
+   "unit": "kg/千立方公尺天然氣",
+   "note": "公告排放係數（原表明細）"
+  },
+  "monitored_hsingta": {
+   "pm": 0.014,
+   "nox": 0.221,
+   "unit": "kg/千立方公尺天然氣",
+   "note": "興達新CC#1 檢測／CEMS 換算係數，用於推估新CC#2、#3"
+  }
+ },
+ "units": [
+  {
+   "key": "hsingta-new1c",
+   "plant_id": "hsingta",
+   "unit_id": "hsingta-new1c",
+   "label": "興達新CC#1",
+   "permit": "已取得操作許可",
+   "permit_status": "permitted",
+   "basis_note": "115 年 Q1–Q4 申報量皆以實際監(檢)測係數計算。"
+  },
+  {
+   "key": "hsingta-new2c",
+   "plant_id": "hsingta",
+   "unit_id": "hsingta-new2c",
+   "label": "興達新CC#2",
+   "permit": "尚未取得操作許可",
+   "permit_status": "pending",
+   "basis_note": "申報量以公告係數計算；另以新CC#1 實際監(檢)測係數估算貼近實際之排放量。"
+  },
+  {
+   "key": "hsingta-new3c",
+   "plant_id": "hsingta",
+   "unit_id": "hsingta-new3c",
+   "label": "興達新CC#3",
+   "permit": "尚未取得操作許可",
+   "permit_status": "pending",
+   "basis_note": "申報量以公告係數計算；另以新CC#1 實際監(檢)測係數估算貼近實際之排放量。"
+  },
+  {
+   "key": "taichung-cc1",
+   "plant_id": "taichung",
+   "unit_id": "taichung-cc1",
+   "label": "台中新CC#1",
+   "permit": "115.09.19 取得操作許可",
+   "permit_status": "permitted_mid_year",
+   "basis_note": "115 年 Q1–Q3 申報量以公告係數計算（Q3 自 9/19 起改以 CEMS）；另以取得許可後實際監(檢)測係數估算；Q4 以實際監(檢)測係數計算。"
+  },
+  {
+   "key": "taichung-cc2",
+   "plant_id": "taichung",
+   "unit_id": "taichung-cc2",
+   "label": "台中新CC#2",
+   "permit": "尚未取得操作許可",
+   "permit_status": "pending",
+   "basis_note": "申報量以公告係數計算；另以台中新CC#1 實際監(檢)測係數估算貼近實際之排放量。"
+  }
+ ],
+ "records": [
+  {
+   "id": "newcc-hsingta-new1c-2026q1",
+   "unit_key": "hsingta-new1c",
+   "year_ad": 2026,
+   "quarter": 1,
+   "is_forecast": false,
+   "declared_pm_t": 4.148,
+   "declared_nox_t": 75.396,
+   "monitored_pm_t": 4.148,
+   "monitored_nox_t": 75.396,
+   "gas_knm3": 319115.363,
+   "source_ref": "工作表1",
+   "declared_basis": "monitored"
+  },
+  {
+   "id": "newcc-hsingta-new1c-2026q2",
+   "unit_key": "hsingta-new1c",
+   "year_ad": 2026,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 3.927,
+   "declared_nox_t": 71.241,
+   "monitored_pm_t": 3.927,
+   "monitored_nox_t": 71.241,
+   "gas_knm3": 302105.536,
+   "source_ref": "工作表1",
+   "declared_basis": "monitored"
+  },
+  {
+   "id": "newcc-hsingta-new1c-2026q3",
+   "unit_key": "hsingta-new1c",
+   "year_ad": 2026,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 4.085,
+   "declared_nox_t": 59.867,
+   "monitored_pm_t": 4.085,
+   "monitored_nox_t": 59.867,
+   "gas_knm3": 314197.137,
+   "source_ref": "工作表1",
+   "declared_basis": "monitored"
+  },
+  {
+   "id": "newcc-hsingta-new1c-2026q4",
+   "unit_key": "hsingta-new1c",
+   "year_ad": 2026,
+   "quarter": 4,
+   "is_forecast": true,
+   "declared_pm_t": 4.931,
+   "declared_nox_t": 77.832,
+   "monitored_pm_t": 4.931,
+   "monitored_nox_t": 77.832,
+   "gas_knm3": 352179.044,
+   "source_ref": "工作表1",
+   "declared_basis": "monitored"
+  },
+  {
+   "id": "newcc-hsingta-new2c-2026q1",
+   "unit_key": "hsingta-new2c",
+   "year_ad": 2026,
+   "quarter": 1,
+   "is_forecast": false,
+   "declared_pm_t": 0.0,
+   "declared_nox_t": 0.0,
+   "monitored_pm_t": 0.0,
+   "monitored_nox_t": 0.0,
+   "gas_knm3": 0.0,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new2c-2026q2",
+   "unit_key": "hsingta-new2c",
+   "year_ad": 2026,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 5.542,
+   "declared_nox_t": 166.068,
+   "monitored_pm_t": 0.314,
+   "monitored_nox_t": 4.959,
+   "gas_knm3": 22438.552,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new2c-2026q3",
+   "unit_key": "hsingta-new2c",
+   "year_ad": 2026,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 39.465,
+   "declared_nox_t": 1182.501,
+   "monitored_pm_t": 2.237,
+   "monitored_nox_t": 35.31,
+   "gas_knm3": 159775.893,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new2c-2026q4",
+   "unit_key": "hsingta-new2c",
+   "year_ad": 2026,
+   "quarter": 4,
+   "is_forecast": true,
+   "declared_pm_t": 30.543,
+   "declared_nox_t": 915.191,
+   "monitored_pm_t": 1.731,
+   "monitored_nox_t": 27.328,
+   "gas_knm3": 123657.752,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new3c-2026q1",
+   "unit_key": "hsingta-new3c",
+   "year_ad": 2026,
+   "quarter": 1,
+   "is_forecast": false,
+   "declared_pm_t": 0.0,
+   "declared_nox_t": 0.001,
+   "monitored_pm_t": 0.0,
+   "monitored_nox_t": 0.0,
+   "gas_knm3": 0.078,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new3c-2026q2",
+   "unit_key": "hsingta-new3c",
+   "year_ad": 2026,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 8.199,
+   "declared_nox_t": 245.677,
+   "monitored_pm_t": 0.465,
+   "monitored_nox_t": 7.336,
+   "gas_knm3": 33195.106,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new3c-2026q3",
+   "unit_key": "hsingta-new3c",
+   "year_ad": 2026,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 38.114,
+   "declared_nox_t": 1142.033,
+   "monitored_pm_t": 2.16,
+   "monitored_nox_t": 34.102,
+   "gas_knm3": 154307.879,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-hsingta-new3c-2026q4",
+   "unit_key": "hsingta-new3c",
+   "year_ad": 2026,
+   "quarter": 4,
+   "is_forecast": true,
+   "declared_pm_t": 50.729,
+   "declared_nox_t": 1520.008,
+   "monitored_pm_t": 2.875,
+   "monitored_nox_t": 45.389,
+   "gas_knm3": 205378.711,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2025q2",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2025,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 0.085,
+   "declared_nox_t": 2.557,
+   "monitored_pm_t": 0.005,
+   "monitored_nox_t": 0.089,
+   "gas_knm3": 345.56,
+   "source_ref": "明細表",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2025q3",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2025,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 1.262,
+   "declared_nox_t": 37.811,
+   "monitored_pm_t": 0.075,
+   "monitored_nox_t": 1.309,
+   "gas_knm3": 5108.88,
+   "source_ref": "明細表",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2025q4",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2025,
+   "quarter": 4,
+   "is_forecast": false,
+   "declared_pm_t": 6.272,
+   "declared_nox_t": 187.926,
+   "monitored_pm_t": 0.374,
+   "monitored_nox_t": 6.506,
+   "gas_knm3": 25391.97,
+   "source_ref": "明細表",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2026q1",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2026,
+   "quarter": 1,
+   "is_forecast": false,
+   "declared_pm_t": 34.813,
+   "declared_nox_t": 521.556,
+   "monitored_pm_t": 2.077,
+   "monitored_nox_t": 36.114,
+   "gas_knm3": 140941.99,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2026q2",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2026,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 80.673,
+   "declared_nox_t": 1208.632,
+   "monitored_pm_t": 4.813,
+   "monitored_nox_t": 83.688,
+   "gas_knm3": 326613.2,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc1-2026q3",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2026,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 100.019,
+   "declared_nox_t": 1302.414,
+   "monitored_pm_t": 5.967,
+   "monitored_nox_t": 103.756,
+   "gas_knm3": 404933.2,
+   "source_ref": "工作表1",
+   "declared_basis": "mixed"
+  },
+  {
+   "id": "newcc-taichung-cc1-2026q4",
+   "unit_key": "taichung-cc1",
+   "year_ad": 2026,
+   "quarter": 4,
+   "is_forecast": true,
+   "declared_pm_t": 4.825,
+   "declared_nox_t": 83.895,
+   "monitored_pm_t": 4.825,
+   "monitored_nox_t": 83.895,
+   "gas_knm3": 327420.5,
+   "source_ref": "工作表1",
+   "declared_basis": "monitored"
+  },
+  {
+   "id": "newcc-taichung-cc2-2026q1",
+   "unit_key": "taichung-cc2",
+   "year_ad": 2026,
+   "quarter": 1,
+   "is_forecast": false,
+   "declared_pm_t": 0.0,
+   "declared_nox_t": 0.0,
+   "monitored_pm_t": 0.0,
+   "monitored_nox_t": 0.0,
+   "gas_knm3": 0.0,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc2-2026q2",
+   "unit_key": "taichung-cc2",
+   "year_ad": 2026,
+   "quarter": 2,
+   "is_forecast": false,
+   "declared_pm_t": 0.0,
+   "declared_nox_t": 0.0,
+   "monitored_pm_t": 0.0,
+   "monitored_nox_t": 0.0,
+   "gas_knm3": 0.0,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc2-2026q3",
+   "unit_key": "taichung-cc2",
+   "year_ad": 2026,
+   "quarter": 3,
+   "is_forecast": false,
+   "declared_pm_t": 45.58,
+   "declared_nox_t": 682.871,
+   "monitored_pm_t": 2.719,
+   "monitored_nox_t": 47.284,
+   "gas_knm3": 184534.7,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  },
+  {
+   "id": "newcc-taichung-cc2-2026q4",
+   "unit_key": "taichung-cc2",
+   "year_ad": 2026,
+   "quarter": 4,
+   "is_forecast": true,
+   "declared_pm_t": 94.115,
+   "declared_nox_t": 1410.011,
+   "monitored_pm_t": 5.615,
+   "monitored_nox_t": 97.632,
+   "gas_knm3": 381032.6,
+   "source_ref": "工作表1",
+   "declared_basis": "default"
+  }
+ ],
+ "notes": [
+  "註1：興達電廠-\n1、新CC#1已取得操作許可，115年Q1~Q4申報量皆為實際監(檢)測係數計算。\n2、新CC#2、#3尚未取得操作許可，申報量係以公告係數計算，另以CC#1實際監(檢)測係數估算貼近實際情形之排放量。",
+  "註2：台中電廠-\n1、新CC#1於115.09.19取得操作許可，115Q1~Q3申報量係以公告係數計算，另以取得許可後實際監(檢)測係數估算貼近實際情形之排放量；Q4以實際監(檢)測係數計算。\n2、新CC#2尚未取得操作許可期間，申報量係以公告係數計算，另以CC#1實際監(檢)測係數估算貼近實際情形之排放量。",
+  "第 4 季為預估：10、11 月為實績，12 月依計畫發電量或前月實績推估天然氣用量後計算（原表註）。",
+  "興達新CC#1 115Q4 之 PM 係數採 2 次檢測報告平均（原表註）。",
+  "台中新CC#2 115Q2 之燃料量仍由新CC#1 申報，故該季新CC#2 為 0（原表註）。"
+ ],
+ "checks": [
+  {
+   "unit": "hsingta-new1c",
+   "item": "申報PM",
+   "sum_quarters": 17.091,
+   "year_row": 17.09092661284447,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new1c",
+   "item": "申報NOx",
+   "sum_quarters": 284.336,
+   "year_row": 284.3358386741877,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new1c",
+   "item": "估算PM",
+   "sum_quarters": 17.091,
+   "year_row": 17.09092661284447,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new1c",
+   "item": "估算NOx",
+   "sum_quarters": 284.336,
+   "year_row": 284.3358386741877,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new2c",
+   "item": "申報PM",
+   "sum_quarters": 75.55,
+   "year_row": 75.55043266512624,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new2c",
+   "item": "申報NOx",
+   "sum_quarters": 2263.76,
+   "year_row": 2263.760130180564,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new2c",
+   "item": "估算PM",
+   "sum_quarters": 4.282,
+   "year_row": 4.282210758347237,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new2c",
+   "item": "估算NOx",
+   "sum_quarters": 67.598,
+   "year_row": 67.59775554248137,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new3c",
+   "item": "申報PM",
+   "sum_quarters": 97.042,
+   "year_row": 97.04179794043168,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new3c",
+   "item": "申報NOx",
+   "sum_quarters": 2907.718,
+   "year_row": 2907.7180022556063,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new3c",
+   "item": "估算PM",
+   "sum_quarters": 5.5,
+   "year_row": 5.500344822534588,
+   "ok": true
+  },
+  {
+   "unit": "hsingta-new3c",
+   "item": "估算NOx",
+   "sum_quarters": 86.827,
+   "year_row": 86.82687184143884,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc1",
+   "item": "申報PM",
+   "sum_quarters": 220.33,
+   "year_row": 220.32982015307658,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc1",
+   "item": "申報NOx",
+   "sum_quarters": 3116.497,
+   "year_row": 3116.497084701941,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc1",
+   "item": "估算PM",
+   "sum_quarters": 17.683,
+   "year_row": 17.68302768100758,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc1",
+   "item": "估算NOx",
+   "sum_quarters": 307.454,
+   "year_row": 307.45390801080214,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc2",
+   "item": "申報PM",
+   "sum_quarters": 139.695,
+   "year_row": 139.6951231,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc2",
+   "item": "申報NOx",
+   "sum_quarters": 2092.882,
+   "year_row": 2092.88179365,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc2",
+   "item": "估算PM",
+   "sum_quarters": 8.335,
+   "year_row": 8.334751333805619,
+   "ok": true
+  },
+  {
+   "unit": "taichung-cc2",
+   "item": "估算NOx",
+   "sum_quarters": 144.916,
+   "year_row": 144.9158999298003,
+   "ok": true
+  }
+ ]
+}

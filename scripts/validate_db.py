@@ -336,6 +336,40 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
         if rec.get("source_id") not in hist_sources:
             errors.append(f"{prefix}: source_id 不存在於 history_catalog ({rec.get('source_id')})")
 
+    # ---- 三、新複循環機組季別估算（含預估值，獨立於歷年實績） ----
+    new_units_doc: Dict[str, Any] = {}
+    nu_path = data_dir / "new_units_estimate.json"
+    if nu_path.exists():
+        new_units_doc = _load_json(nu_path, errors)
+        nu_units = _collect_ids(
+            [{**u, "id": u.get("key")} for u in new_units_doc.get("units", [])], "new_units_estimate.units", errors
+        )
+        for key, unit in nu_units.items():
+            if unit.get("plant_id") not in hist_plants:
+                errors.append(f"new_units_estimate.units[{key}]: plant_id 不存在於 history_catalog ({unit.get('plant_id')})")
+            if unit.get("unit_id") not in hist_units:
+                errors.append(f"new_units_estimate.units[{key}]: unit_id 不存在於 history_catalog ({unit.get('unit_id')})")
+        basis_labels = new_units_doc.get("basis_labels", {})
+        seen_nu: set = set()
+        for idx, rec in enumerate(new_units_doc.get("records", [])):
+            prefix = f"new_units_estimate.records[{rec.get('id', idx)}]"
+            if rec.get("id") in seen_nu:
+                errors.append(f"{prefix}: id 重複")
+            seen_nu.add(rec.get("id"))
+            if rec.get("unit_key") not in nu_units:
+                errors.append(f"{prefix}: unit_key 不存在 ({rec.get('unit_key')})")
+            if rec.get("quarter") not in (1, 2, 3, 4):
+                errors.append(f"{prefix}: quarter 必須為 1–4")
+            if rec.get("declared_basis") not in basis_labels:
+                errors.append(f"{prefix}: declared_basis 未定義 ({rec.get('declared_basis')})")
+            for k in ("declared_pm_t", "declared_nox_t", "monitored_pm_t", "monitored_nox_t", "gas_knm3"):
+                v = rec.get(k)
+                if v is not None and (not _is_number(v) or v < 0):
+                    errors.append(f"{prefix}: {k} 必須為非負數值")
+        for chk in new_units_doc.get("checks", []):
+            if not chk.get("ok"):
+                errors.append(f"new_units_estimate.checks: {chk.get('unit')} {chk.get('item')} 四季加總與年合計不符")
+
     counts = {
         "eia_plants": len(eia_plants),
         "eia_projects": len(eia_projects),
@@ -347,6 +381,7 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
         "history_units": len(hist_units),
         "historical_emissions": len(em_records),
         "historical_fuels": len(fuel_records),
+        "new_units_records": len(new_units_doc.get("records", [])),
     }
     report = ValidationReport(ok=not errors, errors=tuple(errors), counts=counts)
     bundle = {
@@ -359,6 +394,7 @@ def validate_database(data_dir: Path) -> Tuple[ValidationReport, Dict[str, Any]]
             "catalog": hist_catalog,
             "emissions": em_records,
             "fuels": fuel_records,
+            "new_units": new_units_doc,
         },
     }
     return report, bundle
@@ -396,6 +432,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"[歷年] 電廠主檔 {report.counts['history_plants']}、機組 {report.counts['history_units']}、"
             f"排放實績 {report.counts['historical_emissions']}、燃料實績 {report.counts['historical_fuels']}"
         )
+        print(f"[新複循環機組] 季別估算紀錄 {report.counts['new_units_records']}（含預估，不併入歷年實績）")
         for err in report.errors:
             print(f"  - {err}")
     return 0 if report.ok else 1

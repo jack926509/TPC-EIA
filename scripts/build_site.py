@@ -430,6 +430,7 @@ def main():
     document.getElementById('ws-history-emissions').hidden=true;
     document.getElementById('ws-history-fuels').hidden=true;
     document.getElementById('ws-history-plants').hidden=true;
+    document.getElementById('ws-history-newunits').hidden=true;
   }}
 
   /* ---- 第一層領域切換：環評資料 ↔ 歷年資料（完全獨立） ---- */
@@ -487,7 +488,7 @@ def main():
 
   function selectHistoryView(view,opts){{
     opts=opts||{{}};
-    if(!['emissions','fuels','plants'].includes(view)) view='emissions';
+    if(!['emissions','fuels','newunits','plants'].includes(view)) view='emissions';
     curDomain='history'; curHistView=view;
     document.getElementById('dtab-eia').classList.remove('on');
     document.getElementById('dtab-eia').setAttribute('aria-selected','false');
@@ -502,7 +503,7 @@ def main():
     hideAllMainPanels();
     if(spyObs) spyObs.disconnect();
 
-    ['emissions','fuels','plants'].forEach(v=>{{
+    ['emissions','fuels','newunits','plants'].forEach(v=>{{
       const btn=document.getElementById('htab-'+v);
       const panel=document.getElementById('ws-history-'+v);
       const on=(v===view);
@@ -593,7 +594,7 @@ def main():
       return;
     }}
     if(head==='history'){{
-      selectHistoryView(['fuels','plants'].includes(parts[1])?parts[1]:'emissions',{{noHash:true,scrollTop:false}});
+      selectHistoryView(['fuels','newunits','plants'].includes(parts[1])?parts[1]:'emissions',{{noHash:true,scrollTop:false}});
       return;
     }}
     if(head==='emissions'||head==='fuels'){{
@@ -748,6 +749,7 @@ def main():
       <div class="history-tabs" role="tablist" aria-label="歷年資料項目分頁">
         <button id="htab-emissions" class="on" role="tab" aria-selected="true" tabindex="0" onclick="selectHistoryView('emissions')">歷年空氣污染物<small>排放量・濃度・強度</small></button>
         <button id="htab-fuels" role="tab" aria-selected="false" tabindex="-1" onclick="selectHistoryView('fuels')">歷年燃料使用量<small>各電廠及機組</small></button>
+        <button id="htab-newunits" role="tab" aria-selected="false" tabindex="-1" onclick="selectHistoryView('newunits')">新複循環機組<small>申報與係數估算</small></button>
         <button id="htab-plants" role="tab" aria-selected="false" tabindex="-1" onclick="selectHistoryView('plants')">收錄電廠與機組<small>範圍・年度・注意事項</small></button>
       </div>
     </div>

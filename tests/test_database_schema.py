@@ -15,6 +15,7 @@ ALL_DATA_FILES = (
     "history_catalog.json",
     "historical_emissions.json",
     "historical_fuels.json",
+    "new_units_estimate.json",
 )
 
 
@@ -148,6 +149,30 @@ class DatabaseSchemaTests(unittest.TestCase):
             self.assertEqual(report.counts["historical_emissions"], 1)
             self.assertEqual(report.counts["historical_fuels"], 1)
 
+
+    def test_new_units_estimate_is_separate_and_checked(self):
+        bundle = load_and_validate_db(DATA_DIR)
+        nu = bundle["history"]["new_units"]
+        self.assertEqual({u["unit_id"] for u in nu["units"]},
+                         {"hsingta-new1c", "hsingta-new2c", "hsingta-new3c", "taichung-cc1", "taichung-cc2"})
+        self.assertTrue(all(c["ok"] for c in nu["checks"]))
+        self.assertTrue(any(r["is_forecast"] for r in nu["records"]))
+        # 預估值不得出現在歷年實績
+        self.assertFalse(any("預估" in (r.get("notes") or "") and r["year_ad"] == 2026 and r.get("unit_id") in
+                             {u["unit_id"] for u in nu["units"]} for r in bundle["history"]["emissions"]))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            for name in ALL_DATA_FILES:
+                (tmp_dir / name).write_text((DATA_DIR / name).read_text(encoding="utf-8"), encoding="utf-8")
+            bad = json.loads((tmp_dir / "new_units_estimate.json").read_text(encoding="utf-8"))
+            bad["units"][0]["unit_id"] = "hsingta-not-exist"
+            bad["records"][0]["declared_basis"] = "guess"
+            (tmp_dir / "new_units_estimate.json").write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaises(DatabaseValidationError) as ctx:
+                load_and_validate_db(tmp_dir)
+            self.assertTrue(any("unit_id 不存在於 history_catalog" in e for e in ctx.exception.errors))
+            self.assertTrue(any("declared_basis 未定義" in e for e in ctx.exception.errors))
 
 if __name__ == "__main__":
     unittest.main()

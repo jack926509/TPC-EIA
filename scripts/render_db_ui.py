@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 from typing import Any, Dict
 
@@ -160,6 +161,44 @@ DB_CSS = """
   .db-table th{background:#293c49;color:#fff;padding:11px 12px;text-align:left;font-weight:700;white-space:nowrap}
   body[data-theme="history"] .db-table th{background:#1e3a5f}
   body[data-theme="history"] #mainContent{width:100%;min-width:0}
+  /* 新複循環機組專頁 */
+  #ws-history-newunits{min-width:0;max-width:100%}
+  #ws-history-newunits .db-card h3{margin:14px 0 6px;font-size:14.5px;color:#1e3a5f}
+  .nu-callout{margin:0 0 16px;padding:12px 14px;border-left:4px solid #c9a227;border-radius:8px;background:#fffaf0;color:#4d4325;font-size:13.5px;line-height:1.7}
+  .nu-table{min-width:980px}
+  .nu-table th,.nu-detail th,.nu-check th{white-space:nowrap}
+  .nu-table th.nu-grp,.nu-detail th.nu-grp{text-align:center;border-bottom:1px solid rgba(255,255,255,.35)}
+  body[data-theme="history"] .db-table th.nu-fc-h{background:#7a5a00}
+  .nu-table td.nu-fc{background:#fffaf0}
+  .nu-table td:first-child b,.nu-detail td.nu-unit b,.nu-check td:first-child b{white-space:nowrap}
+  .nu-table .nu-plant{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:600}
+  .nu-basis{font-size:12.5px;color:var(--ink-soft)}
+  .nu-ratio{color:#9a3412}
+  .nu-permit{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .nu-permit.ok{background:#e6f4ea;color:#1e6b34}
+  .nu-permit.mid{background:#e8f0fb;color:#1e3a5f}
+  .nu-permit.pending{background:#fdecea;color:#9a3412}
+  .nu-detail{min-width:820px}
+  .nu-detail td.nu-unit{vertical-align:top;background:#fff;border-right:1px solid var(--line)}
+  .nu-tag{margin-left:6px;padding:0 5px;border-radius:4px;background:#fff4d6;color:#7a5a00;font-size:11px;font-weight:700}
+  .nu-check{min-width:720px}
+  .nu-st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+  .nu-st.ok{background:#e6f4ea;color:#1e6b34}
+  .nu-st.diff{background:#fdecea;color:#9a3412}
+  .nu-st.na{background:#eef2f6;color:#5b6b7b}
+  .nu-legend{display:flex;gap:16px;margin:2px 0 10px;font-size:12.5px;color:var(--ink-soft)}
+  .nu-legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:middle}
+  .nu-legend i.dec,.nu-bar.dec{background:#9a3412}
+  .nu-legend i.mon,.nu-bar.mon{background:#1e3a5f}
+  .nu-bars{display:flex;flex-direction:column;gap:12px}
+  .nu-bar-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+  .nu-bar-label{font-weight:700;font-size:13.5px}
+  .nu-bar-track{display:flex;flex-direction:column;gap:3px;min-width:0;padding-right:78px}
+  .nu-bar{position:relative;height:16px;border-radius:3px;min-width:2px}
+  .nu-bar span{position:absolute;left:calc(100% + 6px);top:-1px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nu-notes ul{margin:0;padding-left:20px;font-size:13.5px;line-height:1.75}
+  .nu-src{margin:12px 0 0;font-size:12.5px;color:var(--ink-soft);word-break:break-all}
+  @media (max-width:640px){ .nu-bar-row{grid-template-columns:1fr;gap:4px} }
   #ws-history-emissions,#ws-history-fuels,#ws-history-plants,#ws-history-emissions .db-card,#ws-history-fuels .db-card,#emContent,#fuelContent{min-width:0;max-width:100%}
   #emContent .tbl-scroll,#fuelContent .tbl-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .db-table.pivot th{color:#fff}
@@ -203,8 +242,8 @@ DB_CSS = """
   .inv-meta dd{white-space:nowrap}
   @media (max-width:640px){
     .pivot-legend .lg-tip{margin-left:0} .inv-grid{grid-template-columns:1fr}
-    #ws-history-emissions .db-kpis,#ws-history-fuels .db-kpis,#ws-history-plants .db-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    #ws-history-emissions .db-kpi .v,#ws-history-fuels .db-kpi .v,#ws-history-plants .db-kpi .v{font-size:18px}
+    #ws-history-emissions .db-kpis,#ws-history-fuels .db-kpis,#ws-history-plants .db-kpis,#ws-history-newunits .db-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #ws-history-emissions .db-kpi .v,#ws-history-fuels .db-kpi .v,#ws-history-plants .db-kpi .v,#ws-history-newunits .db-kpi .v{font-size:18px}
   }
   .pivot-hint{margin:4px 0 12px;color:var(--ink-soft);font-size:13px}
   .pivot-title{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;font-size:16px;color:#1e3a5f}
@@ -288,6 +327,233 @@ DB_CSS = """
 """
 
 
+# ---------------------------------------------------------------------------
+# 新燃氣複循環機組專頁（含預估值，與歷年實績分開；伺服端產生靜態 HTML）
+# ---------------------------------------------------------------------------
+
+def _esc(v: Any) -> str:
+    return html.escape("" if v is None else str(v), quote=True)
+
+
+def _fmt_t(v: Any, digits: int = 3) -> str:
+    if v is None:
+        return '<span class="muted-val">—</span>'
+    if v == 0:
+        return "0"
+    return f"{v:,.{digits}f}"
+
+
+def _roc_date(iso: Any) -> str:
+    if not iso or len(str(iso)) < 10:
+        return "—"
+    y, m, d = str(iso)[:10].split("-")
+    return f"{int(y) - 1911}.{m}.{d}"
+
+
+def _new_units_panel(hist: Dict[str, Any]) -> str:
+    doc = hist.get("new_units") or {}
+    units = doc.get("units") or []
+    if not units:
+        return ""
+    recs = doc.get("records") or []
+    labels = doc.get("basis_labels") or {}
+    plants = {p["id"]: p for p in hist["catalog"]["plants"]}
+    by_unit: Dict[str, list] = {u["key"]: [] for u in units}
+    for r in recs:
+        by_unit.setdefault(r["unit_key"], []).append(r)
+    for rows in by_unit.values():
+        rows.sort(key=lambda r: (r["year_ad"], r["quarter"]))
+
+    def s(rows, key):
+        vals = [r[key] for r in rows if r.get(key) is not None]
+        return round(sum(vals), 3) if vals else None
+
+    latest_year = max(r["year_ad"] for r in recs)
+    roc = latest_year - 1911
+    actual_q = [r for r in recs if r["year_ad"] == latest_year and not r["is_forecast"]]
+    max_q = max((r["quarter"] for r in actual_q), default=0)
+    dec_nox = s(actual_q, "declared_nox_t") or 0
+    mon_nox = s(actual_q, "monitored_nox_t") or 0
+    n_by_plant: Dict[str, int] = {}
+    for u in units:
+        n_by_plant[u["plant_id"]] = n_by_plant.get(u["plant_id"], 0) + 1
+    plant_mix = "、".join(f"{plants.get(pid, {}).get('short_name', pid)} {n}" for pid, n in n_by_plant.items())
+
+    # 一、各機組概況
+    summary_rows = []
+    bar_rows = []
+    bar_max = max((s([r for r in by_unit[u["key"]] if r["year_ad"] == latest_year and not r["is_forecast"]], "declared_nox_t") or 0)
+                  for u in units) or 1
+    for u in units:
+        rows = by_unit[u["key"]]
+        yr = [r for r in rows if r["year_ad"] == latest_year]
+        act = [r for r in yr if not r["is_forecast"]]
+        d_pm, d_nox = s(act, "declared_pm_t"), s(act, "declared_nox_t")
+        m_pm, m_nox = s(act, "monitored_pm_t"), s(act, "monitored_nox_t")
+        y_d_nox, y_m_nox = s(yr, "declared_nox_t"), s(yr, "monitored_nox_t")
+        bases = []
+        for r in yr:
+            b = labels.get(r["declared_basis"], r["declared_basis"])
+            if b not in bases:
+                bases.append(b)
+        ratio = (d_nox / m_nox) if (d_nox and m_nox) else None
+        ratio_html = f"{ratio:,.1f} 倍" if ratio and abs(ratio - 1) > 0.005 else "相同"
+        permit_cls = {"permitted": "ok", "permitted_mid_year": "mid", "pending": "pending"}.get(u["permit_status"], "")
+        summary_rows.append(
+            f'<tr><td><b>{_esc(u["label"])}</b><small class="nu-plant">{_esc(plants.get(u["plant_id"], {}).get("name", ""))}</small></td>'
+            f'<td><span class="nu-permit {permit_cls}">{_esc(u["permit"])}</span></td>'
+            f'<td class="nu-basis">{"<br>".join(_esc(b) for b in bases)}</td>'
+            f'<td class="num">{_fmt_t(d_pm)}</td><td class="num">{_fmt_t(d_nox, 1)}</td>'
+            f'<td class="num">{_fmt_t(m_pm)}</td><td class="num">{_fmt_t(m_nox, 1)}</td>'
+            f'<td class="num nu-ratio">{ratio_html}</td>'
+            f'<td class="num nu-fc">{_fmt_t(y_d_nox, 1)}</td><td class="num nu-fc">{_fmt_t(y_m_nox, 1)}</td></tr>'
+        )
+        w_d = 100 * (d_nox or 0) / bar_max
+        w_m = 100 * (m_nox or 0) / bar_max
+        bar_rows.append(
+            f'<div class="nu-bar-row"><div class="nu-bar-label">{_esc(u["label"])}</div><div class="nu-bar-track">'
+            f'<div class="nu-bar dec" style="width:{w_d:.2f}%"><span>{_fmt_t(d_nox, 1)}</span></div>'
+            f'<div class="nu-bar mon" style="width:{max(w_m, 0.4):.2f}%"><span>{_fmt_t(m_nox, 1)}</span></div>'
+            f'</div></div>'
+        )
+
+    # 二、季別明細
+    detail_rows = []
+    for u in units:
+        rows = by_unit[u["key"]]
+        for i, r in enumerate(rows):
+            per = f'{r["year_ad"] - 1911} 年 Q{r["quarter"]}'
+            tag = '<small class="nu-tag">預估</small>' if r["is_forecast"] else ""
+            first = ' class="row-first"' if i == 0 else ""
+            cls_fc = " partial" if r["is_forecast"] else ""
+            unit_cell = f'<td class="nu-unit" rowspan="{len(rows)}"><b>{_esc(u["label"])}</b></td>' if i == 0 else ""
+            detail_rows.append(
+                f'<tr{first}>{unit_cell}<td class="{cls_fc.strip()}">{per}{tag}</td>'
+                f'<td class="nu-basis{cls_fc}">{_esc(labels.get(r["declared_basis"], r["declared_basis"]))}</td>'
+                f'<td class="num{cls_fc}">{_fmt_t(r["gas_knm3"], 0)}</td>'
+                f'<td class="num{cls_fc}">{_fmt_t(r["declared_pm_t"])}</td><td class="num{cls_fc}">{_fmt_t(r["declared_nox_t"])}</td>'
+                f'<td class="num{cls_fc}">{_fmt_t(r["monitored_pm_t"])}</td><td class="num{cls_fc}">{_fmt_t(r["monitored_nox_t"])}</td></tr>'
+            )
+
+    # 三、與歷年年報表核對（申報量 vs historical_emissions 之 emission_ton）
+    hist_val: Dict[tuple, Any] = {}
+    for r in hist["emissions"]:
+        if r.get("metric") == "emission_ton" and r.get("unit_id") and r.get("pollutant_id") in ("pm", "nox"):
+            hist_val[(r["unit_id"], r["year_ad"], r["pollutant_id"])] = r
+    check_rows = []
+    n_ok = n_diff = 0
+    for u in units:
+        rows = by_unit[u["key"]]
+        for y in sorted({r["year_ad"] for r in rows}):
+            act = [r for r in rows if r["year_ad"] == y and not r["is_forecast"]]
+            if not act:
+                continue
+            qs = sorted(r["quarter"] for r in act)
+            span = f'{y - 1911} 年 Q{qs[0]}–Q{qs[-1]}' if len(qs) > 1 else f'{y - 1911} 年 Q{qs[0]}'
+            for pol, key, name in (("pm", "declared_pm_t", "粒狀物"), ("nox", "declared_nox_t", "氮氧化物")):
+                mine = s(act, key)
+                h = hist_val.get((u["unit_id"], y, pol))
+                hv = h.get("value_numeric") if h else None
+                if hv is None:
+                    status = '<span class="nu-st na">年報表無此值</span>'
+                    diff = "—"
+                else:
+                    d = (mine or 0) - hv
+                    tol = max(0.05, abs(hv) * 0.001)
+                    if abs(d) <= tol:
+                        status = '<span class="nu-st ok">一致</span>'; n_ok += 1
+                    else:
+                        status = '<span class="nu-st diff">不一致</span>'; n_diff += 1
+                    diff = "0" if abs(d) < 0.005 else f"{d:+,.2f}"
+                check_rows.append(
+                    f'<tr><td><b>{_esc(u["label"])}</b></td><td>{span}</td><td>{name}</td>'
+                    f'<td class="num">{_fmt_t(mine)}</td><td class="num">{_fmt_t(hv)}</td><td class="num">{diff}</td><td>{status}</td></tr>'
+                )
+
+    coef = doc.get("coefficients") or {}
+    coef_items = "".join(
+        f'<li><b>{_esc(c.get("note", k))}</b>：粒狀物 {c.get("pm")}、氮氧化物 {c.get("nox")} {_esc(c.get("unit", ""))}</li>'
+        for k, c in coef.items()
+    )
+    notes_html = "".join(f"<li>{_esc(n).replace(chr(10), '<br>')}</li>" for n in doc.get("notes", []))
+    src = doc.get("source") or {}
+    ratio_all = (dec_nox / mon_nox) if mon_nox else None
+
+    return f"""
+<section class="ws-panel" id="ws-history-newunits" role="tabpanel" aria-labelledby="htab-newunits" hidden>
+  <header class="db-hero">
+    <div class="hero-kicker">歷年資料 · 新燃氣複循環機組</div>
+    <h1>興達、台中新複循環機組排放量：申報與監測係數估算</h1>
+    <p class="hero-subtitle">新機組取得操作許可前，須以公告係數申報排放量，數值會明顯高於實際排放。本頁並列「申報量」與「以實際監(檢)測係數估算量」，並列出 {roc} 年第 4 季預估值。</p>
+    <div class="db-kpis">
+      <div class="db-kpi"><div class="v">{len(units)} 部</div><div class="l">新燃氣複循環機組（{_esc(plant_mix)}）</div></div>
+      <div class="db-kpi"><div class="v">{dec_nox:,.0f} 公噸</div><div class="l">{roc} 年 Q1–Q{max_q} NOx 申報量合計</div></div>
+      <div class="db-kpi"><div class="v">{mon_nox:,.0f} 公噸</div><div class="l">同期以監(檢)測係數估算{f"（約為申報量 1/{ratio_all:,.0f}）" if ratio_all else ""}</div></div>
+      <div class="db-kpi"><div class="v">{_roc_date(src.get("prepared_on"))}</div><div class="l">原表製表日期</div></div>
+    </div>
+  </header>
+
+  <p class="nu-callout"><b>判讀提醒：</b>本頁含第 4 季「預估」值與「以監(檢)測係數估算」之推估值，僅供內部對照，<b>不併入歷年實績</b>。「歷年空氣污染物」頁仍以年報表之申報值為準。</p>
+
+  <div class="db-card">
+    <h2>各機組 {roc} 年概況</h2>
+    <p class="db-card-sub">申報量與估算量之 Q1–Q{max_q} 為實績；「全年（含預估）」加計第 4 季預估值。單位：公噸。</p>
+    <div class="tbl-scroll">
+      <table class="db-table nu-table">
+        <thead>
+          <tr><th rowspan="2">機組</th><th rowspan="2">操作許可</th><th rowspan="2">申報係數</th>
+              <th colspan="2" class="nu-grp">申報量 Q1–Q{max_q}</th><th colspan="2" class="nu-grp">監測係數估算 Q1–Q{max_q}</th>
+              <th rowspan="2">NOx 申報／估算</th><th colspan="2" class="nu-grp nu-fc-h">{roc} 年全年 NOx（含預估）</th></tr>
+          <tr><th>粒狀物</th><th>NOx</th><th>粒狀物</th><th>NOx</th><th class="nu-fc-h">申報</th><th class="nu-fc-h">估算</th></tr>
+        </thead>
+        <tbody>{"".join(summary_rows)}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="db-card">
+    <h2>NOx 申報量與估算量比較（{roc} 年 Q1–Q{max_q}）</h2>
+    <p class="db-card-sub">同一機組上下兩條：上為申報量，下為以監(檢)測係數估算量。單位：公噸。</p>
+    <div class="nu-legend"><span><i class="dec"></i>申報量</span><span><i class="mon"></i>監測係數估算量</span></div>
+    <div class="nu-bars">{"".join(bar_rows)}</div>
+  </div>
+
+  <div class="db-card">
+    <h2>季別明細</h2>
+    <p class="db-card-sub">黃底為預估季別。天然氣用量單位為千立方公尺，排放量單位為公噸。</p>
+    <div class="tbl-scroll">
+      <table class="db-table pivot nu-detail">
+        <thead>
+          <tr><th rowspan="2">機組</th><th rowspan="2">期別</th><th rowspan="2">申報係數</th><th rowspan="2">天然氣用量</th>
+              <th colspan="2" class="nu-grp">申報量</th><th colspan="2" class="nu-grp">監測係數估算量</th></tr>
+          <tr><th>粒狀物</th><th>NOx</th><th>粒狀物</th><th>NOx</th></tr>
+        </thead>
+        <tbody>{"".join(detail_rows)}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="db-card">
+    <h2>與歷年年報表核對</h2>
+    <p class="db-card-sub">將本表申報量（實績季別加總）與「歷年空氣污染物」所收年報表數值比對：一致 {n_ok} 項、不一致 {n_diff} 項。不一致者請以承辦確認之版本為準。</p>
+    <div class="tbl-scroll">
+      <table class="db-table nu-check">
+        <thead><tr><th>機組</th><th>期間</th><th>污染物</th><th>本表申報量</th><th>年報表</th><th>差值</th><th>結果</th></tr></thead>
+        <tbody>{"".join(check_rows)}</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="db-card nu-notes">
+    <h2>原表註記與係數</h2>
+    <ul>{notes_html}</ul>
+    <h3>排放係數</h3>
+    <ul>{coef_items}</ul>
+    <p class="nu-src">資料來源：{_esc(src.get("title"))}（檔名「{_esc(src.get("file_name"))}」，SHA-256 {_esc((src.get("sha256") or "")[:12])}…）</p>
+  </div>
+</section>"""
+
+
 def render_db_panels(bundle: Dict[str, Any]) -> str:
     """輸出『環評總覽對照』與完全獨立之『歷年空氣污染物／歷年燃料使用量』DOM 與內嵌資料。"""
     eia = bundle["eia"]
@@ -319,6 +585,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
         "fuel_kinds": len({r["fuel_id"] for r in hist["fuels"]}),
     }
     embedded_json = serialize_db_json(_compact_history(bundle))
+    new_units_html = _new_units_panel(hist)
 
     return f'''<section class="ws-panel" id="ws-eia-overview" role="tabpanel" aria-labelledby="ptab-overview">
   <header class="db-hero">
@@ -502,7 +769,7 @@ def render_db_panels(bundle: Dict[str, Any]) -> str:
     <div class="area-chips" id="plantAreaChips" role="group" aria-label="依地區篩選電廠"></div>
     <div id="plantInventory"></div>
   </div>
-</section>
+</section>{new_units_html}
 <script id="tpcDbData" type="application/json">{embedded_json}</script>'''
 
 
